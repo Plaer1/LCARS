@@ -1,4 +1,4 @@
-# LCARSv2
+# LCARS
 
 A theme for [Millennium](https://steambrew.app).
 
@@ -32,7 +32,7 @@ Steam's home, rebuilt as console sections.
 
 1. Install [Millennium](https://steambrew.app).
 2. Put this folder in `Steam/millennium/themes/LCARSv2`.
-3. Pick **LCARSv2** in Millennium's theme settings.
+3. Pick **LCARS** in Millennium's theme settings.
 
 ## Options
 
