@@ -64,7 +64,7 @@
 
 .A_A2B6fTn_MPLlGCmsLtd._3NW5vEM9HgfQrgR4W-Xy_s { color: var(--lc-ink) !important; font-size: 15px !important; line-height: 1.55 !important; }
 .A_A2B6fTn_MPLlGCmsLtd._3NW5vEM9HgfQrgR4W-Xy_s ._3cln317VYhwhE1fSeMCG48 { color: var(--lc-gold) !important; }
-.A_A2B6fTn_MPLlGCmsLtd a, ._29bMZB6BOQfTQ_3za-w60I { color: var(--lc-lavender) !important; text-decoration: underline; text-decoration-color: rgba(170, 160, 245, .4); }
+.A_A2B6fTn_MPLlGCmsLtd a, ._29bMZB6BOQfTQ_3za-w60I { color: var(--lc-lavender) !important; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--lc-lavender) 40%, transparent); }
 .A_A2B6fTn_MPLlGCmsLtd a:hover { color: var(--lc-gold) !important; }
 
 .A_A2B6fTn_MPLlGCmsLtd h1, .A_A2B6fTn_MPLlGCmsLtd h2, .A_A2B6fTn_MPLlGCmsLtd h3 {
@@ -111,6 +111,7 @@
 ._1_vCR1dPfyJ7_yukwDqblf:hover, ._1t_97P9KMsEBaPq9y-6OUl:hover { background: var(--lc-gold) !important; }
 ._1_vCR1dPfyJ7_yukwDqblf svg *, ._1t_97P9KMsEBaPq9y-6OUl svg * { fill: var(--lc-black) !important; stroke: var(--lc-black) !important; }
 
-/* Steam lets the control column overlap the post's right margin; move it
- * clear so it reads as its own bank beside the log. */
-._2tSyrRxMCRWK6K09JErgI_ { transform: translateX(36px); }
+/* Steam lets the control column overlap the post's right margin. The posts make room for it
+ * (the column is 50 px at the right edge) so it reads as its own bank beside the log; the old
+ * translateX(36px) pushed it past the window edge in narrower windows (overhaul 2026-11-25). */
+._3GCEyyVil-cCS-8hoI2Zo1 { padding-right: 74px !important; }

@@ -6,18 +6,34 @@
  * its left side; capsules take the gold row-selection marker; the tab list
  * (New & Trending, Top Sellers...) is a joined tab bank over a register. */
 
-html, body, .responsive_page_frame, .responsive_page_content, .responsive_page_template_content,
-.home_page_body_ctn, .main_content_ctn, .page_background_holder, .home_tab_bg_ctn,
-.personal_calendar_background, .menu_takeover_background, #footer {
+html,
+body,
+.responsive_page_frame,
+.responsive_page_content,
+.responsive_page_template_content,
+.home_page_body_ctn,
+.main_content_ctn,
+.page_background_holder:not(.has_takeover *),
+.home_tab_bg_ctn,
+.personal_calendar_background,
+.menu_takeover_background,
+#footer {
 	background: var(--lc-black) !important;
 	background-image: none !important;
 }
 
-body, body * { font-family: var(--lc-font) !important; letter-spacing: .02em; }
+body,
+body * { font-family: var(--lc-font) !important; letter-spacing: .02em; }
 
 /* Long descriptions stay in proportional type. */
-.tab_item_details, .game_description_snippet, .home_section_subtitle, .curator_review,
-.recommendation_desc, .ds_flagged_text, #footer p, .tab_preview .desc {
+.tab_item_details,
+.game_description_snippet,
+.home_section_subtitle,
+.curator_review,
+.recommendation_desc,
+.ds_flagged_text,
+#footer p,
+.tab_preview .desc {
 	font-family: var(--lc-prose) !important;
 	letter-spacing: 0 !important;
 }
@@ -30,95 +46,136 @@ a:hover { color: var(--lc-gold) !important; }
 
 * { transition-duration: 0s !important; }
 
+/* Steam's React design tokens (round 10; the same remap as css/community-extra.css, copied so the
+ * store does not load community sheets). The store's React parts (sale renderer, News Hub, cart,
+ * points shop, charts, Steam Deck pages) paint from colour scales Steam declares on :root
+ * (Radix-style steps: 1-2 page ground, 3-5 element grounds, 6-8 borders, 9-10 solid fills,
+ * 11-12 text). Blue (Steam's accent) becomes lavender with gold for the hovered fill; greyneutral
+ * and slate become black, surface and the quiet roles; storegreen and green (buy, positive)
+ * become gold. Text on an accent fill is black. Steam's red/yellow status text sets stay. */
+:root {
+	--color-blue-1: var(--lc-black) !important;
+	--color-blue-2: var(--lc-black) !important;
+	--color-blue-3: var(--lc-surface) !important;
+	--color-blue-4: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-lavender)) !important;
+	--color-blue-5: color-mix(in srgb, var(--lc-surface) 65%, var(--lc-lavender)) !important;
+	--color-blue-6: color-mix(in srgb, var(--lc-surface) 50%, var(--lc-lavender)) !important;
+	--color-blue-7: color-mix(in srgb, var(--lc-surface) 30%, var(--lc-lavender)) !important;
+	--color-blue-8: var(--lc-lavender) !important;
+	--color-blue-9: var(--lc-lavender) !important;
+	--color-blue-10: var(--lc-gold) !important;
+	--color-blue-11: var(--lc-lavender) !important;
+	--color-blue-12: var(--lc-ink) !important;
+	--color-greyneutral-1: var(--lc-black) !important;
+	--color-greyneutral-2: var(--lc-black) !important;
+	--color-greyneutral-3: color-mix(in srgb, var(--lc-black) 50%, var(--lc-surface)) !important;
+	--color-greyneutral-4: var(--lc-surface) !important;
+	--color-greyneutral-5: var(--lc-surface) !important;
+	--color-greyneutral-6: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-disabled)) !important;
+	--color-greyneutral-7: color-mix(in srgb, var(--lc-surface) 60%, var(--lc-disabled)) !important;
+	--color-greyneutral-8: color-mix(in srgb, var(--lc-surface) 40%, var(--lc-disabled)) !important;
+	--color-greyneutral-9: var(--lc-disabled) !important;
+	--color-greyneutral-10: var(--lc-disabled) !important;
+	--color-greyneutral-11: var(--lc-lavender) !important;
+	--color-greyneutral-12: var(--lc-ink) !important;
+	--color-slate-1: var(--lc-black) !important;
+	--color-slate-2: var(--lc-black) !important;
+	--color-slate-3: color-mix(in srgb, var(--lc-black) 50%, var(--lc-surface)) !important;
+	--color-slate-4: var(--lc-surface) !important;
+	--color-slate-5: var(--lc-surface) !important;
+	--color-slate-6: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-disabled)) !important;
+	--color-slate-7: color-mix(in srgb, var(--lc-surface) 60%, var(--lc-disabled)) !important;
+	--color-slate-8: color-mix(in srgb, var(--lc-surface) 40%, var(--lc-disabled)) !important;
+	--color-slate-9: var(--lc-disabled) !important;
+	--color-slate-10: var(--lc-disabled) !important;
+	--color-slate-11: var(--lc-lavender) !important;
+	--color-slate-12: var(--lc-ink) !important;
+	--color-storegreen-1: var(--lc-black) !important;
+	--color-storegreen-2: var(--lc-black) !important;
+	--color-storegreen-3: var(--lc-surface) !important;
+	--color-storegreen-4: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-gold)) !important;
+	--color-storegreen-5: color-mix(in srgb, var(--lc-surface) 65%, var(--lc-gold)) !important;
+	--color-storegreen-6: color-mix(in srgb, var(--lc-surface) 50%, var(--lc-gold)) !important;
+	--color-storegreen-7: color-mix(in srgb, var(--lc-surface) 30%, var(--lc-gold)) !important;
+	--color-storegreen-8: var(--lc-gold) !important;
+	--color-storegreen-9: var(--lc-gold) !important;
+	--color-storegreen-10: var(--lc-peach) !important;
+	--color-storegreen-11: var(--lc-gold) !important;
+	--color-storegreen-12: var(--lc-ink) !important;
+	--color-green-1: var(--lc-black) !important;
+	--color-green-2: var(--lc-black) !important;
+	--color-green-3: var(--lc-surface) !important;
+	--color-green-4: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-gold)) !important;
+	--color-green-5: color-mix(in srgb, var(--lc-surface) 65%, var(--lc-gold)) !important;
+	--color-green-6: color-mix(in srgb, var(--lc-surface) 50%, var(--lc-gold)) !important;
+	--color-green-7: var(--lc-gold) !important;
+	--color-green-8: var(--lc-gold) !important;
+	--color-green-9: var(--lc-gold) !important;
+	--color-green-10: var(--lc-peach) !important;
+	--color-green-11: var(--lc-gold) !important;
+	--color-green-12: var(--lc-ink) !important;
+	--color-accent-contrast: var(--lc-black) !important;
+	--color-text-light-title: var(--lc-ink) !important;
+	--color-text-light-subtitle: var(--lc-ink) !important;
+	--color-text-light-body: var(--lc-ink) !important;
+	--color-text-light-description: var(--lc-lavender) !important;
+	--color-text-light-note: var(--lc-peach) !important;
+}
+
+/* Steam's old dialogs and pop-up menus on store pages (age gates, Add to Cart notices, sort and
+ * share menus): picture drop shadows and grey boxes; a black panel with a lavender bank. */
+:is(.newmodal, .modal_box, .popup_block_new, .popup_body) { background: var(--lc-black) !important; background-image: none !important; box-shadow: inset 10px 0 0 var(--lc-lavender) !important; border: 0 !important; border-radius: 0 !important; color: var(--lc-ink) !important; }
+:is(.newmodal_header_border, .newmodal_header, .newmodal_content_border, .popup_block_new .shadow_ul, .popup_block_new .shadow_top, .popup_block_new .shadow_bottom, .popup_block_new .shadow_left, .popup_block_new .shadow_right, .popup_block_new [class*="shadow_"]) { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; }
+.newmodal_header .title_text, .newmodal_header { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .06em; }
+.popup_body .popup_menu_item:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+
 /* ------------------------------------------------------------ store rail */
 
-._-6WU-qJBwUo-, .XLbP8xOkCYw- { background: var(--lc-black) !important; }
+:is(div[data-featuretarget="store-menu-v7"] > div > div > div) { background: var(--lc-black) !important; }
 
-.XLbP8xOkCYw- { padding: 6px 0 !important; }
 
-.HSZQmX8poSc-, .G-MCErbqVAM- { gap: var(--lc-slice) !important; }
 
-/* Departments: segments, label low-right, black ink. */
-.G-MCErbqVAM- ._2U8ldyeSqVI-, .HSZQmX8poSc- > ._2U8ldyeSqVI- {
-	--lc-seg: var(--lc-lavender);
-	background: var(--lc-seg) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
-	height: 40px !important;
-	width: auto !important;
-	min-width: 0 !important;
-	flex: 0 0 auto !important;
-	white-space: nowrap;
-	align-items: flex-end !important;
-	padding: 0 10px 4px 16px !important;
-	font-size: 16px !important;
-	font-weight: 600 !important;
-	text-transform: uppercase !important;
-	letter-spacing: .06em !important;
-	box-shadow: none !important;
-}
 
-.G-MCErbqVAM- ._2U8ldyeSqVI-:first-child { border-radius: 20px 0 0 20px !important; padding-left: 28px !important; --lc-seg: var(--lc-peach); }
-.G-MCErbqVAM- ._2U8ldyeSqVI-:nth-child(2) { --lc-seg: var(--lc-lilac); }
-.G-MCErbqVAM- ._2U8ldyeSqVI-:nth-child(3) { --lc-seg: var(--lc-steel); }
-.G-MCErbqVAM- ._2U8ldyeSqVI-:nth-child(4) { --lc-seg: var(--lc-lavender); }
-.HSZQmX8poSc- > ._2U8ldyeSqVI- { --lc-seg: var(--lc-coral); }
 
-.G-MCErbqVAM- ._2U8ldyeSqVI-:hover, .HSZQmX8poSc- > ._2U8ldyeSqVI-:hover,
-.G-MCErbqVAM- ._2U8ldyeSqVI-[aria-expanded="true"] { --lc-seg: var(--lc-gold); }
 
-._2U8ldyeSqVI- *, .RVEYrzm4mGo- { color: var(--lc-black) !important; }
-._2U8ldyeSqVI- svg, ._2U8ldyeSqVI- svg * { fill: var(--lc-black) !important; stroke: var(--lc-black) !important; }
 
-/* Search: flat field well. */
-.Tx-rbJxeMFs-, .jagq1JLF1Dc-, .rFKwchjD-WU- {
-	background: var(--lc-black) !important;
-	border-radius: 0 !important;
-}
 
-.jagq1JLF1Dc- { box-shadow: inset 0 0 0 2px var(--lc-lavender) !important; height: 40px !important; }
-.rFKwchjD-WU- { color: var(--lc-ink) !important; font-size: 16px !important; text-transform: uppercase; letter-spacing: .06em; height: 40px !important; }
-.rFKwchjD-WU-::placeholder { color: var(--lc-disabled) !important; }
-.jagq1JLF1Dc-:focus-within { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
-.Tx-rbJxeMFs- button { background: var(--lc-lavender) !important; border-radius: 0 !important; height: 40px !important; }
-.Tx-rbJxeMFs- button svg * { fill: var(--lc-black) !important; }
 
-/* Wishlist + cart: the rail's outward caps. */
-.rQfSdlfLw80- { gap: var(--lc-slice) !important; align-items: stretch !important; }
 
-.rQfSdlfLw80- ._2U8ldyeSqVI- {
-	background: var(--lc-peach) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
-	height: 40px !important;
-	margin: 0 !important;
-	padding: 0 14px !important;
-	font-size: 16px !important;
-	font-weight: 600 !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	box-shadow: none !important;
-	align-self: center;
-}
 
-.rQfSdlfLw80- ._2U8ldyeSqVI-:last-child { background: var(--lc-gold) !important; border-radius: 0 20px 20px 0 !important; padding-right: 22px !important; }
-.rQfSdlfLw80- ._2U8ldyeSqVI-:hover { background: var(--lc-ink) !important; }
 
-/* Search suggestions popup: dialog rail. */
-.O2jUvAs3OiU- {
-	background: var(--lc-black) !important;
-	border: solid var(--lc-lavender);
-	border-width: 0 0 7px 11px;
-	border-radius: 0 0 0 22px;
-	box-shadow: none !important;
-}
 
-/* Hero takeover: keep the art, sweep a frame under it. */
-.home_page_takeover_link, #takeover_videos { box-shadow: inset 0 -10px 0 var(--lc-lavender); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Hero takeover: keep the art (its holder is exempt from the black reset above), sweep a frame under it. */
+.home_page_takeover_link,
+#takeover_videos { box-shadow: inset 0 -10px 0 var(--lc-lavender); }
 
 /* -------------------------------------------------------- record groups */
 
-.home_pagecontent_ctn, #home_maincap_v7 > .home_cluster_ctn {
+.home_pagecontent_ctn,
+#home_maincap_v7 > .home_cluster_ctn {
 	--lc-group: var(--lc-lavender);
 	position: relative;
 	background: transparent !important;
@@ -131,7 +188,8 @@ a:hover { color: var(--lc-gold) !important; }
 
 /* Bank bracket down the left gutter of each group: outer elbow at the top,
  * square base. */
-.home_pagecontent_ctn::before, #home_maincap_v7 > .home_cluster_ctn::before {
+.home_pagecontent_ctn::before,
+#home_maincap_v7 > .home_cluster_ctn::before {
 	content: '';
 	position: absolute;
 	left: 0;
@@ -151,7 +209,8 @@ a:hover { color: var(--lc-gold) !important; }
 	pointer-events: none;
 }
 
-.home_pagecontent_ctn::after, #home_maincap_v7 > .home_cluster_ctn::after { /* base foot */
+.home_pagecontent_ctn::after,
+#home_maincap_v7 > .home_cluster_ctn::after { /* base foot */
 	content: '';
 	position: absolute;
 	left: 0;
@@ -164,7 +223,8 @@ a:hover { color: var(--lc-gold) !important; }
 
 /* The group's console code on its foot (js/web/transitions.js storeGroups), black on the
  * group colour, after the foot block. */
-.home_pagecontent_ctn[data-lc-code]::after, #home_maincap_v7 > .home_cluster_ctn[data-lc-code]::after {
+.home_pagecontent_ctn[data-lc-code]::after,
+#home_maincap_v7 > .home_cluster_ctn[data-lc-code]::after {
 	content: attr(data-lc-code);
 	width: auto;
 	height: 18px;
@@ -180,7 +240,9 @@ a:hover { color: var(--lc-gold) !important; }
 }
 
 /* Section titles interrupt a rail running right. */
-.home_title_ctn, .title_grid, .tW10-at9cMc- {
+.home_title_ctn,
+.title_grid,
+:is(.DiscountsAndEventsReady > div:nth-child(1)) {
 	position: relative;
 	display: flex !important;
 	align-items: center;
@@ -188,20 +250,24 @@ a:hover { color: var(--lc-gold) !important; }
 	z-index: 1;
 }
 
-.home_title_ctn::after, .title_grid::after, .tW10-at9cMc-::after {
+.home_title_ctn::after,
+.title_grid::after,
+:is(.DiscountsAndEventsReady > div:nth-child(1))::after {
 	content: '';
 	position: absolute;
 	left: 0; /* the elbow's arm comes in to here (.home_pagecontent_ctn::before) */
 	right: 0;
 	top: 14px;
 	height: 12px;
-	background: var(--lc-group, var(--lc-lavender));
+	/* The rail runs in the group colour and ends in a short coral seam block, as console seams do. */
+	background: linear-gradient(to right, var(--lc-group, var(--lc-lavender)) 0 calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px));
 	border-radius: 0 6px 6px 0;
 	z-index: -1;
 }
 
 /* Widget headers (Your Personal Calendar, Discovery Queue): titled like the rest. */
-.home_page_content .WidgetHeaderCtn > :first-child, .WidgetHeaderCtn .bKJhafR0h9g- {
+.home_page_content .WidgetHeaderCtn > :first-child,
+.WidgetHeaderCtn :is(.WidgetHeaderCtn > div:nth-child(1)) {
 	color: var(--lc-gold) !important;
 	font-family: var(--lc-font) !important;
 	font-size: 24px !important;
@@ -209,9 +275,12 @@ a:hover { color: var(--lc-gold) !important; }
 	letter-spacing: .05em !important;
 	text-transform: uppercase !important;
 }
-.WidgetHeaderCtn .MFeNsPbs3Hc- { color: var(--lc-peach) !important; font-family: var(--lc-font) !important; letter-spacing: .04em; }
+.WidgetHeaderCtn :is(.WidgetHeaderCtn > div:nth-child(2)) { color: var(--lc-peach) !important; font-family: var(--lc-font) !important; letter-spacing: .04em; }
 
-.home_title, .home_section_title, .txCSzBxQT1Q-, .home_title_ctn > :first-child {
+.home_title,
+.home_section_title,
+:is(.DiscountsAndEventsReady div[role="heading"]),
+.home_title_ctn > :first-child {
 	background: var(--lc-black) !important;
 	color: var(--lc-gold) !important;
 	font-size: 28px !important;
@@ -226,13 +295,16 @@ a:hover { color: var(--lc-gold) !important; }
 .home_section_subtitle { color: var(--lc-peach) !important; font-family: var(--lc-font) !important; font-size: 14px !important; letter-spacing: .08em !important; text-transform: uppercase !important; background: var(--lc-black); padding: 0 8px; }
 /* "Because you played <game>": a title like the others, the game named in peach. */
 .recommended_by_deep_dive_title { color: var(--lc-peach) !important; text-transform: uppercase !important; letter-spacing: .05em !important; }
-/* Your Personal Calendar (a React widget with its own title). */
-.IdjQXo6E9yc- { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; font-size: 26px !important; font-weight: 500 !important; letter-spacing: .05em !important; text-transform: uppercase !important; }
-.sGDLZ2AYREY- { color: var(--lc-peach) !important; font-family: var(--lc-font) !important; letter-spacing: .04em; }
+
+
 
 /* Commands: peach endcaps. */
-.btnv6_white_transparent, .btnv6_blue_hoverfade, .btn_small_tall, ._9wiEHoTVAzs-, .znS2DqGQQHM-,
-.see_more_link a, .home_actions_ctn a, .btn_medium {
+.btnv6_white_transparent,
+.btnv6_blue_hoverfade,
+.btn_small_tall,
+.see_more_link a,
+.home_actions_ctn a,
+.btn_medium {
 	background: var(--lc-peach) !important;
 	color: var(--lc-black) !important;
 	border: 0 !important;
@@ -244,18 +316,32 @@ a:hover { color: var(--lc-gold) !important; }
 	text-shadow: none !important;
 }
 
-.btnv6_white_transparent > span, .btnv6_blue_hoverfade > span, .btn_small_tall > span, .btn_medium > span {
+.btnv6_white_transparent > span,
+.btnv6_blue_hoverfade > span,
+.btn_small_tall > span,
+.btn_medium > span {
 	background: transparent !important;
 	color: var(--lc-black) !important;
 	border-radius: 0 !important;
 }
 
-.btnv6_white_transparent:hover, .btnv6_blue_hoverfade:hover, .btn_small_tall:hover, .znS2DqGQQHM-:hover { background: var(--lc-gold) !important; }
+.btnv6_white_transparent:hover,
+.btnv6_blue_hoverfade:hover,
+.btn_small_tall:hover { background: var(--lc-gold) !important; }
+/* Their label stays black on the gold hover (Steam turns it white, the a:hover rule gold). */
+:is(.btnv6_white_transparent, .btnv6_blue_hoverfade, .btn_small_tall, .see_more_link a, .home_actions_ctn a, .btn_medium):hover,
+:is(.btnv6_white_transparent, .btnv6_blue_hoverfade, .btn_small_tall, .btn_medium):hover > span { color: var(--lc-black) !important; }
+/* The Community Recommends card: Steam's pale blue links, slate meta, white game name. */
+.community_recommendation_app .app_name { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; }
+.community_recommendation_app :is(.view_more a, .persona_name a) { color: var(--lc-lavender) !important; }
+.community_recommendation_app :is(.view_more a, .persona_name a):hover { color: var(--lc-gold) !important; }
+.community_recommendation_app .hours { color: var(--lc-lilac) !important; }
 
 /* Carousel arrows: flat peach endcaps. */
 /* The wide main carousel's arrow areas also hold neighbour previews, so
  * only the arrow glyph itself becomes the endcap. */
-.arrow, .carousel_container .arrow { background-color: transparent !important; box-shadow: none !important; opacity: 1 !important; }
+.arrow,
+.carousel_container .arrow { background-color: transparent !important; box-shadow: none !important; opacity: 1 !important; }
 
 .arrow > div {
 	position: relative;
@@ -269,33 +355,59 @@ a:hover { color: var(--lc-gold) !important; }
 
 /* Steam turns the left glyph over with a transform, which also flipped the cap, and its
  * glyph is a CDN image in Steam's colours; ours is a flat triangle. */
-.arrow.left > div, .arrow.right > div { background-image: none !important; transform: none !important; }
-.arrow.left > div::after, .arrow.right > div::after { content: ''; position: absolute; inset: 0; background: var(--lc-black); }
+.arrow.left > div,
+.arrow.right > div { background-image: none !important; transform: none !important; }
+.arrow.left > div::after,
+.arrow.right > div::after { content: ''; position: absolute; inset: 0; background: var(--lc-black); }
 .arrow.left > div::after { clip-path: polygon(30% 50%, 68% 38%, 68% 62%); }
 .arrow.right > div::after { clip-path: polygon(70% 50%, 32% 38%, 32% 62%); }
 .arrow.left > div { left: 10px; border-radius: 999px 0 0 999px !important; } /* in the gap between the bank and the content, off the trim */
 .arrow.right > div { border-radius: 0 999px 999px 0 !important; }
 .arrow:hover > div { background-color: var(--lc-gold) !important; }
 
-.carousel_thumbs > div, .carousel_items .focus ~ * { border-radius: 0 !important; }
+.carousel_thumbs > div,
+.carousel_items .focus ~ * { border-radius: 0 !important; }
 .carousel_thumbs > div { background: var(--lc-surface) !important; height: 8px !important; }
 .carousel_thumbs > div.focus { background: var(--lc-gold) !important; }
 
 /* Main capsule info panel. */
-.store_main_capsule .info, .home_cluster_ctn .info { background: var(--lc-black) !important; box-shadow: inset 8px 0 0 var(--lc-lavender); }
+.store_main_capsule .info,
+.home_cluster_ctn .info { background: var(--lc-black) !important; box-shadow: inset 8px 0 0 var(--lc-lavender); }
 .store_main_capsule .app_name { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; }
-.store_main_capsule .reason, .store_main_capsule .reason * { color: var(--lc-peach) !important; }
-.store_main_capsule .app_tag { background: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 0 !important; }
+.store_main_capsule .reason,
+.store_main_capsule .reason * { color: var(--lc-peach) !important; }
+.store_main_capsule .tags > span { background: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 0 !important; }
 
 /* Capsules: plain plates, the hovered one carries the gold marker. */
-.store_capsule, .tab_item, .sale_capsule, .special_tiny_cap, .store_main_capsule, .capsule {
+.store_capsule,
+.tab_item,
+.sale_capsule,
+.special_tiny_cap,
+.store_main_capsule,
+.capsule {
 	border-radius: 0 !important;
 	box-shadow: none !important;
 }
 
-.store_capsule:hover, .sale_capsule:hover, .special_tiny_cap:hover {
-	box-shadow: 0 8px 0 var(--lc-gold) !important;
+/* The hovered or focused one: four gold corner brackets over the art (element:bracket, the
+ * focus mark of a scanner well), instead of a bar under it. One shape, masked to its corners. */
+.store_capsule,
+.sale_capsule,
+.special_tiny_cap { position: relative; }
+:is(.store_capsule, .sale_capsule, .special_tiny_cap):is(:hover, :focus-visible, .focus)::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 6;
+	box-sizing: border-box;
+	border: 4px solid var(--lc-gold);
+	-webkit-mask: conic-gradient(at 22px 22px, transparent 75%, var(--lc-black) 0) 0 0 / calc(100% - 22px) calc(100% - 22px);
+	mask: conic-gradient(at 22px 22px, transparent 75%, var(--lc-black) 0) 0 0 / calc(100% - 22px) calc(100% - 22px);
+	pointer-events: none;
 }
+
+/* Discounts & Events: Steam paints each slide's plate with a navy grid pattern in its ::before. */
+.DiscountsAndEventsReady .carousel__inner-slide > * > .Panel::before { background: var(--lc-surface) !important; -webkit-mask-image: none !important; mask-image: none !important; }
 
 /* Main carousel: the capsules either side of the focused one are framed and dimmed,
  * standby panels behind a lilac bracket, instead of bare art (user note 26). */
@@ -317,8 +429,10 @@ a:hover { color: var(--lc-gold) !important; }
 #home_maincap_v7:not(.carousel_wide_mode) .carousel_container.maincap .store_main_capsule:not(.focus):hover::after { border-color: var(--lc-gold); background: rgba(0, 0, 0, .25); }
 
 /* Prices: gold discount ID block, light final price. */
-.discount_block, .discount_prices { background: var(--lc-black) !important; border-radius: 0 !important; }
-.discount_pct, .bundle_base_discount { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; font-weight: 600 !important; }
+.discount_block,
+.discount_prices { background: var(--lc-black) !important; border-radius: 0 !important; }
+.discount_pct,
+.bundle_base_discount { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; font-weight: 600 !important; }
 .discount_final_price { color: var(--lc-ink) !important; }
 .discount_original_price { color: var(--lc-disabled) !important; }
 
@@ -326,7 +440,8 @@ a:hover { color: var(--lc-gold) !important; }
 
 .home_tabs_row_ctn { display: flex; gap: var(--lc-slice); }
 
-.home_tab_button, .home_tabs_row .tab_content {
+.home_tab_button,
+.home_tabs_row .tab_content {
 	background: var(--lc-lavender) !important;
 	color: var(--lc-black) !important;
 	border-radius: 0 !important;
@@ -351,7 +466,9 @@ a:hover { color: var(--lc-gold) !important; }
 	border: 0 !important;
 }
 
-.tab_item_content, .tab_item_cap, .tab_item .tab_item_discount { background: transparent !important; }
+.tab_item_content,
+.tab_item_cap,
+.tab_item .tab_item_discount { background: transparent !important; }
 .home_tab_button:first-child { border-radius: 18px 0 0 18px !important; }
 .home_tab_button:hover { background: var(--lc-ink) !important; }
 
@@ -362,21 +479,31 @@ a:hover { color: var(--lc-gold) !important; }
 	border: 0 !important;
 }
 
-.tab_item, .tab_row_item {
+.tab_item,
+.tab_row_item {
 	background: var(--lc-black) !important;
 	border-bottom: 2px solid var(--lc-surface) !important;
 }
 
-.tab_item:hover, .tab_item.focus, .tab_row_item:hover, .tab_row_item.focus {
+.tab_item:hover,
+.tab_item.focus,
+.tab_row_item:hover,
+.tab_row_item.focus {
 	background: var(--lc-surface) !important;
 	box-shadow: inset 12px 0 0 var(--lc-gold) !important;
 }
 
-.tab_item_name, .tab_item_title { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .04em; }
-.tab_item.focus .tab_item_name, .tab_item:hover .tab_item_name, .tab_row_item:hover .tab_item_title, .tab_row_item.focus .tab_item_title { color: var(--lc-gold) !important; }
-.tab_item_details, .tab_item_top_tags { color: var(--lc-peach) !important; }
+.tab_item_name,
+.tab_item_title { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .04em; }
+.tab_item.focus .tab_item_name,
+.tab_item:hover .tab_item_name,
+.tab_row_item:hover .tab_item_title,
+.tab_row_item.focus .tab_item_title { color: var(--lc-gold) !important; }
+.tab_item_details,
+.tab_item_top_tags { color: var(--lc-peach) !important; }
 
-.tab_preview_container, .tab_preview {
+.tab_preview_container,
+.tab_preview {
 	background: var(--lc-black) !important;
 	border-left: 11px solid var(--lc-lavender);
 	border-radius: 22px 0 0 0;
@@ -385,8 +512,13 @@ a:hover { color: var(--lc-gold) !important; }
 .tab_preview h2 { color: var(--lc-gold) !important; text-transform: uppercase; }
 
 /* Account blocks / Steam Deck / curators: black wells with rails. */
-.home_deck_section.ctn_background, .ctn_background, .home_account_ctn, .apps_recommended_by_curators,
-.home_page_gutter_block, .personal_calendar_ctn, .steam_curators_grid_ctn {
+.home_deck_section.ctn_background,
+.ctn_background,
+.home_account_ctn,
+.apps_recommended_by_curators,
+.home_page_gutter_block,
+.personal_calendar_ctn,
+.steam_curators_grid_ctn {
 	background: var(--lc-black) !important;
 	background-image: none !important;
 	border-radius: 0 !important;
@@ -400,18 +532,52 @@ a:hover { color: var(--lc-gold) !important; }
 /* Steam-blue leftovers from the full-scroll scan. Scoped to the front page
  * body (.home_page_body_ctn) because store.css also loads on the app page. */
 
-/* Capsule flags: wishlist lavender, owned peach. */
-.home_page_body_ctn .ds_flag.ds_wishlist_flag { background-color: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
-.home_page_body_ctn .ds_flag.ds_owned_flag { background-color: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+/* Capsule flags on every store page (not only the front page): wishlist lavender, owned peach. */
+.ds_flag.ds_wishlist_flag { background-color: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+.ds_flag.ds_owned_flag { background-color: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+/* Platform glyphs (search rows, purchase panels): Steam draws them as white SVG pictures from its
+ * CDN, which sends no CORS header, so they cannot be used as masks by URL. The same three shapes
+ * (Steam's own icon_platform_win / _mac / _steamos SVGs) are inlined here as masks over a lavender
+ * fill, so the glyphs follow the palette. */
+span.platform_img:is(.win, .mac, .linux) {
+	background: var(--lc-lavender) !important;
+	opacity: 1 !important; /* Steam dims them to .3, which read as grey on black */
+	-webkit-mask: var(--lc-plat) center / contain no-repeat;
+	mask: var(--lc-plat) center / contain no-repeat;
+}
+span.platform_img.win { --lc-plat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E %3Crect  width='60.834' height='60.835' /%3E %3Crect x='67.165'  width='60.835' height='60.835' /%3E %3Crect y='67.164'  width='60.834' height='60.836' /%3E %3Crect x='67.165' y='67.164'  width='60.835' height='60.836' /%3E %3C/svg%3E"); }
+span.platform_img.mac { --lc-plat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E %3Cpath d='M138.365,26.557c16.139-21.272,38.578-21.376,38.578-21.376s3.336,19.999-12.696,39.266 c-17.12,20.572-36.58,17.206-36.58,17.206S124.012,45.473,138.365,26.557z' /%3E %3Cpath d='M129.719,75.662c8.305,0,23.713-11.413,43.771-11.413c34.527,0,48.109,24.566,48.109,24.566s-26.565,13.583-26.565,46.54 c0,37.179,33.093,49.991,33.093,49.991s-23.134,65.112-54.38,65.112c-14.353,0-25.509-9.672-40.631-9.672 c-15.41,0-30.702,10.032-40.662,10.032c-28.533,0-64.581-61.765-64.581-111.414c0-48.849,30.512-74.474,59.13-74.474 C105.61,64.933,120.047,75.662,129.719,75.662z' /%3E %3C/svg%3E"); }
+span.platform_img.linux { --lc-plat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E %3Cpath  d='M127.374,5.355c-64.404,0-117.167,49.661-122.18,112.77l65.712,27.171 c5.567-3.808,12.293-6.032,19.53-6.032c0.649,0,1.294,0.017,1.934,0.051l29.226-42.354c0-0.202-0.005-0.399-0.005-0.598 c0-25.496,20.74-46.241,46.237-46.241c25.498,0,46.238,20.745,46.238,46.241c0,25.494-20.74,46.242-46.238,46.242 c-0.352,0-0.698-0.011-1.047-0.021l-41.68,29.741c0.022,0.546,0.041,1.095,0.041,1.644c0,19.141-15.569,34.707-34.706,34.707 c-16.796,0-30.843-11.99-34.026-27.869l-46.993-19.43c14.55,51.464,61.831,89.189,117.957,89.189 c67.713,0,122.604-54.893,122.604-122.604C249.979,60.244,195.086,5.355,127.374,5.355' /%3E %3Cpath  d='M82.026,191.387l-15.061-6.22c2.67,5.56,7.285,10.208,13.418,12.767 c13.25,5.521,28.531-0.771,34.054-14.027c2.674-6.416,2.694-13.5,0.04-19.93c-2.646-6.431-7.64-11.451-14.063-14.129 c-6.371-2.647-13.196-2.552-19.198-0.291l15.561,6.437c9.776,4.073,14.396,15.299,10.324,25.071 C103.031,190.841,91.801,195.464,82.026,191.387' /%3E %3Cpath  d='M198.639,96.359c0-16.987-13.82-30.809-30.809-30.809c-16.987,0-30.813,13.821-30.813,30.809 c0,16.988,13.824,30.806,30.813,30.806S198.639,113.347,198.639,96.359 M144.736,96.306c0-12.783,10.363-23.142,23.145-23.142 c12.783,0,23.145,10.359,23.145,23.142c0,12.783-10.36,23.142-23.145,23.142C155.1,119.447,144.736,109.089,144.736,96.306' /%3E %3C/svg%3E"); }
+/* The React capsules (hubs, sales) draw the same glyphs as inline SVG icons: fill them directly. */
+svg:is(.SVGIcon_WindowsLogo, .SVGIcon_AppleLogo, .SVGIcon_SteamLogo, .SVGIcon_LinuxLogo),
+svg:is(.SVGIcon_WindowsLogo, .SVGIcon_AppleLogo, .SVGIcon_SteamLogo, .SVGIcon_LinuxLogo) :is(path, rect, polygon, circle) { fill: var(--lc-lavender) !important; }
+/* Online friend avatars (search hovers, header): peach as on community pages, not Steam's blue gradient; in-game keeps Steam's colour. */
+:is(.playerAvatar.online, .playerAvatar.online img) { background: var(--lc-peach) !important; }
 
-/* Calendar "NEW" tag. */
-.home_page_body_ctn .x8jWPgfdVoI- { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+
 
 /* Gift card link and deal tags: flat command and tag fills, no blue gradient. */
 .home_page_body_ctn .home_gift_card_link { background: var(--lc-peach) !important; border-radius: 0 !important; }
 .home_page_body_ctn .home_gift_card_link * { color: var(--lc-black) !important; }
-.home_page_body_ctn .jxYpM-g5fRs- { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
-.home_page_body_ctn .jxYpM-g5fRs- * { color: var(--lc-black) !important; }
+/* Its picture is three Steam-blue gift cards: the command reads without it. */
+.home_page_body_ctn .home_gift_card_link img.home_gift_card_img { display: none !important; }
+.home_page_body_ctn .home_gift_card_link { padding: 0 12px !important; border-radius: 0 15px 15px 0 !important; }
+/* Top Played on Steam Deck: its head is padded 24 px down, so the title hung under its rail. */
+.home_deck_section .title_grid { padding-top: 0 !important; }
+/* Browse by Category: Steam's white label pills on the art; square tiles like every capsule. */
+.home_page_body_ctn .content_hub_capsule_ctn span.label { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 14px 14px 0 !important; letter-spacing: .06em; }
+.home_page_body_ctn .content_hub_capsule_ctn,
+.home_page_body_ctn .content_hub_capsule_ctn *:not(span.label) { border-radius: 0 !important; }
+/* Wishlist and DLC wells: the price row's black field ran the whole capsule width. */
+#home_wishlistdlc_section .discount_block { background: transparent !important; }
+/* Tab rows: Steam's white tag and date lines. */
+.tab_item_col .tab_item_tags,
+.tab_item_col .tab_item_tags .top_tag { color: var(--lc-peach) !important; }
+.tab_item_col .tab_item_release_date { color: var(--lc-lavender) !important; }
+.home_page_body_ctn .see_more_link .see_more_text { color: var(--lc-ink) !important; }
+.tab_preview .tab_title { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; }
+
+
 
 /* Discounts and events slider scrim: a black field, not a navy one. */
 .home_page_body_ctn [class*="horizontalSlider___"] { background-image: none !important; }
@@ -420,11 +586,16 @@ a:hover { color: var(--lc-gold) !important; }
 .home_page_body_ctn .home_discount_games_ctn { background: var(--lc-surface) !important; background-image: none !important; }
 
 /* Calendar day cards: flat surface, keep the art tiles; today keeps its highlight. */
-.home_page_body_ctn .maxz19gKOQc-:not(._8XPG-IbvHHs-) { background: var(--lc-surface) !important; }
+.personal_calendar_ctn .carousel__inner-slide > .Panel { background: var(--lc-surface) !important; background-image: none !important; }
+/* Today: Steam's blue-purple gradient becomes a surface card framed in gold. Only a hashed class
+ * marks today (see the HASHED block). */
 
-/* "Explore Your Discovery Queue" banner: black well, lavender rail, art kept. */
-.home_page_body_ctn .XXXE46GLJ04- { background: var(--lc-black) !important; box-shadow: inset 10px 0 0 var(--lc-lavender); }
-.home_page_body_ctn .tyZYjXnErOU- { background-color: transparent !important; }
+
+
+
+
+
+
 
 /* Curator, recently-updated and developer cards: body text plates on surface. */
 .home_page_body_ctn .curator_capsule_ctn { background: var(--lc-surface) !important; }
@@ -435,9 +606,7 @@ a:hover { color: var(--lc-gold) !important; }
 /* Category tiles: a black scrim instead of a tinted one. */
 .home_page_body_ctn .content_hub_carousel .gradient { background-image: none !important; }
 
-/* Price blocks: peach discount, gold final price. */
-.home_page_body_ctn .discount_pct, .home_page_body_ctn .bundle_base_discount { background: var(--lc-peach) !important; color: var(--lc-black) !important; }
-.home_page_body_ctn .discount_final_price { color: var(--lc-gold) !important; }
+/* Price blocks: the store-wide gold discount block and ink final price (surface:store). */
 
 /* Carousel arrows: coral caps, gold on hover. */
 .home_page_body_ctn .arrow > div { background-color: var(--lc-coral) !important; }
@@ -449,23 +618,23 @@ a:hover { color: var(--lc-gold) !important; }
 .home_page_body_ctn .see_more_link .see_more_text { background: var(--lc-black); padding: 0 6px; }
 
 /* Tab bank: segments join with a black seam, no gap. */
-.home_page_body_ctn .tabs_menu_ctn, .home_page_body_ctn .home_tabs_row_ctn { gap: 0 !important; }
+.home_page_body_ctn .tabs_menu_ctn,
+.home_page_body_ctn .home_tabs_row_ctn { gap: 0 !important; }
 .home_page_body_ctn .home_tab_button + .home_tab_button { border-left: 3px solid var(--lc-black) !important; }
 
 /* Capsule art keeps its shape while lazy images load: no rail shift. */
 .home_page_body_ctn .capsule_image_ctn { aspect-ratio: 87 / 50; }
 
 /* Store header strip under the nav: black, not Steam slate. */
-.hjG2apu1gQc- { background: var(--lc-black) !important; }
+:is(div[data-featuretarget="store-menu-v7"] div[role="presentation"]) { background: var(--lc-black) !important; }
 
 /* Footer copy: prose at 14 px (rule 7 minimum). */
 #footer p { font-size: 14px !important; line-height: 1.45 !important; }
 
 /* Discovery banner header wrapper: its own blue gradient. */
-.home_page_body_ctn .dycaOmod9zw- { background: var(--lc-black) !important; }
+.home_page_body_ctn .WidgetHeaderCtn { background: var(--lc-black) !important; }
 
-/* See-more hover: Steam turns the label gold, which then sits on the gold fill. */
-.home_page_body_ctn .znS2DqGQQHM-:hover, .home_page_body_ctn .znS2DqGQQHM-:hover * { color: var(--lc-black) !important; }
+
 
 /* Review summaries: Steam's blue text becomes lavender. */
 .home_page_body_ctn .game_review_summary { color: var(--lc-lavender) !important; }
@@ -475,147 +644,90 @@ a:hover { color: var(--lc-gold) !important; }
 /* The store's loading placeholder (the bar's stand-in until its React loads): Steam's slate radial gradient. */
 .PlaceholderInner { background: var(--lc-black) !important; background-image: none !important; }
 
-.XLbP8xOkCYw- { box-shadow: none !important; }
-.vph-SVDaiKo- { background: var(--lc-black) !important; } /* Steam's blue underline on the open tab */
+
+ /* Steam's blue underline on the open tab */
 .supernav_container a.menuitem { color: var(--lc-lavender) !important; }
 
 /* The menu slides in from the left, like the pages do. */
-/* The open menu is a panel of its own: bank down the left, sweeping into a closing rail
- * (note 42). It wipes out to the right from the bank, in steps, the frame with it. */
-.RZQWX-64UNU- .zYCq2k90p58- {
-	box-sizing: border-box;
-	background: var(--lc-black) !important;
-	border: solid var(--lc-steel);
-	border-width: 0 0 10px 16px;
-	border-radius: 0 0 10px 34px !important;
-	animation: lc-nav-menu .22s steps(11, end) both;
-}
+
 @keyframes lc-nav-menu {
 	from { clip-path: inset(0 100% 0 0); }
 	to { clip-path: inset(0 0 0 0); }
 }
-@media (prefers-reduced-motion: reduce) { .zYCq2k90p58- { animation: none; } }
+
 
 /* While a menu is open the header stretches over the page with Steam's dim layer in it; only the bar itself is opaque. */
-._-6WU-qJBwUo-:has(.hjG2apu1gQc-) { background: transparent !important; }
-.hjG2apu1gQc- { background: rgba(0, 0, 0, .7) !important; }
+:is(div[data-featuretarget="store-menu-v7"] > div > div > div):has(:is(div[data-featuretarget="store-menu-v7"] div[role="presentation"])) { background: transparent !important; }
+:is(div[data-featuretarget="store-menu-v7"] div[role="presentation"]) { background: rgba(0, 0, 0, .7) !important; }
 
-.RZQWX-64UNU- * { border-radius: 0 !important; }
-.dUvJZktS6bk- { background: var(--lc-black) !important; box-shadow: none !important; }
-/* Steam's two gradient art banners: plain command blocks. */
-.a-U-GT11cxQ- { background-image: none !important; background-color: var(--lc-lilac) !important; border-radius: 0 !important; }
-.a-U-GT11cxQ-:nth-of-type(2n) { background-color: var(--lc-steel) !important; }
-.a-U-GT11cxQ-:hover { background-color: var(--lc-gold) !important; }
-.a-U-GT11cxQ- > *:not(span) { display: none !important; }
-.RZQWX-64UNU- .Eo26qLDIMO0- { background: none !important; box-shadow: none !important; }
-.QHiQcR8jG10- { background: var(--lc-surface) !important; }
-.dt7BOP7ytNI- { background: var(--lc-surface) !important; }
-.MX-rRQsC3sw- { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .1em; }
-.dHREWQDYPkI-, .O4mC93OYTTQ-, .Cnw9IXSgr7I- { color: #c9bfae !important; }
-.JBijjejcvmo- { color: var(--lc-ink) !important; }
-.RZQWX-64UNU- a:hover, .SP5O0fmwX5g-:hover, .cYQ47CXd3vU-:hover { color: var(--lc-gold) !important; }
 
-/* Steam's white plates and call-to-action buttons. */
-.Eo26qLDIMO0-, .M6mNSwpY86U-, ._63UhqCkJDPs-, ._7LZ74DkC-IQ-, .D99kHv4fRj8- {
-	background: var(--lc-gold) !important;
-	color: var(--lc-black) !important;
-}
-.m07F-6-CvWk- { color: var(--lc-black) !important; }
-.G2kxyJoDZqw- { background: var(--lc-surface) !important; color: var(--lc-lavender) !important; }
-.JhiIqI-S0Js- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
 
-/* ------------------------------------------------- chips Steam draws in green and blue */
 
-.kjiBcsaqA8o-, .nw-DtQ670Sc-, .TSCZ-XXe31E- { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
-.kjiBcsaqA8o- *, .cCmCiA6FCMc- { color: var(--lc-black) !important; }
-.eNdjZ1XB-fk- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .bar > .value { background: var(--lc-gold) !important; }
-.tags > a, .tags > span, .deep_dive_tag { background: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 0 !important; }
+.tags > a,
+.tags > span,
+.deep_dive_tag { background: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 0 !important; }
 
 /* Capsule hover: the trailer plays flat, and the options flag is a gold plate. */
 .sale_capsule_video { box-shadow: none !important; border-radius: 0 !important; }
 .ds_options > div { background: var(--lc-gold) !important; color: var(--lc-black) !important; box-shadow: none !important; border-radius: 0 !important; }
 
-/* View > Update News (the "Special Offers" window's page). A popup, so it has no page
- * rails or debug bar of its own: css/client-windows.css frames the window. Steam stacks a
- * blurred copy of the art behind each message and a big centred heading. */
-html:has(.-ImanFHLAwA-) #lc-web-frame { display: none !important; }
-html:has(.-ImanFHLAwA-) #lc-debug-host { visibility: hidden !important; } /* its inline display wins */
-html:has(.-ImanFHLAwA-) body { padding: 0 !important; }
-.-ImanFHLAwA- { background: var(--lc-black) !important; background-image: none !important; width: 100% !important; }
-.JZpXsA-Xgmo- > .hoF4iyYjP-8- { display: none !important; } /* the blurred copy; the real art uses the same class deeper in */
 
-/* Every level fits the window, so nothing runs under the pager or scrolls. */
-.ZhQhX7pr9lA- { width: 100% !important; height: calc(100vh - 44px) !important; }
-.OUppgysE0Mk-, .yTfJh4717Do-, .GouFTCf51tc- { width: 100% !important; height: 100% !important; }
-.GouFTCf51tc- { overflow: hidden !important; }
-.JZpXsA-Xgmo-, .fCMJE9GFrl4-, .UDBCx7hHil8- { width: 100% !important; height: 100% !important; }
-.JZpXsA-Xgmo- { box-sizing: border-box; padding: 0 !important; justify-content: flex-start !important; }
+ 
 
-.IKG0vEoSOA8- { height: auto !important; padding: 0 0 6px !important; }
-.n4IOVFejo90- {
-	height: auto !important;
-	justify-content: flex-start !important;
-	background: none !important;
-	color: var(--lc-gold) !important;
-	-webkit-text-fill-color: var(--lc-gold) !important;
-	font-size: 28px !important;
-	font-weight: 500 !important;
-	line-height: 1.1 !important;
-	letter-spacing: .05em;
-	text-transform: uppercase;
-}
+ 
 
-.JZpXsA-Xgmo- img { border-radius: 0 !important; max-height: calc(100vh - 118px); object-fit: contain; }
-._4av218OCtYs- { box-shadow: none !important; border-radius: 0 !important; }
-.ZvA83f32Rb8- { background: rgba(0, 0, 0, .55) !important; }
-.ZQJlDRLSD2I- { background: var(--lc-gold) !important; border-radius: 0 !important; }
-.ZQJlDRLSD2I- * { fill: var(--lc-black) !important; }
 
-.cwi8pT-5toI- { margin-top: 6px !important; }
-.nzSsIHRDj78- { margin-bottom: 0 !important; }
-.gxR5Tw6uJCI- { height: 36px !important; background: var(--lc-lavender) !important; color: var(--lc-black) !important; font-size: 16px !important; border-radius: 0 18px 18px 0 !important; }
-.gxR5Tw6uJCI-:hover { background: var(--lc-gold) !important; }
-.gxR5Tw6uJCI- * { color: var(--lc-black) !important; }
-.ZLlm68-AqhM- { height: 36px !important; }
 
-/* The pager: one short row. */
-._4fnvcJcUDX8- { height: 44px !important; margin: 0 !important; }
-.y0FnhcY7vxo- { width: 100% !important; height: 100% !important; padding: 0 !important; align-items: center !important; }
-._1xe7rr61Sxs- { color: var(--lc-lavender) !important; font-size: 13px !important; text-transform: uppercase; letter-spacing: .06em; }
-.S4heXFJ-jNg- { background: var(--lc-surface) !important; border-radius: 0 !important; width: 18px !important; height: 8px !important; }
-.S4heXFJ-jNg-.gHoA3r84Hvo- { background: var(--lc-gold) !important; }
-._5sB1JM0Iyds- { opacity: 1 !important; }
-._5sB1JM0Iyds- svg * { fill: var(--lc-lavender) !important; stroke: var(--lc-lavender) !important; }
-._5sB1JM0Iyds-:hover svg * { fill: var(--lc-gold) !important; stroke: var(--lc-gold) !important; }
 
-/* Discovery Queue: a command panel, not a black plate over its own art (user: "bare").
- * Gold endcap on the left with the call to engage; the queue art shows through on the right. */
-.q6mo6TFfdDs-.mzAzU7-I6qg- { border-radius: 0 75px 75px 0 !important; overflow: hidden; }
-.q6mo6TFfdDs-.mzAzU7-I6qg- > .WidgetHeaderCtn {
-	background: linear-gradient(to right, var(--lc-black) 0 40%, transparent 85%) !important;
-	padding-left: 120px !important;
-	box-sizing: border-box;
-}
-.q6mo6TFfdDs-.mzAzU7-I6qg- > .WidgetHeaderCtn::before {
-	content: 'ENGAGE';
-	position: absolute;
-	left: 0; top: 0; bottom: 0;
-	width: 100px;
-	display: flex;
-	align-items: flex-end;
-	justify-content: flex-end;
-	padding: 0 10px 8px 0;
-	box-sizing: border-box;
-	background: var(--lc-gold);
-	border-radius: 75px 0 0 75px;
-	color: var(--lc-black);
-	font-family: var(--lc-font);
-	font-size: 15px;
-	font-weight: 600;
-	letter-spacing: .1em;
-}
-.q6mo6TFfdDs-.mzAzU7-I6qg-:hover > .WidgetHeaderCtn::before { background: var(--lc-ink); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ------------------------------------------------ endless recommendation feed
  * (#content_more, below the footer: most of the front page). User: "bare minimum". */
@@ -661,11 +773,13 @@ html:has(.-ImanFHLAwA-) body { padding: 0 !important; }
 /* Art and screenshots sit in black wells with a slice between them; hover marks gold. */
 .home_content.single .screenshots { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
 .home_content.single .screenshot.thumbnail { width: 100% !important; height: auto !important; aspect-ratio: 264 / 136; object-fit: cover; margin: 0 !important; box-shadow: none !important; }
-.home_content.single .screenshot.thumbnail:hover, .home_content.single .capsule_image_ctn:hover { outline: 3px solid var(--lc-gold); outline-offset: -3px; }
+.home_content.single .screenshot.thumbnail:hover,
+.home_content.single .capsule_image_ctn:hover { outline: 3px solid var(--lc-gold); outline-offset: -3px; }
 .home_content.single .discount_block_ctn { margin-top: 6px; }
 
 /* Genre rows ("Horror games: due to your recent playtime…"): titled like the sections. */
-#content_more .home_content h2:not(.single_title), .home_content.twowide h2 {
+#content_more .home_content h2:not(.single_title),
+.home_content.twowide h2 {
 	color: var(--lc-peach) !important;
 	font-family: var(--lc-font) !important;
 	font-size: 14px !important;
@@ -675,17 +789,19 @@ html:has(.-ImanFHLAwA-) body { padding: 0 !important; }
 	padding-bottom: 6px !important;
 	margin-bottom: 10px !important;
 }
-#content_more .home_content h2:not(.single_title) > a, .home_content.twowide h2 > a {
+#content_more .home_content h2:not(.single_title) > a,
+.home_content.twowide h2 > a {
 	color: var(--lc-gold) !important;
 	font-size: 24px !important;
 	font-weight: 500;
 	letter-spacing: .05em;
 	margin-right: 10px;
 }
-#content_more .home_content h2:not(.single_title) .header_inline, .home_content.twowide h2 .header_inline { color: var(--lc-peach) !important; }
+#content_more .home_content h2:not(.single_title) .header_inline,
+.home_content.twowide h2 .header_inline { color: var(--lc-peach) !important; }
 
 /* ------------------------------------------------------------- footer */
-footer.bV2ueI7Mam8- {
+footer:is(div[data-featuretarget="footer"] > div > div > footer) {
 	background: var(--lc-black) !important;
 	border-top: 10px solid var(--lc-lavender) !important;
 	border-radius: 0 !important;
@@ -693,9 +809,10 @@ footer.bV2ueI7Mam8- {
 	font-family: var(--lc-font) !important;
 	letter-spacing: .04em;
 }
-footer.bV2ueI7Mam8- a { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .08em; }
-footer.bV2ueI7Mam8- a:hover { color: var(--lc-gold) !important; }
-footer.bV2ueI7Mam8- svg, footer.bV2ueI7Mam8- svg * { fill: var(--lc-lavender) !important; }
+footer:is(div[data-featuretarget="footer"] > div > div > footer) a { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .08em; }
+footer:is(div[data-featuretarget="footer"] > div > div > footer) a:hover { color: var(--lc-gold) !important; }
+footer:is(div[data-featuretarget="footer"] > div > div > footer) svg,
+footer:is(div[data-featuretarget="footer"] > div > div > footer) svg * { fill: var(--lc-lavender) !important; }
 
 /* Wide main carousel: the neighbours peek out past the frame on both sides. Standby panels:
  * greyed down behind a lilac bracket, so only the focused record reads as live. */
@@ -714,13 +831,17 @@ footer.bV2ueI7Mam8- svg, footer.bV2ueI7Mam8- svg * { fill: var(--lc-lavender) !i
 /* ------------------------------------------------ annotation pass 2026-11-08 */
 
 /* Prices read at a glance: Steam's 11-14 px is too small under Antonio. */
-.discount_block .discount_final_price, .discount_prices .discount_final_price { font-size: 20px !important; line-height: 1 !important; }
-.discount_block .discount_original_price, .discount_prices .discount_original_price { font-size: 13px !important; line-height: 1 !important; }
+.discount_block .discount_final_price,
+.discount_prices .discount_final_price { font-size: 20px !important; line-height: 1 !important; }
+.discount_block .discount_original_price,
+.discount_prices .discount_original_price { font-size: 13px !important; line-height: 1 !important; }
 .discount_block .discount_pct { font-size: 19px !important; }
-.discount_block .discount_prices { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; height: auto !important; min-height: 28px; }
+/* inline-flex: a block-level flex box broke onto its own line beside the inline-block percentage (app purchase panels). */
+.discount_block .discount_prices { display: inline-flex; vertical-align: top; flex-direction: column; justify-content: center; align-items: flex-end; height: auto !important; min-height: 28px; }
 
 /* New releases / top sellers rows: the row is as tall as its capsule. */
-a.tab_row_item, .tab_item { height: auto !important; min-height: 0 !important; }
+a.tab_row_item,
+.tab_item { height: auto !important; min-height: 0 !important; }
 .tab_item_header.capsule_image_ctn { height: 87px !important; aspect-ratio: auto !important; align-self: flex-start; }
 .tab_item_content { height: 87px !important; min-height: 0 !important; padding-bottom: 0 !important; }
 
@@ -738,11 +859,14 @@ a.tab_row_item, .tab_item { height: auto !important; min-height: 0 !important; }
 .home_page_body_ctn #featured_steam_deck_gamesv2 .arrow.right { right: -30px !important; }
 
 /* Steam's new React carousels: the same coral command arrows, and flat tiles. */
-[class*="carousel__back-button"], [class*="carousel__next-button"] { background: var(--lc-coral) !important; color: var(--lc-black) !important; border: 0 !important; opacity: 1 !important; filter: none !important; width: 26px !important; min-width: 26px !important; height: 64px !important; top: calc(50% - 32px) !important; bottom: auto !important; padding: 0 !important; }
+[class*="carousel__back-button"],
+[class*="carousel__next-button"] { background: var(--lc-coral) !important; color: var(--lc-black) !important; border: 0 !important; opacity: 1 !important; filter: none !important; width: 26px !important; min-width: 26px !important; height: 64px !important; top: calc(50% - 32px) !important; bottom: auto !important; padding: 0 !important; }
 [class*="carousel__back-button"] { border-radius: 999px 0 0 999px !important; }
 [class*="carousel__next-button"] { border-radius: 0 999px 999px 0 !important; }
-[class*="carousel__back-button"]:hover, [class*="carousel__next-button"]:hover { background: var(--lc-gold) !important; }
-[class*="carousel__back-button"] svg *, [class*="carousel__next-button"] svg * { fill: var(--lc-black) !important; stroke: var(--lc-black) !important; }
+[class*="carousel__back-button"]:hover,
+[class*="carousel__next-button"]:hover { background: var(--lc-gold) !important; }
+[class*="carousel__back-button"] svg *,
+[class*="carousel__next-button"] svg * { fill: var(--lc-black) !important; stroke: var(--lc-black) !important; }
 .carousel__slider-tray * { border-radius: 0 !important; box-shadow: none !important; }
 
 /* Discovery Queue is its own command panel: no group rail around it. */
@@ -754,14 +878,19 @@ a.tab_row_item, .tab_item { height: auto !important; min-height: 0 !important; }
 .home_content.single .gamelink.home_content_items { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch; height: auto !important; }
 .home_content.single .microtrailer_wrapper { position: relative; width: auto !important; height: auto !important; min-width: 0; overflow: hidden; }
 .home_content.single .capsule_image_ctn { position: absolute !important; inset: 0; width: auto !important; height: auto !important; }
-.home_content.single .capsule_image_ctn img, .home_content.single .microtrailer_wrapper video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.home_content.single .capsule_image_ctn img,
+.home_content.single .microtrailer_wrapper video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .home_content.single .screenshots { display: grid !important; grid-template-columns: 1fr 1fr; grid-template-rows: none !important; gap: 6px; width: auto !important; height: auto !important; min-width: 0; }
 
 /* React carousels: the same arrow as the classic ones, and the left one off the bank (in the
  * gap between it and the content). */
 .main_content_ctn [class*="carousel__back-button"] { left: -29px !important; }
-.main_content_ctn [class*="carousel__back-button"] svg, .main_content_ctn [class*="carousel__next-button"] svg { display: none !important; }
-.main_content_ctn [class*="carousel__back-button"]::after, .main_content_ctn [class*="carousel__next-button"]::after { content: ''; position: absolute; inset: 0; background: var(--lc-black); }
+/* Discounts & Events: Steam puts its next button 68 px outside the slider, under the scrollbar at 1180 px; mirror the back button instead. */
+.DiscountsAndEventsReady [class*="carousel__next-button"] { right: -29px !important; }
+.main_content_ctn [class*="carousel__back-button"] svg,
+.main_content_ctn [class*="carousel__next-button"] svg { display: none !important; }
+.main_content_ctn [class*="carousel__back-button"]::after,
+.main_content_ctn [class*="carousel__next-button"]::after { content: ''; position: absolute; inset: 0; background: var(--lc-black); }
 .main_content_ctn [class*="carousel__back-button"]::after { clip-path: polygon(30% 50%, 68% 38%, 68% 62%); }
 .main_content_ctn [class*="carousel__next-button"]::after { clip-path: polygon(70% 50%, 32% 38%, 32% 62%); }
 
@@ -774,6 +903,493 @@ a.tab_row_item, .tab_item { height: auto !important; min-height: 0 !important; }
 /* Steam draws a translucent white border on the label inside the cap: the outline. */
 .btnv6_white_transparent > span { border: 0 !important; }
 
+/* ================================================ overhaul 2026-11-25 (O2): shared store parts
+ * "Lore-accurate feverdream": the store's recurring parts become LCARS elements once, here, for
+ * every store page that has them. */
+
+/* Prices as a count pair (DS9 PADD readout): the gold discount block, a narrow lavender block,
+ * then the price on black. Only where a discount stands beside the prices. */
+.discount_block:has(> .discount_pct) > .discount_prices {
+	box-shadow: inset 5px 0 0 var(--lc-lavender) !important;
+	padding-left: 11px !important;
+	margin-left: 4px !important;
+}
+
+/* Tags on the front-page capsule and in the tab preview: chips in cycling department colours,
+ * black labels, one gold on hover (element:chip). */
+.store_main_capsule .tags > span,
+.tab_preview .tags > a {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	padding: 2px 8px 1px !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase !important;
+}
+:is(.store_main_capsule .tags > span, .tab_preview .tags > a):nth-child(4n+2) { background: var(--lc-lilac) !important; }
+:is(.store_main_capsule .tags > span, .tab_preview .tags > a):nth-child(4n+3) { background: var(--lc-peach) !important; }
+:is(.store_main_capsule .tags > span, .tab_preview .tags > a):nth-child(4n+4) { background: var(--lc-steel) !important; }
+:is(.store_main_capsule .tags > span, .tab_preview .tags > a):last-child { border-radius: 0 9px 9px 0 !important; }
+.tab_preview .tags > a:hover { background: var(--lc-gold) !important; }
+
+/* Main capsule: the info well is a record (element:record), the name over a short seam. */
+.store_main_capsule .info .app_name { padding-bottom: 6px; box-shadow: inset 0 -4px 0 var(--lc-surface); }
+
+/* Tab bank (New & Trending, Top Sellers...): each segment carries a bank code, top right. */
+.home_tabs_row { counter-reset: lc-tab; }
+.home_tab_button { position: relative; counter-increment: lc-tab; padding-top: 18px !important; }
+.home_tab_button::after {
+	content: counter(lc-tab, decimal-leading-zero);
+	position: absolute;
+	top: 3px;
+	right: 8px;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .1em;
+}
+
+/* Tab register rows: a lit end block at the right of the hovered or focused row (element:list). */
+:is(.tab_item, a.tab_row_item) { position: relative; }
+:is(.tab_item, a.tab_row_item):is(:hover, .focus)::after {
+	content: '';
+	position: absolute;
+	right: 0;
+	top: 0;
+	bottom: 2px;
+	width: 10px;
+	background: var(--lc-gold);
+	border-radius: 0 5px 5px 0;
+	pointer-events: none;
+}
+
+/* Tab preview: a record whose title interrupts a rail, screenshots in a gold-bracketed well. */
+.tab_preview h2 {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	font-size: 22px !important;
+	font-weight: 500 !important;
+	letter-spacing: .05em !important;
+}
+.tab_preview h2::after { content: ''; flex: 1 1 auto; height: 8px; background: var(--lc-lavender); border-radius: 0 4px 4px 0; }
+.tab_preview .screenshot { border-radius: 0 !important; box-shadow: inset 0 0 0 2px var(--lc-surface); }
+.tab_preview .review_anchor,
+.tab_preview .tab_preview_reviews { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .06em; }
+
+/* React carousel paging track (sale, hub and news carousels): its back and next click areas are
+ * invisible buttons the arrow-cap rule above had painted as coral caps. Keep them invisible; the
+ * track is a surface line and the window into it a gold block (element:scale). Solved here once
+ * for every store carousel. */
+/* Performance (round 8): the :has() argument must not test the style attribute. A
+ * `div:has(> [style*=…])` anchor makes every inline-style change re-check its parent and restyle all
+ * its siblings: Steam's search tag filter hides 429 rows one by one at load, each restyled ~3300
+ * elements, and the store renderer hung for ~10 minutes. The track is keyed on the paging button's
+ * class instead; the gold window is the child whose style starts with "inset-inline:". */
+[style*="inset-inline"] > button[class*="carousel__"] { background: transparent !important; opacity: 0 !important; }
+.carousel div:has(> div > button.carousel__back-button) > div:not([style]) { background: var(--lc-surface) !important; height: 4px !important; }
+.carousel div:has(> div > button.carousel__back-button) > div[style^="inset-inline:"] { background: var(--lc-gold) !important; height: 6px !important; border-radius: 0 !important; }
+
+/* The React capsule hover card (sale, hub and /specials pages): Steam's slate gradient plate becomes
+ * the same lavender-framed record as #global_hover below; its tags are chips. Hooked by Steam's
+ * ReviewScore and WidgetTag classes and the card's structure around them. */
+div:has(> div > div > .ReviewScore),
+div:has(> div > div > div > .ReviewScore) { background: var(--lc-black) !important; background-image: none !important; }
+div:has(> div > div > div > .ReviewScore) {
+	border: solid var(--lc-lavender) !important;
+	border-width: 0 0 6px 12px !important;
+	border-radius: 0 0 0 14px !important;
+	box-shadow: none !important;
+}
+/* Its wishlist star button: Steam paints a blue radial gradient under the star; a surface block
+ * with a lavender edge instead (hooked by the star's own polygon). Its platform glyphs: lilac,
+ * not Steam's slate blue. */
+[role="button"]:has(> svg > polygon[points^="50 4.7"]) {
+	background: var(--lc-surface) !important;
+	background-image: none !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	border-radius: 0 !important;
+}
+[role="button"]:has(> svg > polygon[points^="50 4.7"]):hover { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
+div:has(> div > div > .ReviewScore) .SVGIcon_Button { color: var(--lc-lilac) !important; fill: var(--lc-lilac) !important; }
+a.WidgetTag {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+a.WidgetTag:nth-child(4n+2) { background: var(--lc-lilac) !important; }
+a.WidgetTag:nth-child(4n+3) { background: var(--lc-peach) !important; }
+a.WidgetTag:nth-child(4n+4) { background: var(--lc-steel) !important; }
+a.WidgetTag:hover { background: var(--lc-gold) !important; }
+
+/* Capsule flags (On Wishlist and the rest) on React pages such as the personal calendar: Steam's pale
+ * slate plate with a 10 px drop shadow becomes a lavender chip, no shadow. App pages and sales keep
+ * their own, more specific colours. */
+.CapsuleDecorators > span { background: var(--lc-lavender) !important; color: var(--lc-black) !important; box-shadow: none !important; border-radius: 0 !important; }
+.CapsuleDecorators > span * { color: var(--lc-black) !important; }
+
+/* Game hover card (#global_hover, every store page): a compact record (element:compact,
+ * element:record): black well in a lavender elbow frame, the name gold, the release line as a
+ * label, screenshots square-cut, the review verdict on a peach-led plate, tags as chips. Steam's
+ * pale blue plate and its blue arrow images go. */
+.game_hover_box.hover_box,
+#global_hover .hover_box {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	color: var(--lc-ink) !important;
+	border: solid var(--lc-lavender) !important;
+	border-width: 8px 0 6px 14px !important;
+	border-radius: 24px 0 0 14px !important;
+	box-shadow: none !important;
+}
+#global_hover .hover_arrow_left,
+#global_hover .hover_arrow_right { display: none !important; }
+#global_hover .hover_title {
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 18px !important;
+	font-weight: 500 !important;
+	letter-spacing: .05em !important;
+	text-transform: uppercase;
+	padding-bottom: 4px;
+	box-shadow: inset 0 -3px 0 var(--lc-surface);
+}
+#global_hover .hover_release,
+#global_hover .hover_release *,
+#global_hover .tags_title,
+#global_hover .hover_body_block { color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; letter-spacing: .1em; text-transform: uppercase; }
+#global_hover .hover_body_block span { color: var(--lc-gold) !important; }
+#global_hover .hover_screenshots .screenshot { border-radius: 0 !important; box-shadow: none !important; }
+#global_hover .hover_review_summary {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	box-shadow: inset 6px 0 0 var(--lc-peach), inset 0 -2px 0 var(--lc-surface) !important;
+	border-radius: 0 !important;
+	padding-left: 14px !important;
+	color: var(--lc-ink) !important;
+	font-family: var(--lc-font) !important;
+	letter-spacing: .04em;
+}
+#global_hover .hover_review_summary .title { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .12em; }
+#global_hover .game_review_summary.positive { color: var(--lc-gold) !important; }
+#global_hover .game_review_summary.mixed { color: var(--lc-peach) !important; }
+#global_hover .game_review_summary.negative { color: var(--lc-coral) !important; }
+#global_hover .hover_tag_row .app_tag {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	font-family: var(--lc-font) !important;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+#global_hover .hover_tag_row .app_tag:nth-child(4n+2) { background: var(--lc-lilac) !important; }
+#global_hover .hover_tag_row .app_tag:nth-child(4n+3) { background: var(--lc-peach) !important; }
+#global_hover .hover_tag_row .app_tag:nth-child(4n+4) { background: var(--lc-steel) !important; }
+#global_hover .rule { background: var(--lc-surface) !important; height: 2px; }
+
+/* Footer: the bottom rail carries the panel's status at its left (element:rail). */
+#footer { position: relative; }
+#footer::before {
+	content: 'Store computer access · standby';
+	position: absolute;
+	top: -10px;
+	left: 40px;
+	height: 10px;
+	padding: 0 8px;
+	background: var(--lc-black);
+	color: var(--lc-lavender);
+	font-family: var(--lc-font);
+	font-size: 11px;
+	line-height: 10px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+
+/* ================================================================== HASHED
+ * Selectors that still use Steam's build-hashed class names: no stable hook (semantic class,
+ * role, aria/data attribute or short structure) was found for these elements on the probed
+ * pages, or the element was not present on any probed page. They break when Steam rebuilds
+ * its bundles. Moved here unchanged (round 7, S6-D). */
+.XLbP8xOkCYw- { background: var(--lc-black) !important; }
+.XLbP8xOkCYw- { padding: 6px 0 !important; }
+.HSZQmX8poSc-,
+.G-MCErbqVAM- { gap: var(--lc-slice) !important; }
+/* Departments: segments, label low-right, black ink. */
+.G-MCErbqVAM- ._2U8ldyeSqVI-,
+.HSZQmX8poSc- > ._2U8ldyeSqVI- {
+	--lc-seg: var(--lc-lavender);
+	background: var(--lc-seg) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	height: 40px !important;
+	width: auto !important;
+	min-width: 0 !important;
+	flex: 0 0 auto !important;
+	white-space: nowrap;
+	align-items: flex-end !important;
+	padding: 0 10px 4px 16px !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	text-transform: uppercase !important;
+	letter-spacing: .06em !important;
+	box-shadow: none !important;
+}
+.G-MCErbqVAM- ._2U8ldyeSqVI-:first-child { border-radius: 20px 0 0 20px !important; padding-left: 28px !important; --lc-seg: var(--lc-peach); }
+.G-MCErbqVAM- ._2U8ldyeSqVI-:nth-child(2) { --lc-seg: var(--lc-lilac); }
+.G-MCErbqVAM- ._2U8ldyeSqVI-:nth-child(3) { --lc-seg: var(--lc-steel); }
+.G-MCErbqVAM- ._2U8ldyeSqVI-:nth-child(4) { --lc-seg: var(--lc-lavender); }
+.HSZQmX8poSc- > ._2U8ldyeSqVI- { --lc-seg: var(--lc-coral); }
+.G-MCErbqVAM- ._2U8ldyeSqVI-:hover,
+.HSZQmX8poSc- > ._2U8ldyeSqVI-:hover,
+.G-MCErbqVAM- ._2U8ldyeSqVI-[aria-expanded="true"] { --lc-seg: var(--lc-gold); }
+._2U8ldyeSqVI- *,
+.RVEYrzm4mGo- { color: var(--lc-black) !important; }
+._2U8ldyeSqVI- svg,
+._2U8ldyeSqVI- svg * { fill: var(--lc-black) !important; stroke: var(--lc-black) !important; }
+/* Search: flat field well. */
+.Tx-rbJxeMFs-,
+.jagq1JLF1Dc-,
+.rFKwchjD-WU- {
+	background: var(--lc-black) !important;
+	border-radius: 0 !important;
+}
+.jagq1JLF1Dc- { box-shadow: inset 0 0 0 2px var(--lc-lavender) !important; height: 40px !important; }
+.rFKwchjD-WU- { color: var(--lc-ink) !important; font-size: 16px !important; text-transform: uppercase; letter-spacing: .06em; height: 40px !important; }
+.rFKwchjD-WU-::placeholder { color: var(--lc-disabled) !important; }
+.jagq1JLF1Dc-:focus-within { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
+.Tx-rbJxeMFs- button { background: var(--lc-lavender) !important; border-radius: 0 !important; height: 40px !important; }
+.Tx-rbJxeMFs- button svg * { fill: var(--lc-black) !important; }
+/* Wishlist + cart: the rail's outward caps. */
+.rQfSdlfLw80- { gap: var(--lc-slice) !important; align-items: stretch !important; }
+.rQfSdlfLw80- ._2U8ldyeSqVI- {
+	background: var(--lc-peach) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	height: 40px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	box-shadow: none !important;
+	align-self: center;
+}
+.rQfSdlfLw80- ._2U8ldyeSqVI-:last-child { background: var(--lc-gold) !important; border-radius: 0 20px 20px 0 !important; padding-right: 22px !important; }
+.rQfSdlfLw80- ._2U8ldyeSqVI-:hover { background: var(--lc-ink) !important; }
+/* Search suggestions popup: dialog rail. */
+.O2jUvAs3OiU- {
+	background: var(--lc-black) !important;
+	border: solid var(--lc-lavender);
+	border-width: 0 0 7px 11px;
+	border-radius: 0 0 0 22px;
+	box-shadow: none !important;
+}
+/* Your Personal Calendar (a React widget with its own title). */
+.IdjQXo6E9yc- { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; font-size: 26px !important; font-weight: 500 !important; letter-spacing: .05em !important; text-transform: uppercase !important; }
+.sGDLZ2AYREY- { color: var(--lc-peach) !important; font-family: var(--lc-font) !important; letter-spacing: .04em; }
+._9wiEHoTVAzs-,
+.znS2DqGQQHM- {
+	background: var(--lc-peach) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 16px 16px 0 !important;
+	box-shadow: none !important;
+	text-transform: uppercase !important;
+	letter-spacing: .08em !important;
+	font-weight: 600 !important;
+	text-shadow: none !important;
+}
+.znS2DqGQQHM-:hover { background: var(--lc-gold) !important; }
+/* Round 10: the calendar's title sat on the bracket's arm with no rail; it now interrupts a rail
+ * like every other section head (same geometry as .home_title_ctn::after). */
+.personal_calendar_ctn ._37RLKwjtCwE- { position: relative; z-index: 1; }
+.personal_calendar_ctn ._37RLKwjtCwE-::after {
+	content: '';
+	position: absolute;
+	left: 0; right: 0; top: 11px;
+	height: 12px;
+	background: linear-gradient(to right, var(--lc-group, var(--lc-lavender)) 0 calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px));
+	border-radius: 0 6px 6px 0;
+	z-index: -1;
+}
+.personal_calendar_ctn .IdjQXo6E9yc- { width: fit-content; align-self: flex-start; background: var(--lc-black); padding: 0 12px; margin-left: 16px; line-height: 34px; }
+.personal_calendar_ctn .sGDLZ2AYREY- { padding-left: 28px; }
+/* Discounts & Events: a sale event slide (Steam's sale-section renderer) on its slate plate. */
+.home_page_body_ctn ._3eoksPgeP-E- .SaleSectionForCustomCSS { background: var(--lc-black) !important; background-image: none !important; box-shadow: inset 8px 0 0 var(--lc-lavender) !important; }
+.home_page_body_ctn ._3eoksPgeP-E- .SaleSectionForCustomCSS::before,
+.home_page_body_ctn ._3eoksPgeP-E- .SaleSectionForCustomCSS::after { background: none !important; }
+/* Its event art drawn twice behind the plate, enlarged and blurred (no glass). */
+.home_page_body_ctn ._3eoksPgeP-E- :is(.qbRGxo4aWcc-, .HgvxVtFlDis-) { display: none !important; }
+.home_page_body_ctn ._3eoksPgeP-E- .NjUCqxvhkHk- { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.home_page_body_ctn ._3eoksPgeP-E- .SaleSectionHeader { color: var(--lc-peach) !important; }
+.home_page_body_ctn ._6O6T0vupYYc- { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 16px 16px 0 !important; text-transform: uppercase; letter-spacing: .06em; }
+.home_page_body_ctn ._6O6T0vupYYc-:hover { background: var(--lc-gold) !important; }
+/* Its capsules' wishlist toggle: Steam's light grey chip, slate glyph, blue on hover. */
+._7U7Xu4nDCJA- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+._7U7Xu4nDCJA-:hover { background: var(--lc-gold) !important; }
+._7U7Xu4nDCJA- svg * { fill: var(--lc-black) !important; }
+/* Its loading plates: a white sheen; a flat surface plate instead. */
+.Ypf4QLCxqQU- { background: var(--lc-surface) !important; background-image: none !important; }
+/* Discovery Queue panel: Steam's blue fill shows where the art does not reach. */
+.q6mo6TFfdDs-.mzAzU7-I6qg- { background-color: var(--lc-black) !important; }
+/* Calendar "NEW" tag. */
+.home_page_body_ctn .x8jWPgfdVoI- { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.home_page_body_ctn .jxYpM-g5fRs- { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+.home_page_body_ctn .jxYpM-g5fRs- * { color: var(--lc-black) !important; }
+/* Their outline kept Steam's reason colour (pink Hot Deal, green First-Time, blue Highly Rated). */
+.jxYpM-g5fRs- { border-color: var(--lc-gold) !important; }
+/* Capsule review counts and the LIVE chip label: plain white. */
+.home_page_body_ctn .review_count { color: var(--lc-lavender) !important; }
+.broadcast_live_stream_icon { color: var(--lc-ink) !important; }
+/* A capsule hover's grey meta line (hovermap round 11). */
+.pnC74wQYjms- .lhAo55IfauA- { color: var(--lc-lavender) !important; }
+.personal_calendar_ctn ._8XPG-IbvHHs- { box-shadow: inset 0 0 0 3px var(--lc-gold) !important; }
+.personal_calendar_ctn ._8XPG-IbvHHs- > div:first-child { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.personal_calendar_ctn ._8XPG-IbvHHs- > div:first-child * { color: var(--lc-black) !important; }
+/* "Explore Your Discovery Queue" banner: black well, lavender rail, art kept. */
+.home_page_body_ctn .XXXE46GLJ04- { background: var(--lc-black) !important; box-shadow: inset 10px 0 0 var(--lc-lavender); }
+.home_page_body_ctn .tyZYjXnErOU- { background-color: transparent !important; }
+/* See-more hover: Steam turns the label gold, which then sits on the gold fill. */
+.home_page_body_ctn .znS2DqGQQHM-:hover,
+.home_page_body_ctn .znS2DqGQQHM-:hover * { color: var(--lc-black) !important; }
+.XLbP8xOkCYw- { box-shadow: none !important; }
+.vph-SVDaiKo- { background: var(--lc-black) !important; }
+/* The open menu is a panel of its own: bank down the left, sweeping into a closing rail
+ * (note 42). It wipes out to the right from the bank, in steps, the frame with it. */
+.RZQWX-64UNU- .zYCq2k90p58- {
+	box-sizing: border-box;
+	background: var(--lc-black) !important;
+	border: solid var(--lc-steel);
+	border-width: 0 0 10px 16px;
+	border-radius: 0 0 10px 34px !important;
+	animation: lc-nav-menu .22s steps(11, end) both;
+}
+.RZQWX-64UNU- * { border-radius: 0 !important; }
+.dUvJZktS6bk- { background: var(--lc-black) !important; box-shadow: none !important; }
+/* Steam's two gradient art banners: plain command blocks. */
+.a-U-GT11cxQ- { background-image: none !important; background-color: var(--lc-lilac) !important; border-radius: 0 !important; }
+.a-U-GT11cxQ-:nth-of-type(2n) { background-color: var(--lc-steel) !important; }
+.a-U-GT11cxQ-:hover { background-color: var(--lc-gold) !important; }
+.a-U-GT11cxQ- > *:not(span) { display: none !important; }
+.RZQWX-64UNU- .Eo26qLDIMO0- { background: none !important; box-shadow: none !important; }
+.QHiQcR8jG10- { background: var(--lc-surface) !important; }
+.dt7BOP7ytNI- { background: var(--lc-surface) !important; }
+.MX-rRQsC3sw- { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .1em; }
+.dHREWQDYPkI-,
+.O4mC93OYTTQ-,
+.Cnw9IXSgr7I- { color: color-mix(in srgb, var(--lc-ink) 75%, var(--lc-black)) !important; }
+.JBijjejcvmo- { color: var(--lc-ink) !important; }
+.RZQWX-64UNU- a:hover,
+.SP5O0fmwX5g-:hover,
+.cYQ47CXd3vU-:hover { color: var(--lc-gold) !important; }
+/* Steam's white plates and call-to-action buttons. */
+.Eo26qLDIMO0-,
+.M6mNSwpY86U-,
+._63UhqCkJDPs-,
+._7LZ74DkC-IQ-,
+.D99kHv4fRj8- {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+}
+.m07F-6-CvWk- { color: var(--lc-black) !important; }
+.G2kxyJoDZqw- { background: var(--lc-surface) !important; color: var(--lc-lavender) !important; }
+.JhiIqI-S0Js- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+/* ------------------------------------------------- chips Steam draws in green and blue */
+.kjiBcsaqA8o-,
+.nw-DtQ670Sc-,
+.TSCZ-XXe31E- { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+.kjiBcsaqA8o- *,
+.cCmCiA6FCMc- { color: var(--lc-black) !important; }
+.eNdjZ1XB-fk- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+/* View > Update News (the "Special Offers" window's page). A popup, so it has no page
+ * rails or debug bar of its own: css/client-windows.css frames the window. Steam stacks a
+ * blurred copy of the art behind each message and a big centred heading. */
+html:has(.-ImanFHLAwA-) #lc-web-frame { display: none !important; }
+html:has(.-ImanFHLAwA-) #lc-debug-host { visibility: hidden !important; }
+/* its inline display wins */
+html:has(.-ImanFHLAwA-) body { padding: 0 !important; }
+.-ImanFHLAwA- { background: var(--lc-black) !important; background-image: none !important; width: 100% !important; }
+.JZpXsA-Xgmo- > .hoF4iyYjP-8- { display: none !important; }
+/* Every level fits the window, so nothing runs under the pager or scrolls. */
+.ZhQhX7pr9lA- { width: 100% !important; height: calc(100vh - 44px) !important; }
+/* the blurred copy; the real art uses the same class deeper in */
+.OUppgysE0Mk-,
+.yTfJh4717Do-,
+.GouFTCf51tc- { width: 100% !important; height: 100% !important; }
+.GouFTCf51tc- { overflow: hidden !important; }
+.JZpXsA-Xgmo-,
+.fCMJE9GFrl4-,
+.UDBCx7hHil8- { width: 100% !important; height: 100% !important; }
+.JZpXsA-Xgmo- { box-sizing: border-box; padding: 0 !important; justify-content: flex-start !important; }
+.IKG0vEoSOA8- { height: auto !important; padding: 0 0 6px !important; }
+.n4IOVFejo90- {
+	height: auto !important;
+	justify-content: flex-start !important;
+	background: none !important;
+	color: var(--lc-gold) !important;
+	-webkit-text-fill-color: var(--lc-gold) !important;
+	font-size: 28px !important;
+	font-weight: 500 !important;
+	line-height: 1.1 !important;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+}
+.JZpXsA-Xgmo- img { border-radius: 0 !important; max-height: calc(100vh - 118px); object-fit: contain; }
+._4av218OCtYs- { box-shadow: none !important; border-radius: 0 !important; }
+.ZvA83f32Rb8- { background: rgba(0, 0, 0, .55) !important; }
+.ZQJlDRLSD2I- { background: var(--lc-gold) !important; border-radius: 0 !important; }
+.ZQJlDRLSD2I- * { fill: var(--lc-black) !important; }
+.cwi8pT-5toI- { margin-top: 6px !important; }
+.nzSsIHRDj78- { margin-bottom: 0 !important; }
+.gxR5Tw6uJCI- { height: 36px !important; background: var(--lc-lavender) !important; color: var(--lc-black) !important; font-size: 16px !important; border-radius: 0 18px 18px 0 !important; }
+.gxR5Tw6uJCI-:hover { background: var(--lc-gold) !important; }
+.gxR5Tw6uJCI- * { color: var(--lc-black) !important; }
+.ZLlm68-AqhM- { height: 36px !important; }
+/* The pager: one short row. */
+._4fnvcJcUDX8- { height: 44px !important; margin: 0 !important; }
+.y0FnhcY7vxo- { width: 100% !important; height: 100% !important; padding: 0 !important; align-items: center !important; }
+._1xe7rr61Sxs- { color: var(--lc-lavender) !important; font-size: 13px !important; text-transform: uppercase; letter-spacing: .06em; }
+.S4heXFJ-jNg- { background: var(--lc-surface) !important; border-radius: 0 !important; width: 18px !important; height: 8px !important; }
+.S4heXFJ-jNg-.gHoA3r84Hvo- { background: var(--lc-gold) !important; }
+._5sB1JM0Iyds- { opacity: 1 !important; }
+._5sB1JM0Iyds- svg * { fill: var(--lc-lavender) !important; stroke: var(--lc-lavender) !important; }
+._5sB1JM0Iyds-:hover svg * { fill: var(--lc-gold) !important; stroke: var(--lc-gold) !important; }
+/* Discovery Queue: a command panel, not a black plate over its own art (user: "bare").
+ * Gold endcap on the left with the call to engage; the queue art shows through on the right. */
+.q6mo6TFfdDs-.mzAzU7-I6qg- { border-radius: 0 75px 75px 0 !important; overflow: hidden; }
+.q6mo6TFfdDs-.mzAzU7-I6qg- > .WidgetHeaderCtn {
+	background: linear-gradient(to right, var(--lc-black) 0 40%, transparent 85%) !important;
+	padding-left: 120px !important;
+	box-sizing: border-box;
+}
+.q6mo6TFfdDs-.mzAzU7-I6qg- > .WidgetHeaderCtn::before {
+	content: 'ENGAGE';
+	position: absolute;
+	left: 0; top: 0; bottom: 0;
+	width: 100px;
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	padding: 0 10px 8px 0;
+	box-sizing: border-box;
+	background: var(--lc-gold);
+	border-radius: 75px 0 0 75px;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: .1em;
+}
+.q6mo6TFfdDs-.mzAzU7-I6qg-:hover > .WidgetHeaderCtn::before { background: var(--lc-ink); }
 /* Age check: a record panel, large readable date fields, command-block buttons. */
 .-BS81QkqCE4- {
 	background: var(--lc-black) !important;
@@ -823,3 +1439,9 @@ a.tab_row_item, .tab_item { height: auto !important; min-height: 0 !important; }
 .QFIvh9bCMN0- { background: var(--lc-black) !important; color: var(--lc-ink) !important; font-size: 16px !important; border-radius: 0 !important; }
 .QFIvh9bCMN0-:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
 body.r0DFA3TwTH8- .wKqhKmTFfX0- ._1WHxiF6PoO0- { background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .zYCq2k90p58- { animation: none; } }
+/* end of HASHED */
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) { .zYCq2k90p58- { animation: none; } }
+/* end of generated */

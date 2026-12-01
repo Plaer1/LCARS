@@ -1,26 +1,58 @@
 @import url('tokens.css');
 
-/* LCARSv2 desktop toasts (js/popups.js): achievements, friends, downloads. A black
- * well with a lavender elbow rail; Steam's blue glow and gradient go. */
+/* LCARSv2 desktop toasts (js/popups.js): achievements, friends, downloads, system.
+ * Toast windows are created with browserType=4 and paint transparent (round 7: their
+ * CDP capture has alpha), so the panel can have real rounded ends.
+ * Overhaul O4: a DS9 PADD at toast size. A two-segment bank down the left (lavender over
+ * peach, a black slice between) bends into a top and a bottom rail through inner fillets; a
+ * black well holds Steam's content; a coral half-pill closes the right end after a black
+ * slice. Steam's blue glow and gradient go. */
 
 html, body, body * { font-family: var(--lc-font) !important; text-shadow: none !important; box-shadow: none !important; }
 html, body, .zXrpABNQHpWKgSzqnGlL { background: transparent !important; }
 
 ._1OOQPJx0nCNP9ME9toCmV7 { /* DesktopToastPopup */
-	background: var(--lc-black) !important;
-	background-image: none !important;
-	border: solid var(--lc-lavender) !important;
-	border-width: 6px 0 6px 14px !important;
-	border-radius: 18px 0 0 18px !important;
-	box-sizing: border-box;
+	--lc-t-bank: 16px;
+	--lc-t-rail: 6px;
+	--lc-t-cap: 12px;
+	position: relative;
+	height: 100vh !important; /* the window is sized to Steam's toast; the frame stays inside it */
+	max-height: 100vh !important;
+	box-sizing: border-box !important;
+	padding: var(--lc-t-rail) calc(var(--lc-t-cap) + 6px) var(--lc-t-rail) calc(var(--lc-t-bank) + 4px) !important;
+	background:
+		/* inner fillets where the bank meets the rails */
+		radial-gradient(circle at 100% 100%, transparent 9.5px, var(--lc-lavender) 10px) var(--lc-t-bank) var(--lc-t-rail) / 10px 10px no-repeat,
+		radial-gradient(circle at 100% 0, transparent 9.5px, var(--lc-peach) 10px) var(--lc-t-bank) calc(100% - var(--lc-t-rail)) / 10px 10px no-repeat,
+		/* top and bottom rails, stopping a slice short of the cap */
+		linear-gradient(var(--lc-lavender), var(--lc-lavender)) 0 0 / calc(100% - var(--lc-t-cap) - 5px) var(--lc-t-rail) no-repeat,
+		linear-gradient(var(--lc-peach), var(--lc-peach)) 0 100% / calc(100% - var(--lc-t-cap) - 5px) var(--lc-t-rail) no-repeat,
+		/* the bank: lavender over peach with a black slice */
+		linear-gradient(to bottom, var(--lc-lavender) 0 calc(55% - 2px), var(--lc-black) calc(55% - 2px) calc(55% + 2px), var(--lc-peach) calc(55% + 2px)) 0 0 / var(--lc-t-bank) 100% no-repeat,
+		/* the well stops at the cap, so the desktop shows round the cap's ends */
+		linear-gradient(var(--lc-black), var(--lc-black)) 0 0 / calc(100% - var(--lc-t-cap)) 100% no-repeat !important;
+	border: 0 !important;
+	border-radius: 24px 0 0 24px !important;
 	color: var(--lc-ink) !important;
 	letter-spacing: .04em;
 	text-transform: uppercase;
 	overflow: hidden;
 }
+._1OOQPJx0nCNP9ME9toCmV7::after { /* the right end: a black slice, then a coral half-pill */
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: var(--lc-t-cap);
+	background: var(--lc-coral);
+	border-radius: 0 var(--lc-t-cap) var(--lc-t-cap) 0;
+}
+._1OOQPJx0nCNP9ME9toCmV7 > * { height: 100% !important; box-sizing: border-box; }
 
 ._3RkGkNRNheAkoRA3migph5 { display: none !important; } /* DesktopToastBackground */
 
-._1OOQPJx0nCNP9ME9toCmV7 * { color: var(--lc-ink) !important; background: transparent !important; }
+._1OOQPJx0nCNP9ME9toCmV7 * { color: var(--lc-ink) !important; background: transparent !important; background-image: none !important; border-color: var(--lc-surface) !important; }
 ._1OOQPJx0nCNP9ME9toCmV7 svg * { fill: var(--lc-gold) !important; stroke: none !important; }
 ._1OOQPJx0nCNP9ME9toCmV7 img { border-radius: 0 !important; }
+._1OOQPJx0nCNP9ME9toCmV7 ._25tpRwpI9f9w3eCxBHo7_p { color: var(--lc-gold) !important; font-size: 20px !important; } /* low battery: the reading, a count at the right */

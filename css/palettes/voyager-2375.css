@@ -1,0 +1,19 @@
+/* LCARSv2 palette preset: Voyager (2375).
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Voyager (180 LCARS panels): the TNG core with taupe; sky blue #8accf8 is left out (too close to Steam blue).
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
+
+/* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
+:root:root {
+	--lc-palette-jingle: "local:4"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
+	--lc-gold: #fb9937;
+	--lc-peach: #fdcc99;
+	--lc-lavender: #9b9ff7;
+	--lc-coral: #cd6764;
+	--lc-lilac: #c69fc3;
+	--lc-steel: #a98676;
+	--lc-surface: #21151d;
+	--lc-disabled: #936782;
+}

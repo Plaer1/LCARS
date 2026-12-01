@@ -1,17 +1,19 @@
-/* LCARSv2 palette preset: Nemesis (stardate 2379).
- * Source hexes: trekcolors R package (leonawicz), lcars palettes; slot
- * mapping and contrast lifts are LCARSv2's (black text on fills stays
- * legible). Only slots change; geometry and fonts stay the design doc's. */
+/* LCARSv2 palette preset: Nemesis (2379).
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Nemesis (23 screen panels): pale blues and cyan, peach, dusty red (#9d6059 lifted), indigo well.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
 
 /* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
 :root:root {
 	--lc-palette-jingle: "local:2"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #eef3ff;
 	--lc-gold: #dfaf71;
-	--lc-peach: #dd8244;
-	--lc-lavender: #4bb0ff;
-	--lc-coral: #a96428;
+	--lc-peach: #f9caa3;
+	--lc-lavender: #86b0f2;
+	--lc-coral: #ab6b63;
 	--lc-lilac: #87eeff;
-	--lc-steel: #3786ff;
-	--lc-surface: #0f1c24;
-	--lc-disabled: #58717c;
+	--lc-steel: #387ffe;
+	--lc-surface: #100c30;
+	--lc-disabled: #5f7883;
 }

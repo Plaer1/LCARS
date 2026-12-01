@@ -1,0 +1,19 @@
+/* LCARSv2 palette preset: DS9 (2375).
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Deep Space Nine, Dominion war (97 Starfleet LCARS panels): orange titles, peach, lavender, coral; rose-mauve and tan from the late large screens.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
+
+/* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
+:root:root {
+	--lc-palette-jingle: "local:4"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
+	--lc-gold: #f2953e;
+	--lc-peach: #f3ad67;
+	--lc-lavender: #9c9efa;
+	--lc-coral: #c9676a;
+	--lc-lilac: #ab7281;
+	--lc-steel: #c19464;
+	--lc-surface: #21151d;
+	--lc-disabled: #936782;
+}

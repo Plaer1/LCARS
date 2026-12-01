@@ -371,3 +371,173 @@
 	text-transform: uppercase;
 }
 ._1bq4x9pa4-9RLY-dXWUZTp ._117rQTHH1RIewY7sSlvg3Z:hover { background: var(--lc-gold) !important; }
+
+/* Round 7: the graph's bars and the "Managing downloads for" drop-down were Steam blue. */
+._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP ._3raSL6OYLHmLlbF96kGtnr { color: var(--lc-lavender) !important; fill-opacity: .5; }
+._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP .gpPxCvNVctmdxo8yfyEAJ:hover ._3raSL6OYLHmLlbF96kGtnr { color: var(--lc-gold) !important; fill-opacity: 1; }
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a.FmfZJt_PKB2p0mdDnNZ1a {
+	background: var(--lc-steel) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 15px 15px 0 !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a.FmfZJt_PKB2p0mdDnNZ1a:hover { background: var(--lc-gold) !important; }
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a * { color: var(--lc-black) !important; }
+._1bq4x9pa4-9RLY-dXWUZTp .FmfZJt_PKB2p0mdDnNZ1a svg * { fill: var(--lc-black) !important; }
+._1bq4x9pa4-9RLY-dXWUZTp ._3PLc4OJQTCKFtmy81QMYv5._1QHr4A7EN2DgQfJIdu3rTh { background: var(--lc-peach) !important; } /* DISK USAGE legend: the line is peach, the key was Steam green */
+
+/* ------------------------------------ overhaul 2026-11-25 (O1) */
+
+/* The well's left bar is a bank of segments (element:bank) instead of one bar. */
+._1bq4x9pa4-9RLY-dXWUZTp ._373v1eWNyaPKhgnea9FZSt::before {
+	z-index: 1; /* above the hero well, which Steam fades to .3 opacity over it when idle */
+	background: linear-gradient(to bottom, var(--lc-lavender) 0 42%, transparent 42% calc(42% + 5px), var(--lc-peach) calc(42% + 5px) calc(100% - 34px), transparent calc(100% - 34px) calc(100% - 29px), var(--lc-coral) calc(100% - 29px));
+}
+
+/* The graph is a chart well (element:chart, scale): dim graticule, a lavender tick scale on
+ * the baseline and a caption naming what it plots. Steam's lines draw over it. */
+._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP {
+	position: relative;
+	background:
+		var(--lc-ticks, none),
+		linear-gradient(var(--lc-surface) 0 1px, transparent 1px) 0 0 / 100% 25%,
+		linear-gradient(90deg, var(--lc-surface) 0 1px, transparent 1px) 0 0 / 10% 100%;
+}
+._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP::after {
+	content: 'Throughput';
+	position: absolute;
+	right: 8px; top: 6px;
+	padding: 0 6px;
+	background: var(--lc-black);
+	color: var(--lc-lavender);
+	font-size: 12px;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+
+/* Nothing downloading: the empty hero well says so (element:state-message). */
+._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z { /* Steam fades and masks it; it holds no art, only the message */
+	position: relative;
+	opacity: 1 !important;
+	-webkit-mask-image: none !important;
+	mask-image: none !important;
+}
+._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z::after {
+	content: 'Transfer idle';
+	position: absolute;
+	inset: 0 0 0 34px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--lc-lavender);
+	font-size: clamp(22px, 2.9vw, 40px); /* 40 px ran out of the narrower hero at 1010 px ("TRANSFER IDI") */
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* The graph's fade under the hero was Steam navy; black, like the well. */
+._1bq4x9pa4-9RLY-dXWUZTp .RfMM3QjbVZCURuo5YTHWD { background: linear-gradient(to right, var(--lc-black) 0 35%, transparent 55%) !important; }
+
+/* Section counts are ID blocks (element:readout count block). */
+._1bq4x9pa4-9RLY-dXWUZTp ._1CGnw50aAma6AYKF51Qzsm {
+	margin-left: 6px;
+	padding: 0 7px;
+	background: var(--lc-gold);
+	color: var(--lc-black);
+	font-size: 16px;
+	line-height: 22px;
+	letter-spacing: .08em;
+	vertical-align: 4px;
+}
+
+/* An empty queue is a bracketed state message (element:state-message, bracket): QUEUE EMPTY
+ * in large caps, Steam's own sentence under it. */
+._1bq4x9pa4-9RLY-dXWUZTp ._35QWxvFqvZc4LQDczGCHcq ._1nCT-M7nZcoNzedbVzbXha {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 2px;
+	min-height: 76px;
+	margin-left: 8px;
+	padding: 0 0 0 26px;
+	box-sizing: border-box;
+	--b: linear-gradient(var(--lc-peach), var(--lc-peach));
+	background: var(--b) left top / 6px 100% no-repeat, var(--b) left top / 18px 6px no-repeat, var(--b) left bottom / 18px 6px no-repeat;
+}
+._1bq4x9pa4-9RLY-dXWUZTp ._35QWxvFqvZc4LQDczGCHcq ._1nCT-M7nZcoNzedbVzbXha::before {
+	content: 'Queue empty';
+	color: var(--lc-peach);
+	font-family: var(--lc-font);
+	font-size: 34px;
+	line-height: 38px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+}
+
+/* ------------------------------ live download audit 2026-11-25 (DL) */
+
+/* While something downloads, the right column also holds the progress bars, the limit line,
+ * the time left and Pause. Three wrapped 34 px readouts filled the 200 px well and pushed all
+ * of that below its clipped edge, so here the readouts sit in one row at 24 px. */
+._1bq4x9pa4-9RLY-dXWUZTp ._20JlDJD9-uoCjNLGp_8mY6:has(._1SyggnJY6qbRSmbZpkK3-H) ._vrwj4IQ-vqMravrbJb64 { flex-wrap: nowrap; }
+._1bq4x9pa4-9RLY-dXWUZTp ._20JlDJD9-uoCjNLGp_8mY6:has(._1SyggnJY6qbRSmbZpkK3-H) ._26UBk-6weCeV-VClfXNWJZ {
+	min-width: 0;
+	margin-right: 14px;
+	padding-left: 9px;
+	border-left-width: 6px;
+}
+._1bq4x9pa4-9RLY-dXWUZTp ._20JlDJD9-uoCjNLGp_8mY6:has(._1SyggnJY6qbRSmbZpkK3-H) .eXF8xL2LUtzeWMbK-FSRz {
+	font-size: 24px;
+	line-height: 26px !important;
+}
+/* Labels keep their whole word ("NETWO…" was cut). */
+._1bq4x9pa4-9RLY-dXWUZTp ._20JlDJD9-uoCjNLGp_8mY6:has(._1SyggnJY6qbRSmbZpkK3-H) .Ayu--dDVVaKmP2gNYPAQ0 { white-space: nowrap; overflow: visible; text-overflow: clip; }
+._1bq4x9pa4-9RLY-dXWUZTp ._20JlDJD9-uoCjNLGp_8mY6:has(._1SyggnJY6qbRSmbZpkK3-H) .Ayu--dDVVaKmP2gNYPAQ0 * { overflow: visible; text-overflow: clip; }
+/* Progress labels and the time left are LCARS labels, not Steam's mixed-case prose. */
+._1bq4x9pa4-9RLY-dXWUZTp .MSCfUF8cD2uIicYPlotLj ._3a973VY2X3US_cZqA9ZgNF,
+._1bq4x9pa4-9RLY-dXWUZTp ._1SyggnJY6qbRSmbZpkK3-H ._2ns4wnmgr4XBzARpwn2NZ1 ._3a973VY2X3US_cZqA9ZgNF,
+._1bq4x9pa4-9RLY-dXWUZTp ._3FDp7OduxQuJ7b9RiGWMgx * {
+	font-family: var(--lc-font);
+	font-size: 14px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--lc-lavender);
+}
+/* The queue rows' hover plate also lit the whole active-download well; the well stays black. */
+._1bq4x9pa4-9RLY-dXWUZTp ._373v1eWNyaPKhgnea9FZSt ._1VNuYHM6BPBOJspC6zPf5r:hover { background: var(--lc-black); }
+/* Byte counts and percentages were Steam's grey. */
+._1bq4x9pa4-9RLY-dXWUZTp .MSCfUF8cD2uIicYPlotLj ._1dHjjSl-57o1KQsQ1m1HSA { color: var(--lc-ink); font-variant-numeric: tabular-nums; }
+/* Content-type list (shader pre-caching, game content): the done check was Steam green. */
+._1bq4x9pa4-9RLY-dXWUZTp ._3q465adoA2KpcBTJiqS-p2 { color: var(--lc-peach) !important; }
+/* The graph caption sat under that list at the top right; it moves to the top left. */
+._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP::after { right: auto; left: 8px; }
+/* Round 10: Steam masks the graph's first 145 px to blend it into the hero art (a blended
+ * layer), and parks it 200 px right of the hero. Idle at 1312 px only a 25 px sliver of the
+ * chart showed, caption hidden. The chart is drawn whole, and beside the empty hero it sits a
+ * gutter away. */
+._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP { -webkit-mask-image: none !important; mask-image: none !important; }
+._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z + ._3GBFL10vEfhI28U95WaqMj { margin-left: 24px !important; }
+/* Round 10 hovermap. Steam's three-class rules out-ranked the theme: the UP NEXT / SCHEDULED
+ * titles were white (DOWNLOADS gold), a slate hairline ran inside their rails, and the queue's
+ * size values were Steam grey. The drag handle was slate, the patch-notes glyph Steam blue. */
+._1bq4x9pa4-9RLY-dXWUZTp .qq2xItSXjpCsNrcxyPJtO .ROxNrcM6LrA4aUyH8IpFp .TK9wvF55dyA6RcOclozC8 { color: var(--lc-gold); }
+._1bq4x9pa4-9RLY-dXWUZTp .qq2xItSXjpCsNrcxyPJtO ._1CTr1yKRkOXnJ4gSS1-1A3 { background: transparent; }
+._1bq4x9pa4-9RLY-dXWUZTp .sv3ZHPWbrD7yjwx5Mi3u5 ._1dHjjSl-57o1KQsQ1m1HSA { color: var(--lc-ink); }
+._1bq4x9pa4-9RLY-dXWUZTp ._14DhZoqwtCm4l0yDeN6QZe svg path { fill: var(--lc-lavender); }
+._1bq4x9pa4-9RLY-dXWUZTp ._14DhZoqwtCm4l0yDeN6QZe:hover svg path { fill: var(--lc-gold); }
+._1bq4x9pa4-9RLY-dXWUZTp ._3kXEpnxa2qb5znYMSbKT0p svg path { fill: var(--lc-lavender) !important; }
+._1bq4x9pa4-9RLY-dXWUZTp ._3kXEpnxa2qb5znYMSbKT0p:hover svg path { fill: var(--lc-gold) !important; }
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	._1bq4x9pa4-9RLY-dXWUZTp ._21P7c4MWmsU2QSZeL-uyZo,
+	._1bq4x9pa4-9RLY-dXWUZTp .qq2xItSXjpCsNrcxyPJtO,
+	._1bq4x9pa4-9RLY-dXWUZTp .DialogButton:hover,
+	._1bq4x9pa4-9RLY-dXWUZTp ._1GdR5LbENV7LOGROJBxohI:hover,
+	._1bq4x9pa4-9RLY-dXWUZTp ._1FnJ6dPuknQFQ2RTpKTI16:hover { animation: none; }
+}
+/* end of generated */

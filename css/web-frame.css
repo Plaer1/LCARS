@@ -17,6 +17,16 @@ html.lc-framed body {
 	padding-bottom: calc(var(--lc-web-edge) + var(--lc-web-bottom) + 8px);
 }
 
+/* ------------------------------------------------------------- ground */
+
+/* Slice B (user, 2026-11-25): pages whose vanilla background is busy art (html.lc-lineart: hubs,
+ * store app, genre and category hubs, Points Shop, sale and event pages) stand on the palette
+ * backdrop (css/tokens.css --lc-backdrop: a faint lilac and steel wash with a 120 px steel grid
+ * and a 24 px lavender minor grid), fixed while the page scrolls, with the line art and the
+ * scanner frame over it (css/web-lineart.css). Every other page stays flat black ("a lot of it's
+ * gonna be flat"). Profile pages keep exactly what Steam draws. */
+html.lc-framed.lc-lineart body:not(.profile_page) { background: var(--lc-backdrop) !important; background-attachment: fixed !important; }
+
 /* ------------------------------------------------------------- rails */
 
 #lc-web-frame { position: static; }
@@ -88,27 +98,46 @@ html.lc-framed body {
 	transform-origin: left;
 }
 
-/* Bottom: steel bar with lavender caps at both ends. */
+/* Bottom: a segmented rail (status-rail form). js/web/transitions.js builds it: a lavender
+ * cap, a peach code block with the page ID, the steel bar carrying LCARS ACCESS at its left and
+ * the page name at its right in black letters, a coral end cap; 5 px black slices between. A
+ * frame built before that script change has no segments: it falls back to a plain steel bar. */
 #lc-web-frame .lc-web-bottom {
 	bottom: var(--lc-web-edge);
 	height: var(--lc-web-bottom);
-	background: var(--lc-steel);
+	display: flex;
+	gap: var(--lc-slice);
+	background: none;
+	border-radius: 0;
+	color: var(--lc-black);
+	font: 600 13px/1 var(--lc-font);
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	white-space: nowrap;
 	view-transition-name: lc-web-bottom;
 }
+#lc-web-frame .lc-web-bottom:empty { background: var(--lc-steel); border-radius: 999px; }
+#lc-web-frame .lc-web-bottom > * { display: flex; align-items: center; height: 100%; box-sizing: border-box; font-style: normal; }
+#lc-web-frame .lc-wb-cap { flex: none; width: 44px; background: var(--lc-lavender); border-radius: 999px 0 0 999px; }
+#lc-web-frame .lc-wb-code { flex: none; padding: 2px 12px 0; background: var(--lc-peach); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Real numbers only (user rule): the code block shows the page's own Steam ID, and no block on pages without one. */
+#lc-web-frame .lc-wb-code:has(> .lc-web-id:empty) { display: none; }
+#lc-web-frame .lc-wb-bar { flex: 1 1 0; min-width: 0; justify-content: space-between; gap: 16px; padding: 2px 14px 0; background: var(--lc-steel); overflow: hidden; }
+#lc-web-frame .lc-wb-bar > * { overflow: hidden; text-overflow: ellipsis; }
+#lc-web-frame .lc-wb-end { flex: none; width: 30px; background: var(--lc-coral); border-radius: 0 999px 999px 0; }
 
-#lc-web-frame .lc-web-bottom::before,
-#lc-web-frame .lc-web-bottom::after {
+/* Content scrolls under the fixed bottom rail: a full-width black foot band behind it keeps the
+ * rail reading as the console's bottom edge instead of floating over the page. */
+#lc-web-frame .lc-web-bottom::before {
 	content: '';
 	position: absolute;
-	top: 0;
-	width: var(--lc-web-bottom);
-	height: 100%;
-	border-radius: 999px;
-	background: var(--lc-lavender);
+	left: calc(-1 * var(--lc-web-inset));
+	right: calc(-1 * var(--lc-web-inset));
+	top: calc(-1 * var(--lc-web-edge));
+	bottom: calc(-1 * var(--lc-web-edge));
+	z-index: -1;
+	background: var(--lc-black);
 }
-
-#lc-web-frame .lc-web-bottom::before { left: 0; }
-#lc-web-frame .lc-web-bottom::after { right: 0; }
 
 /* Exit sweep: a lavender band that crosses the rail; motion lives in web-motion.css. */
 #lc-web-frame .lc-web-sweep {
@@ -157,9 +186,21 @@ body.app .lc-queue-seg.lc-done { background: var(--lc-gold); }
 	#lc-web-frame .lc-web-channel { display: none; }
 }
 
-/* Content scrolls under the fixed bottom rail: a black band around it keeps the
- * rail reading as a solid console edge instead of floating over the page. */
-#lc-web-frame .lc-web-bottom { box-shadow: 0 0 0 var(--lc-web-edge) var(--lc-black); }
 
 /* No loading bobber on web pages (user): Steam's bouncing bars and its older throbbers. */
 .LoadingThrobber, [class*="Throbber"], [class*="throbber"] { display: none !important; }
+
+/* Steam's own top navigation (STORE, COMMUNITY, ...) on store and community pages: Steam blue
+ * on the active item; lavender items, the active one and hover gold. */
+.supernav_container a.menuitem { color: var(--lc-lavender) !important; }
+.supernav_container a.menuitem.supernav_active, .supernav_container a.menuitem:hover { color: var(--lc-gold) !important; }
+
+/* Steam's hidden global header still carries the green notification envelope (#green_envelope_menu_root):
+ * palette lavender if it ever shows (round 10, worker COMM). */
+#green_envelope_menu_root, #green_envelope_menu_root * { color: var(--lc-lavender) !important; background-color: transparent !important; }
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	#lc-web-frame .lc-web-channel { display: none; }
+}
+/* end of generated */

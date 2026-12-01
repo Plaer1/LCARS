@@ -8,6 +8,7 @@
 // ops-api.js, which is also where other modules (column tools, filter
 // drawer, motion) hook in; see .clanker/futures/lcarsv2-round5/s02-*.md.
 
+import { reduced } from './a11y.js';
 import {
 	beep, bytes, capsuleURLs, collections, countUp, currentPath, dateCode, ago,
 	gameMenu, host, hours, navigate, pad, record, rowHeight, statusOf, year,
@@ -170,6 +171,7 @@ function build() {
 		if (!state.view.includes(state.selected)) state.selected = state.view[0] || null;
 		$('.lc-ops-total').textContent = pad(pool.length, 4);
 		const inst = state.view.filter(r => r.installed);
+		// No header number grid (user, 2026-11-25: "big block of nums gotta go"); the tabs and the footer carry the figures.
 		$('.lc-reg-foot').innerHTML = `
 			<span><em>Shown</em> ${state.view.length.toLocaleString()} / ${pool.length.toLocaleString()}</span>
 			<span><em>Installed</em> ${inst.length}</span>
@@ -280,7 +282,6 @@ function build() {
 				<div class="lc-well-cmds">
 					<button class="cmd-run">${runLabel(r.status, r.appid)}</button>
 					<button class="cmd-open">Open record</button>
-					<button class="cmd-store">Store page</button>
 				</div>
 				<div class="lc-ops-slot-well"></div>
 			</div>`;
@@ -292,7 +293,7 @@ function build() {
 			else artImg.remove();
 		});
 		// Played from here, not CSS: a CSS animation on it restarted on every header hover.
-		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		if (!reduced()) {
 			well.querySelector('.lc-well-art img')?.animate(
 				[{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, clipPath: 'inset(0)' }],
 				{ duration: 400, easing: 'ease-out' },
@@ -301,7 +302,9 @@ function build() {
 		for (const dd of well.querySelectorAll('dd[data-n]')) countUp(dd, Number(dd.dataset.n), { decimals: 1 });
 		well.querySelector('.cmd-run').onclick = () => run(r);
 		well.querySelector('.cmd-open').onclick = () => open(r);
-		well.querySelector('.cmd-store').onclick = () => { beep('nav'); host().SteamClient?.URL?.ExecuteSteamURL?.(`steam://store/${r.appid}`); };
+		// Steam's own game menu, as on a register row: right-click anywhere on the card, or click its art or name.
+		well.querySelector('.lc-well-frame').addEventListener('contextmenu', e => gameMenu(r.appid, e, e.currentTarget));
+		for (const el of well.querySelectorAll('.lc-well-art, .lc-well-name')) el.onclick = e => gameMenu(r.appid, e, el);
 		well.classList.remove('flash');
 		void well.offsetWidth;
 		well.classList.add('flash');
@@ -309,7 +312,7 @@ function build() {
 
 	/* ---------------------------------------------------------- events */
 
-	scroll.addEventListener('scroll', () => paint(false), { passive: true });
+	scroll.addEventListener('scroll', () => { paint(false); head.scrollLeft = scroll.scrollLeft; }, { passive: true });
 	rows.addEventListener('click', e => {
 		const row = e.target.closest('.lc-row');
 		if (!row) return;
@@ -370,6 +373,11 @@ function build() {
 	// down to its floor (the readout scales to fit, css/ops.css), and then the register
 	// scrolls sideways rather than the card leaving the window.
 	let lastName = 0;
+	// The card's width sets the readout's height, which sets the art and so the card's width:
+	// at some window sizes that flips between two widths forever. A width already tried for
+	// this window and record is never gone back to.
+	let fitKey = '', lastPortrait = 0;
+	const tried = new Set();
 	const fit = () => {
 		if (state.mode === 'compact') return;
 		const cols = [...head.querySelectorAll('[data-col]')];
@@ -384,11 +392,15 @@ function build() {
 			artH = frame.clientHeight - parseFloat(fs.paddingTop) - parseFloat(fs.paddingBottom) - (frame.children.length - 1) * parseFloat(fs.rowGap || 0)
 				- [...frame.children].reduce((sum, c) => (c === artEl ? sum : sum + c.offsetHeight), 0);
 		}
-		// Enough for the command labels, and roomier when short windows have dropped the art.
-		const floor = artH > 0 ? 190 : 260;
-		const portrait = Math.max(floor, artH > 0 ? 26 + 10 + (artH - 16) * 2 / 3 : 0); // 26 bracket, 10/16 art borders
+		const floor = 190; // enough for the command labels
+		let portrait = Math.round(Math.max(floor, artH > 0 ? 26 + 10 + (artH - 16) * 2 / 3 : 0)); // 26 bracket, 10/16 art borders
 		const body = $('.lc-ops-body');
 		const room = body.clientWidth - parseFloat(getComputedStyle(body).columnGap);
+		const key = `${room} ${frame?.clientHeight} ${state.selected?.appid}`;
+		if (key !== fitKey) { fitKey = key; tried.clear(); }
+		if (tried.has(portrait)) portrait = Math.max(portrait, lastPortrait); // the wider of the pair: the art fits it better
+		tried.add(portrait);
+		lastPortrait = portrait;
 		const fixed = tracks.reduce((sum, w, i) => (i === at ? sum : sum + w), 0)
 			+ (cols.length - 1) * (parseFloat(getComputedStyle(head).columnGap) || 0)
 			+ parseFloat(getComputedStyle($('.lc-reg')).paddingLeft) + scroll.offsetWidth - scroll.clientWidth + parseFloat(getComputedStyle(scroll).paddingRight);
@@ -401,6 +413,10 @@ function build() {
 			lastName = name;
 			root.style.setProperty('--lc-name-w', `${name}px`);
 		}
+		// Round 10: in narrow windows the columns can be wider than the register (1010 px cut every
+		// column after LAST RUN). Their full width lets the rows scroll sideways, header in step (css/ops.css).
+		const span = tracks.reduce((sum, w, i) => sum + (i === at ? name : w), 0) + (cols.length - 1) * (parseFloat(getComputedStyle(head).columnGap) || 0);
+		root.style.setProperty('--lc-cols-w', `${Math.floor(span)}px`);
 		const reg = Math.round(Math.min(fixed + name, room - floor));
 		root.style.setProperty('--lc-reg-w', `${reg}px`);
 		root.style.setProperty('--lc-card', `${Math.round(Math.min(portrait, room - reg))}px`);

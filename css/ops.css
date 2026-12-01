@@ -395,6 +395,11 @@ html.lc-ops-compact .lc-ops { display: none; }
 .lc-reg-cols button.on[data-dir="up"]::before { top: 6px; }
 
 .lc-reg-scroll { position: relative; overflow-y: auto; min-height: 0; margin-top: 8px; }
+/* Round 10: columns wider than the register (narrow windows) scroll sideways instead of being
+ * cut off; js/ops.js writes their width (--lc-cols-w) and keeps the header in step. */
+.lc-ops:not(.compact) .lc-reg-scroll { overflow-x: auto; }
+.lc-ops:not(.compact) .lc-reg-cols { overflow: hidden; padding-right: 24px; } /* its scroll range must reach the rows' (they add the scrollbar's width) */
+.lc-ops:not(.compact) :is(.lc-reg-spacer, .lc-reg-rows) { min-width: var(--lc-cols-w, 0); }
 .lc-reg-spacer { position: relative; }
 .lc-reg-rows { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
 
@@ -490,7 +495,8 @@ html.lc-ops-compact .lc-ops { display: none; }
 
 .lc-well.flash::before { animation: lc-bracket .5s ease-out; }
 
-.lc-well-frame { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 8px; height: 100%; box-sizing: border-box; }
+.lc-well-frame { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 0; height: 100%; box-sizing: border-box; }
+.lc-ops-slot-well:empty { display: none; } /* an unused add-on slot must not leave a gap under the commands */
 
 .lc-well-art { /* takes the height the data and commands leave and the card's whole width; ops.js fit() sizes the card to it */
 	position: relative;
@@ -503,6 +509,7 @@ html.lc-ops-compact .lc-ops { display: none; }
 	overflow: hidden;
 }
 
+.lc-well-art, .lc-well-name { cursor: pointer; } /* both open the game menu (js/ops.js) */
 .lc-well-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } /* the frame's height comes from flex, so % heights don't resolve */
 
 .lc-well-art b { /* record ID tab hanging off the frame */
@@ -589,12 +596,15 @@ html.lc-ops-compact .lc-ops { display: none; }
 .lc-well-cmds .cmd-run { background: var(--lc-gold); height: 44px; font-size: 21px; }
 
 /* Short windows: the card compacts in steps instead of scrolling (user, round 6).
- * The art already shrinks to what is left (flex); below that the art goes, then
- * the readout's small print and the type and commands tighten. Steam's
- * smallest window (600 px) leaves the card about 350 px. */
+ * The art stays and takes what is left (flex), so the readout gives way first: its
+ * small print and last row, then its middle row, then the type and commands tighten.
+ * Steam's smallest window (600 px) leaves the card about 350 px. */
 @container well (max-height: 560px) {
-	.lc-well-art { display: none; }
-	.lc-well-data dd small { display: none; }
+	.lc-well-data dd small, .lc-well-data .d-review, .lc-well-data .d-year { display: none; }
+}
+
+@container well (max-height: 480px) {
+	.lc-well-data .d-last, .lc-well-data .d-size { display: none; }
 }
 
 @container well (max-height: 420px) {
@@ -605,11 +615,84 @@ html.lc-ops-compact .lc-ops { display: none; }
 	.lc-well-cmds .cmd-run { height: 36px; font-size: 18px; }
 }
 
-.lc-well-cmds .cmd-store { background: var(--lc-steel); }
+/* The open filter drawer leaves the card about 110 px at 674 px (round 10): the art was a
+ * clipped lavender sliver and PLAY fell below the edge. Below these heights the art goes
+ * first, then the readout and OPEN RECORD, so name, status and PLAY always show. */
+@container well (max-height: 240px) {
+	.lc-well-art { display: none; }
+}
+
+@container well (max-height: 170px) {
+	.lc-well-data, .lc-well-cmds .cmd-open { display: none; }
+}
+
 .lc-well-cmds button:hover { background: var(--lc-ink); }
 .lc-well-cmds button:active { transform: translateX(3px); }
 
 .lc-well-empty { color: var(--lc-disabled); font-size: 24px; text-transform: uppercase; padding: 20px; }
+
+/* ------------------------------------------- overhaul 2026-11-25 (O1) */
+
+
+/* Seam (element:seam, --lc-seam in frame.css) between the controls and the register:
+ * its first run sits over the register's bank, like a header elbow facing the body. */
+.lc-ops-head::after { content: ''; height: 23px; margin-top: 2px; background: var(--lc-seam, none); }
+.lc-ops.compact .lc-ops-head::after { content: none; }
+.lc-ops-head:has(.lc-fx-drawer)::after { content: none; } /* the open filter drawer has its own frame; the register keeps the height */
+
+/* Status bead (element:table, indicator) before each status word in the full register:
+ * peach ready, gold running, coral busy, a hollow ring when not installed. The word stays. */
+.lc-ops:not(.compact) .lc-row .c-status::before {
+	content: '';
+	display: inline-block;
+	width: 9px; height: 9px;
+	margin-right: 8px;
+	border-radius: 50%;
+	vertical-align: 1px;
+	background: var(--lc-peach);
+}
+.lc-ops:not(.compact) .lc-row.t-off .c-status::before { background: transparent; box-shadow: inset 0 0 0 2px var(--lc-disabled); }
+.lc-ops:not(.compact) .lc-row.t-run .c-status::before { background: var(--lc-gold); }
+.lc-ops:not(.compact) .lc-row.t-busy .c-status::before { background: var(--lc-coral); }
+
+/* Card art: a record without library art says so between brackets (element:state-message)
+ * instead of an empty plate; any art takes four gold corner ticks on hover or focus
+ * (element:scanner), the mark that a click opens the game menu. */
+.lc-well-art:not(:has(img))::before {
+	content: 'No visual record';
+	position: absolute;
+	inset: 18% 14%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: var(--lc-disabled);
+	font-size: clamp(14px, 8cqw, 26px);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	background:
+		linear-gradient(var(--lc-disabled), var(--lc-disabled)) left top / 6px 100% no-repeat,
+		linear-gradient(var(--lc-disabled), var(--lc-disabled)) left top / 18px 6px no-repeat,
+		linear-gradient(var(--lc-disabled), var(--lc-disabled)) left bottom / 18px 6px no-repeat,
+		linear-gradient(var(--lc-disabled), var(--lc-disabled)) right top / 6px 100% no-repeat,
+		linear-gradient(var(--lc-disabled), var(--lc-disabled)) right top / 18px 6px no-repeat,
+		linear-gradient(var(--lc-disabled), var(--lc-disabled)) right bottom / 18px 6px no-repeat;
+}
+.lc-well-art::after {
+	content: '';
+	position: absolute;
+	inset: 12px;
+	pointer-events: none;
+	visibility: hidden;
+	--t: linear-gradient(var(--lc-gold), var(--lc-gold));
+	background:
+		var(--t) left top / 22px 4px no-repeat, var(--t) left top / 4px 22px no-repeat,
+		var(--t) right top / 22px 4px no-repeat, var(--t) right top / 4px 22px no-repeat,
+		var(--t) left bottom / 22px 4px no-repeat, var(--t) left bottom / 4px 22px no-repeat,
+		var(--t) right bottom / 22px 4px no-repeat, var(--t) right bottom / 4px 22px no-repeat;
+}
+.lc-well-art:hover::after { visibility: visible; }
+.lc-well-art b { z-index: 1; } /* the ID tab stays over the ticks */
 
 /* ------------------------------------------------------------ motion */
 
@@ -641,3 +724,9 @@ html.lc-ops-on ._3mz8wQ6Q44B8P7pzPP4Iyw, html.lc-ops-on ._2KPA3I9eXE9r251_-GX_iv
 /* ContentFrame is a grid item with 16 px / 14 px margins: it stretches to its row
  * on its own, and height:100% pushed it 16 px under the bottom rail (round 6). */
 html.lc-ops-on ._1rDh5rXSFZJOqCa4UpnI4z { height: auto !important; min-height: 0 !important; align-self: stretch !important; }
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	.lc-row, .lc-well.flash::before, .lc-well-status.t-run, .lc-row.sel .c-name::before { animation: none !important; }
+}
+/* end of generated */

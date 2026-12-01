@@ -1,0 +1,19 @@
+/* LCARSv2 palette preset: Klingon.
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Klingon screens (38 panels): yellow glyphs, orange frames, red (#e00606 is 4.2:1, so #f42b0d), rose-copper, copper, pale tan, brown plate.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
+
+/* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
+:root:root {
+	--lc-palette-jingle: "local:2"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
+	--lc-gold: #fbbc37;
+	--lc-peach: #ed8d1f;
+	--lc-lavender: #f42b0d;
+	--lc-coral: #ca7964;
+	--lc-lilac: #b0662c;
+	--lc-steel: #deb88c;
+	--lc-surface: #311810;
+	--lc-disabled: #9a6f5c;
+}

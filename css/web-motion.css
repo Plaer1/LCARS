@@ -15,20 +15,23 @@
 	animation: none;
 }
 
+/* Segment wipe (round 8): the new page cuts in over the old one from the left in five hard
+ * steps, the way a console refreshes a well, and the old page holds still under it. It
+ * replaces a 460 ms two-page slide, which moved both pages and, under Chromium's default
+ * plus-lighter blend, brightened the band where they overlapped. */
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+
 ::view-transition-old(root) {
-	animation: 340ms cubic-bezier(.45, 0, .2, 1) both lc-web-vt-out;
+	animation: none;
 }
 
 ::view-transition-new(root) {
-	animation: 460ms cubic-bezier(.45, 0, .2, 1) both lc-web-vt-in;
-}
-
-@keyframes lc-web-vt-out {
-	to { clip-path: inset(0 100% 0 0); transform: translateX(-48px); }
+	animation: 250ms steps(5, end) both lc-web-vt-in;
 }
 
 @keyframes lc-web-vt-in {
-	from { clip-path: inset(0 0 0 100%); transform: translateX(48px); }
+	from { clip-path: inset(0 100% 0 0); }
+	to { clip-path: inset(0 0 0 0); }
 }
 
 /* ------------------------------------------------------------ load-in */
@@ -99,8 +102,13 @@ html.lc-anim #lc-web-frame .lc-web-channel {
  * html.lc-leaving after 800 ms, and on pageshow, so a back-forward restore never
  * keeps it. */
 
+/* Power-down (round 8): the page's content cuts away right to left in five hard steps while
+ * the lavender band crosses the rail, then the next page loads. Was a 320 ms slide left;
+ * js/web/transitions.js LEAVE_MS matches this duration. */
 @keyframes lc-web-out {
-	to { clip-path: inset(0 100% 0 0); transform: translateX(-48px); }
+	/* An explicit start: from clip-path none the cut does not interpolate, it flips at half time. */
+	from { clip-path: inset(0 0 0 0); }
+	to { clip-path: inset(0 100% 0 0); }
 }
 
 @keyframes lc-web-sweep {
@@ -108,11 +116,75 @@ html.lc-anim #lc-web-frame .lc-web-channel {
 }
 
 html.lc-leaving .responsive_page_content {
-	animation: lc-web-out 320ms cubic-bezier(.45, 0, .2, 1) forwards;
+	animation: lc-web-out 240ms steps(5, end) forwards;
 }
 
 html.lc-leaving #lc-web-frame .lc-web-sweep {
-	animation: lc-web-sweep 320ms cubic-bezier(.45, 0, .2, 1) forwards;
+	animation: lc-web-sweep 240ms cubic-bezier(.45, 0, .2, 1) forwards;
+}
+
+/* ------------------------------------------------------ sliding cards */
+/* Round 10: the Ops register's card motion on store and community pages (the client's
+ * version is css/cards-motion.css). Cards dock in from the right one step after another,
+ * 40 ms apart, each a 280 ms slide lit in four hard steps; the tenth card in a row starts at
+ * 360 ms and is in by 640 ms. Section rails grow out of their caps. A card mounted later
+ * (infinite scroll, a store tab or carousel page shown) docks when it appears, so tab panels
+ * swap with a slide. Keyframes only: store.css zeroes every transition. translate, scale and
+ * opacity only, on the compositor. !important so a :hover or :active animation cannot
+ * replace it and restart it on leaving. Not here, because their own sheets already move
+ * them: profile showcases and side column (community-profile.css), discussions, workshop
+ * announcements, inventory tiles, app-page reviews (store-side.css), the queue capsule. */
+
+@keyframes lc-card-dock { from { translate: 48px 0; } to { translate: none; } }
+@keyframes lc-card-lit { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lc-rail-grow { from { scale: 0 1; } to { scale: 1 1; } }
+
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a,
+	body.app .page_content > :is(.leftcol, .rightcol) > *,
+	.apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *),
+	.badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item,
+	.blotter_block) { /* .blotter_block: community activity feed cards (round 11) */
+	--lc-i: 0;
+	animation:
+		lc-card-dock 280ms cubic-bezier(.2, .8, .2, 1) backwards,
+		lc-card-lit 200ms steps(4, jump-none) backwards !important;
+	animation-delay: calc(var(--lc-i) * 40ms) !important;
+}
+
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(2) { --lc-i: 1; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(3) { --lc-i: 2; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(4) { --lc-i: 3; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(5) { --lc-i: 4; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(6) { --lc-i: 5; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(7) { --lc-i: 6; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(8) { --lc-i: 7; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(9) { --lc-i: 8; }
+:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a, body.app .page_content > :is(.leftcol, .rightcol) > *, .apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *), .badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block):nth-child(n+10) { --lc-i: 9; }
+
+/* A card below the fold waits, hidden and without its entrance, until it scrolls into view
+ * (js/web/transitions.js dockLater); then the entrance starts from the beginning, so it docks
+ * where it is seen. Server-drawn cards have often docked before the script runs, so pausing
+ * them is not enough. The id in :is() outranks the card list above, which carries an id. */
+html :is(.lc-dock-later, #lc-never).lc-dock-later.lc-dock-later {
+	animation: none !important;
+	opacity: 0 !important;
+}
+
+/* The store's sticky department bar (round 11): scrolling down, Steam collapses it to a strip
+ * (MtNYZ-y-npQ-); scrolling back up it opens again while stuck to the top (ajIc0TZWAPI- on its
+ * holder). It then drops in from under the top rail as a card instead of popping open. At the
+ * top of the page (not stuck) it does nothing. */
+@keyframes lc-bar-drop { from { translate: 0 -20px; } to { translate: none; } }
+._-6WU-qJBwUo-.ajIc0TZWAPI- > .XLbP8xOkCYw-:not(.MtNYZ-y-npQ-) {
+	animation:
+		lc-bar-drop 220ms cubic-bezier(.2, .8, .2, 1) backwards,
+		lc-card-lit 160ms steps(4, jump-none) backwards !important;
+}
+
+/* Section rails (store.css) grow out from their left end. */
+:is(.home_title_ctn, .title_grid)::after {
+	transform-origin: left center;
+	animation: lc-rail-grow 240ms steps(6, end) backwards !important;
 }
 
 /* ------------------------------------------------------ reduced motion */
@@ -125,7 +197,48 @@ html.lc-leaving #lc-web-frame .lc-web-sweep {
 		animation: none !important;
 	}
 
-	::view-transition-old(root), ::view-transition-new(root) {
+	/* Sliding cards and rails: in place at once. */
+	:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a,
+		body.app .page_content > :is(.leftcol, .rightcol) > *,
+		.apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *),
+		.badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block),
+	._-6WU-qJBwUo-.ajIc0TZWAPI- > .XLbP8xOkCYw-:not(.MtNYZ-y-npQ-),
+	:is(.home_title_ctn, .title_grid)::after {
+		animation: none !important;
+	}
+
+	/* Every part, the groups too: their default 250 ms morph kept the page under the
+	 * transition (no input) for that long even with the wipe off (round 8). */
+	::view-transition-old(root), ::view-transition-new(root),
+	::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
 		animation: none !important;
 	}
 }
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	html.lc-beaming .responsive_page_frame, #lc-beam,
+	html.lc-anim #lc-web-frame .lc-web-channel,
+	html.lc-leaving .responsive_page_content,
+	html.lc-leaving #lc-web-frame .lc-web-sweep {
+		animation: none !important;
+	}
+
+	/* Sliding cards and rails: in place at once. */
+	:is(.store_capsule:not(.carousel__slide *), .tab_item, .carousel__slide, #search_resultsRows > a,
+		body.app .page_content > :is(.leftcol, .rightcol) > *,
+		.apphub_Card, .market_listing_row_link, .market_listing_row:not(.market_listing_row_link > *),
+		.badge_row, .friend_block_v2, .group_block, .workshopItem, .profile_media_item, .blotter_block),
+	._-6WU-qJBwUo-.ajIc0TZWAPI- > .XLbP8xOkCYw-:not(.MtNYZ-y-npQ-),
+	:is(.home_title_ctn, .title_grid)::after {
+		animation: none !important;
+	}
+
+	/* Every part, the groups too: their default 250 ms morph kept the page under the
+	 * transition (no input) for that long even with the wipe off (round 8). */
+	::view-transition-old(root), ::view-transition-new(root),
+	::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+/* end of generated */

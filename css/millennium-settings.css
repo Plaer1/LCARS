@@ -260,10 +260,10 @@ html.lc-shell .MillenniumSettings .SettingsLink {
 	letter-spacing: .06em;
 }
 
-/* Toggles: a pill, gold when on, disabled-grey when off, a black knob. The
- * Steam fill on ::before is replaced by the track colour so both states read. */
+/* Toggles: the lamp switch of css/settings.css. Off: a sunken track with a lavender lamp at
+ * the left; on: a gold track with the lamp, black, at the right. Steam's fill on ::before goes. */
 html.lc-shell .MillenniumSettings ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl {
-	background: var(--lc-disabled) !important;
+	background: var(--lc-surface) !important;
 	border-radius: 11px !important;
 	box-shadow: none !important;
 }
@@ -272,9 +272,13 @@ html.lc-shell .MillenniumSettings ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS 
 
 html.lc-shell .MillenniumSettings ._2bl0iQ9xigbq4Zd1NI6NZl::before { display: none !important; }
 
-html.lc-shell .MillenniumSettings ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- {
+html.lc-shell .MillenniumSettings ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- { /* off: a lavender lamp in the sunken track */
+	background: var(--lc-lavender) !important;
+	box-shadow: inset 0 0 0 4px var(--lc-surface) !important;
+}
+html.lc-shell .MillenniumSettings ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi- { /* on: the track lights gold, the lamp goes black */
 	background: var(--lc-black) !important;
-	box-shadow: none !important;
+	box-shadow: inset 0 0 0 4px var(--lc-gold) !important;
 }
 
 /* Dropdowns, text inputs and colour wells: black wells with a lavender ring. */
@@ -433,9 +437,19 @@ html.lc-shell .MillenniumSettings .MillenniumPlugins_PluginField ._9Ql-oVe_j8E-v
 	width: 26px !important;
 	height: 12px !important;
 	border-radius: 0 !important;
+	background: var(--lc-disabled) !important; /* an unlit lamp, not the sunken track */
 }
+html.lc-shell .MillenniumSettings .MillenniumPlugins_PluginField ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl { background: var(--lc-gold) !important; }
 
 html.lc-shell .MillenniumSettings .MillenniumPlugins_PluginField ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- { display: none !important; }
+
+/* Round 9: version, memory and CPU chips sat on a faint white veil; sunken surface plates. */
+html.lc-shell .MillenniumSettings .MillenniumItem_Version span,
+html.lc-shell .MillenniumSettings .MillenniumPlugins_Metrics span { background: var(--lc-surface) !important; color: var(--lc-lilac) !important; border-radius: 0 !important; }
+/* A plugin's status icon (Millennium's yellow): the log levels' colours, coral for an error and
+ * peach for a warning, as on the Logs page. */
+html.lc-shell .MillenniumSettings .MillenniumPlugins_PluginField[data-plugin-status="error"] ._3jMlJm4PQCA8SfNlUR99Fo ._2DM37juowId1V_DScp3l4 :is(div, svg, path) { color: var(--lc-coral) !important; }
+html.lc-shell .MillenniumSettings .MillenniumPlugins_PluginField[data-plugin-status="warning"] ._3jMlJm4PQCA8SfNlUR99Fo ._2DM37juowId1V_DScp3l4 :is(div, svg, path) { color: var(--lc-peach) !important; }
 
 /* ------------------------------------------------- theme-config drawer
 
@@ -482,7 +496,7 @@ html.lc-shell .MillenniumDesktopSidebar_EditorContent ._1W1to_azoBRG95oNAFpf9Q *
 }
 
 html.lc-shell .MillenniumDesktopSidebar_EditorContent ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl {
-	background: var(--lc-disabled) !important;
+	background: var(--lc-surface) !important;
 	border-radius: 11px !important;
 	box-shadow: none !important;
 }
@@ -490,9 +504,13 @@ html.lc-shell .MillenniumDesktopSidebar_EditorContent ._9Ql-oVe_j8E-vsDdyVdWo ._
 html.lc-shell .MillenniumDesktopSidebar_EditorContent ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl { background: var(--lc-gold) !important; }
 html.lc-shell .MillenniumDesktopSidebar_EditorContent ._2bl0iQ9xigbq4Zd1NI6NZl::before { display: none !important; }
 
-html.lc-shell .MillenniumDesktopSidebar_EditorContent ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- {
+html.lc-shell .MillenniumDesktopSidebar_EditorContent ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- { /* off: a lavender lamp in the sunken track */
+	background: var(--lc-lavender) !important;
+	box-shadow: inset 0 0 0 4px var(--lc-surface) !important;
+}
+html.lc-shell .MillenniumDesktopSidebar_EditorContent ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi- { /* on: the track lights gold, the lamp goes black */
 	background: var(--lc-black) !important;
-	box-shadow: none !important;
+	box-shadow: inset 0 0 0 4px var(--lc-gold) !important;
 }
 
 html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogDropDown {
@@ -504,8 +522,10 @@ html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogDropDown {
 	text-transform: uppercase;
 }
 
-/* The drawer's category picker (General) is not a DialogDropDown; it gets the same well. */
-html.lc-shell .MillenniumDesktopSidebar_EditorContent div[class*="DropDown"] {
+/* The drawer's category picker (General) is not a DialogDropDown; it gets the same well.
+ * Round 9: its inner parts (DialogDropDown_CurrentDisplay, _Arrow) also match [class*="DropDown"]
+ * and drew a second ring inside the well; only the outer box takes it. */
+html.lc-shell .MillenniumDesktopSidebar_EditorContent div[class*="DropDown"]:not([class*="DropDown_"]) {
 	background: var(--lc-black) !important;
 	color: var(--lc-ink) !important;
 	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
@@ -513,9 +533,96 @@ html.lc-shell .MillenniumDesktopSidebar_EditorContent div[class*="DropDown"] {
 }
 
 html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogDropDown:hover,
-html.lc-shell .MillenniumDesktopSidebar_EditorContent div[class*="DropDown"]:hover { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent div[class*="DropDown"]:not([class*="DropDown_"]):hover { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
 html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogDropDown_Arrow svg,
 html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogDropDown_Arrow svg * { fill: var(--lc-peach) !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogDropDown_CurrentDisplay { background: transparent !important; }
+
+/* Round 9 (R9-AD): plugin panels in the drawer (Collections CSV, Easy SteamGrid, Change Window
+ * Params) add section headers, text inputs, command buttons and check boxes. */
+
+/* Section headers (Export, Import, Windows, Scope): a peach stub, the title, a lavender rail. */
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogControlsSectionHeader {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	margin: 14px 0 6px !important;
+	color: var(--lc-peach) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 17px !important;
+	font-weight: 500 !important;
+	letter-spacing: .08em !important;
+	text-transform: uppercase !important;
+}
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogControlsSectionHeader::before {
+	content: '';
+	flex: 0 0 26px;
+	height: 12px;
+	border-radius: 6px 0 0 6px;
+	background: var(--lc-peach);
+}
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogControlsSectionHeader::after {
+	content: '';
+	flex: 1 1 auto;
+	height: 4px;
+	background: var(--lc-lavender);
+}
+
+/* Text inputs (the SteamGridDB key, excluded app IDs): black wells with a lavender ring. */
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogInput,
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogTextInputBase {
+	background: var(--lc-black) !important;
+	color: var(--lc-ink) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	font-family: var(--lc-font) !important;
+	letter-spacing: .05em;
+}
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogInput:focus,
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogTextInputBase:focus { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogInput::placeholder { color: var(--lc-lilac) !important; opacity: 1; }
+
+/* Commands (Save to Downloads, Copy CSV, Reset Settings, Restart Steam UI): peach caps, gold on
+ * hover, disabled grey, as on the Millennium pages. */
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogButton {
+	background: var(--lc-peach) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 14px 14px 0 !important;
+	box-shadow: none !important;
+	font-family: var(--lc-font) !important;
+	font-weight: 600 !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase !important;
+	line-height: 1.2 !important;
+	padding: 7px 14px 5px !important;
+	min-height: 30px !important;
+}
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogButton:hover:not(:disabled) { background: var(--lc-gold) !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogButton:disabled,
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogButton.Disabled { background: var(--lc-disabled) !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogButton * { color: inherit !important; }
+
+/* A row whose control is a well or a set of commands is too narrow beside its label in the
+ * 270 px drawer (a dropdown read "FAVORITES ."); the control drops under the label, full width. */
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .eKmEXJCm_lgme24Fp_HWt:has(.DialogDropDown, .DialogInput, .DialogButton, .DialogCheckbox) { flex-wrap: wrap !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .eKmEXJCm_lgme24Fp_HWt:has(.DialogDropDown, .DialogInput, .DialogButton, .DialogCheckbox) > ._2tALpM7z8naXJ35Pp5fNAG,
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .eKmEXJCm_lgme24Fp_HWt:has(.DialogDropDown, .DialogInput, .DialogButton, .DialogCheckbox) > .PSZtxj2h3MlyYv-c9dgke { flex: 1 0 100% !important; max-width: 100% !important; width: 100% !important; margin-left: 0 !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .eKmEXJCm_lgme24Fp_HWt:has(.DialogDropDown, .DialogInput, .DialogButton, .DialogCheckbox) > .PSZtxj2h3MlyYv-c9dgke { margin-top: 8px !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .PSZtxj2h3MlyYv-c9dgke :is(.DialogDropDown, .DialogInput_Wrapper, .DialogInput) { width: 100% !important; box-sizing: border-box; }
+
+/* Check boxes (Only games in my library, Keep …): the gold lamp of css/settings.css. */
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogCheckbox {
+	background: var(--lc-surface) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+}
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogCheckbox.Active { background: var(--lc-gold) !important; box-shadow: none !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogCheckbox svg,
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogCheckbox svg * { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+html.lc-shell .MillenniumDesktopSidebar_EditorContent .DialogToggle_Label { color: var(--lc-ink) !important; font-family: var(--lc-font) !important; letter-spacing: .04em; }
 
 /* ----------------------------------------------------------- motion */
 
@@ -621,6 +728,12 @@ html.lc-shell .MillenniumDesktopSidebar_LibraryItemButton {
 html.lc-shell .MillenniumDesktopSidebar_Content .tool-tip-source:nth-child(3n) .MillenniumDesktopSidebar_LibraryItemButton { background: var(--lc-lilac) !important; }
 html.lc-shell .MillenniumDesktopSidebar_Content .tool-tip-source:nth-child(3n+1) .MillenniumDesktopSidebar_LibraryItemButton { background: var(--lc-lavender) !important; }
 html.lc-shell .MillenniumDesktopSidebar_Content .tool-tip-source:last-child .MillenniumDesktopSidebar_LibraryItemButton { border-radius: 0 0 16px 0 !important; }
+/* Round 9: one line per item; "Change Window Params (Linux port)" wrapped and dropped its icon to
+ * the far left. At .04em it fits the 278 px item with the icon beside it. */
+html.lc-shell .MillenniumDesktopSidebar_LibraryItemButton { white-space: nowrap !important; gap: 6px !important; letter-spacing: .04em !important; }
+html.lc-shell .MillenniumDesktopSidebar_LibraryItemButton svg { flex: 0 0 auto; }
+/* Plugins without a settings panel (Extendium, Valve Internal Enabler) are inert: unlit. */
+html.lc-shell .MillenniumDesktopSidebar_Content .tool-tip-source .MillenniumDesktopSidebar_LibraryItemButton.Disabled { background: var(--lc-disabled) !important; }
 
 html.lc-shell .MillenniumDesktopSidebar_LibraryItemButton:hover,
 html.lc-shell .MillenniumDesktopSidebar_LibraryItemButton:focus-visible {
@@ -705,7 +818,10 @@ html.lc-shell .MillenniumDesktopSidebar {
 }
 html.lc-shell .MillenniumDesktopSidebar_Title {
 	flex: 0 0 auto;
-	border-radius: 34px 0 0 0 !important;
+	/* Square: the panel's overflow clip already rounds it along the border's inner curve. Its own
+	 * 34 px corner inside that curve left a thin black arc in the corner (round 11); the panel's
+	 * own fill under the title is lavender too (below), so the clip's soft edge shows no seam. */
+	border-radius: 0 !important;
 	padding: 6px 12px 6px 40px !important;
 	width: auto !important;
 	box-sizing: border-box;
@@ -719,3 +835,19 @@ html.lc-shell .MillenniumDesktopSidebar_Title > div:first-child { color: var(--l
 html.lc-shell .MillenniumDesktopSidebar_Title button { background: var(--lc-black) !important; border-radius: 0 12px 12px 0 !important; }
 html.lc-shell .MillenniumDesktopSidebar_Title button svg, html.lc-shell .MillenniumDesktopSidebar_Title button svg * { color: var(--lc-peach) !important; fill: var(--lc-peach) !important; }
 html.lc-shell .MillenniumDesktopSidebar_Content { flex: 1 1 auto; min-height: 0; height: auto !important; overflow-y: auto !important; padding-bottom: 22px !important; }
+html.lc-shell .MillenniumDesktopSidebar { background: linear-gradient(var(--lc-lavender), var(--lc-lavender)) 0 0 / 100% 48px no-repeat, var(--lc-black) !important; } /* lavender under the title (its min-height) */
+
+/* Quick-access sidebar title buttons (round 10, found by worker LIB's hovermap): Steam's
+ * button.DialogButton:hover turned their label and icon white on the gold fill. */
+html.lc-shell .MillenniumDesktopSidebar button.DialogButton:hover:not(:disabled),
+html.lc-shell .MillenniumDesktopSidebar button.DialogButton:hover:not(:disabled) * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	html.lc-shell .MillenniumSettings .DialogBody { animation: none !important; }
+}
+@container style(--lc-calm: 1) {
+	html.lc-shell .MillenniumDesktopSidebar,
+	html.lc-shell .MillenniumDesktopSidebar_Content .tool-tip-source { animation: none !important; }
+}
+/* end of generated */

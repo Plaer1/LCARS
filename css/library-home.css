@@ -16,7 +16,7 @@
 ._3xRRJfD2xy95i9NhJxLTp0 { gap: var(--lc-gutter); } /* register ↔ main */
 
 /* Prose stays in readable proportional type. */
-.DVBcpUzJ0x6kaRMfug0OJ, ._3XsLynGyI82XQfWQ8FBuOT, ._2gLHbXukQBdrIKhqEYVvOe, ._8tm4KhHFNHvzsiuuyHgld,
+._3XsLynGyI82XQfWQ8FBuOT, ._2gLHbXukQBdrIKhqEYVvOe, ._8tm4KhHFNHvzsiuuyHgld,
 ._1kdinbVqPuXSbJRQa_pAuw, ._3DR9f2B3JQKviESgdrHp1u {
 	font-family: var(--lc-prose) !important;
 	letter-spacing: 0 !important;
@@ -336,7 +336,7 @@
 .V7RuDNUxhxoBRaiGWbk3B > :first-child::after {
 	content: '';
 	position: absolute;
-	left: 51px;
+	left: 52px; /* where the title's black interruption starts: at 51 a 1 px rail sliver showed before it */
 	right: 8px;
 	top: 50%;
 	height: 18px;
@@ -386,7 +386,7 @@
 /* A pager at its end is unavailable, not hidden. */
 .bsNegRKT1Hbv4tqHrOk9- > [class*="Disabled"], .bsNegRKT1Hbv4tqHrOk9- > .disabled { background: var(--lc-disabled) !important; }
 
-._23SnllqT_AqZ1C_QHcNQ4Z { background: transparent !important; gap: 0; flex: 1 1 auto; } /* ShowcaseHeader */
+._23SnllqT_AqZ1C_QHcNQ4Z { background: transparent !important; gap: 0; flex: 1 1 auto; padding-left: 0 !important; border-left: 0 !important; } /* ShowcaseHeader; Steam's 8 px left padding and 1 px left border showed a rail stub between the numbered cap and the title */
 
 /* Shelf bars, finished (user note, third ask): Steam's divider no longer scores a black line
  * through the rail, every control on the bar is a solid cap like What's New's pager, and
@@ -426,6 +426,114 @@
 ._1OGfHXv6ksR1Ub-OuLN2NB svg * { fill: var(--lc-black) !important; }
 ._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO::after,
 .V7RuDNUxhxoBRaiGWbk3B > :first-child::after { border-radius: 0 9px 9px 0; }
+
+/* Overhaul 2026-11-25 (O1): a collection page (/library/collection/<id>) is a console page:
+ * the collection's name interrupts a segmented title rail with the count as its ID block,
+ * a seam runs under it, and the capsule grid hangs off a coral grouping bracket like the
+ * home shelves. Steam's names: Header, CollectionName, SectionCount, Rule, CollectionOptions. */
+._2rqTSCLSSEycEiuCS_OkpX:has(> ._2oJt3qYLAqr6xMjnpmBFLN) {
+	position: relative;
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0;
+	height: auto !important; /* Steam fixes the header's height; the seam wraps under the rail */
+	padding: 0 0 0 60px !important;
+	margin-bottom: 12px;
+}
+._2rqTSCLSSEycEiuCS_OkpX:has(> ._2oJt3qYLAqr6xMjnpmBFLN)::before { /* left cap */
+	content: '';
+	position: absolute;
+	left: 0; top: 11px;
+	width: 52px; height: 24px;
+	background: var(--lc-gold);
+	border-radius: 12px 0 0 12px;
+}
+._2oJt3qYLAqr6xMjnpmBFLN {
+	padding: 0 14px !important;
+	color: var(--lc-gold) !important;
+	font-size: 40px !important;
+	font-weight: 500 !important;
+	line-height: 46px !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 60%;
+}
+._3Xgxj6vaGiKSEal2iaSrYl {
+	padding: 0 12px 0 4px !important;
+	color: var(--lc-peach) !important;
+	font-size: 22px !important;
+	font-weight: 500 !important;
+	letter-spacing: .12em !important;
+	white-space: nowrap;
+}
+._2rqTSCLSSEycEiuCS_OkpX > ._1grg9gmk1v5ri4iOuDymaz { /* the rail after the title */
+	flex: 1 1 60px;
+	height: 24px !important;
+	margin: 0 !important;
+	border: 0 !important;
+	background: linear-gradient(90deg, var(--lc-lavender) 0 calc(100% - 150px), transparent calc(100% - 150px) calc(100% - 145px), var(--lc-peach) calc(100% - 145px) calc(100% - 41px), transparent calc(100% - 41px) calc(100% - 36px), var(--lc-coral) calc(100% - 36px)) !important;
+	border-radius: 0 12px 12px 0;
+}
+._2rqTSCLSSEycEiuCS_OkpX:has(> ._2oJt3qYLAqr6xMjnpmBFLN)::after { /* seam under the title rail */
+	content: '';
+	flex: 1 1 100%;
+	height: 23px;
+	margin: 10px 0 0 -60px;
+	background: var(--lc-seam, none);
+}
+.easygrid-button .DialogButton { /* SteamGridDB add-on's button (collection options, shelf bars): a steel cap, not Steam slate */
+	height: 22px !important;
+	min-width: 0 !important;
+	padding: 0 12px !important;
+	background: var(--lc-steel) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 11px 11px 0 !important;
+	box-shadow: none !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: .08em;
+	line-height: 22px !important;
+}
+.easygrid-button .DialogButton:hover { background: var(--lc-gold) !important; }
+.rz1mrOnj9WN6UErES7qsq :is(.CSSGrid_Measure, .DGRkX_HYUzbFaqRysWQVi) { position: relative; margin-left: 34px !important; }
+.rz1mrOnj9WN6UErES7qsq .DGRkX_HYUzbFaqRysWQVi::before {
+	content: '';
+	position: absolute;
+	left: -26px; top: 0; bottom: 4px;
+	width: 16px;
+	border: 7px solid var(--lc-coral);
+	border-right: 0;
+	border-radius: 16px 0 0 16px;
+	box-sizing: border-box;
+	pointer-events: none;
+}
+
+/* Overhaul 2026-11-25 (O1): each shelf rail is numbered on its cap (element:bank code: the
+ * shelf's place on the page, 01 for What's New) and closes on a coral end block after a
+ * black slice (element:seam end block). */
+._3lDczhulqraStjCitLYJ1K { counter-reset: lc-shelf; }
+._17uEBe5Ri8TMsnfELvs8-N, ._2tC_c87MH67xQM7Y0pVyXm { counter-increment: lc-shelf; }
+._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO::before,
+.V7RuDNUxhxoBRaiGWbk3B > :first-child::before {
+	content: counter(lc-shelf, decimal-leading-zero);
+	box-sizing: border-box;
+	padding-right: 5px;
+	color: var(--lc-black);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 19px;
+	letter-spacing: .06em;
+	text-align: right;
+}
+._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO::after,
+.V7RuDNUxhxoBRaiGWbk3B > :first-child::after {
+	background: linear-gradient(90deg, var(--lc-rail-color, var(--lc-lavender)) 0 calc(100% - 31px), transparent calc(100% - 31px) calc(100% - 26px), var(--lc-coral) calc(100% - 26px));
+}
 
 ._2hfibYuzyMOQ0sj2egsHh0, ._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv-,
 ._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- *, .V7RuDNUxhxoBRaiGWbk3B > :first-child > :not(._23SnllqT_AqZ1C_QHcNQ4Z) {
@@ -522,8 +630,24 @@
 ._2aw5aUUo3lrK6wxJb4_ms5:not(._1MNhU5EYdeegJRmQ51prWb) { opacity: 1 !important; } /* Steam dims it until hovered: it read as disabled */
 ._2aw5aUUo3lrK6wxJb4_ms5:hover { background: var(--lc-gold) !important; }
 ._2aw5aUUo3lrK6wxJb4_ms5 svg { color: var(--lc-black) !important; }
+._2aw5aUUo3lrK6wxJb4_ms5 .SVGIcon_PlusCircle, ._2aw5aUUo3lrK6wxJb4_ms5 .SVGIcon_PlusCircle * { stroke: var(--lc-black) !important; } /* fx.css draws it lavender, lost on the steel pill */
+/* What's New settings gear: Steam's grey on the peach rail; black like the other marks on rails. */
+._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO svg:not(.bsNegRKT1Hbv4tqHrOk9- svg) * { fill: var(--lc-black) !important; }
 
 /* ----------------------------------------------------------- records */
+
+/* Event date span on a What's New card (round 11, WIN): Steam blue #01a9ea with white text.
+ * A gold half-pill hanging off the art's bottom right, black label. */
+.B-vCdL38RiJlhfSRgZv78 ._3OSZu24hLN7YKjqGi7I2Xp {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+	border-radius: 10px 0 0 10px;
+	padding: 1px 8px 0 12px !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
 
 ._2rlKqvybYupc-uk64cdQ8D { /* EventTime */
 	color: var(--lc-peach) !important;
@@ -544,6 +668,15 @@
 
 ._1vIlyxb5BAwKPUkOfO94qZ { color: var(--lc-gold) !important; text-transform: uppercase; }
 .DVBcpUzJ0x6kaRMfug0OJ, ._1Gu1U2_kcg3AWLrXQgX5S6 { color: var(--lc-ink) !important; font-size: 15px !important; }
+/* Event card titles (round 7, user): headings in the LCARS face; the summaries stay prose. */
+.DVBcpUzJ0x6kaRMfug0OJ {
+	font-family: var(--lc-font) !important;
+	font-size: 18px !important;
+	font-weight: 500 !important;
+	line-height: 1.15 !important;
+	letter-spacing: .04em !important;
+	text-transform: uppercase;
+}
 
 ._3_xMyCJAh_Dv99KgZ54P3j {
 	background: transparent !important;
@@ -554,6 +687,26 @@
 }
 
 ._3_xMyCJAh_Dv99KgZ54P3j:hover { color: var(--lc-gold) !important; }
+/* Round 10 hovermap: the game name under each What's New card kept Steam's 40 % white. */
+._3_xMyCJAh_Dv99KgZ54P3j ._28IqrZIgxpqkUQyhdaLDUN, ._3_xMyCJAh_Dv99KgZ54P3j ._28IqrZIgxpqkUQyhdaLDUN * { color: inherit !important; }
+/* The capsule dossier's owner and status lines turned Steam white on hover; the sort pill's
+ * value sat on a 10 % white veil; the uninstalled capsule's download glyph was 80 % white. */
+/* Hover only: unhovered, Steam keeps this summary transparent over the art. */
+.B-vCdL38RiJlhfSRgZv78:hover ._3Rb_j3lgHaVVIud4Gla7_m ._3XsLynGyI82XQfWQ8FBuOT,
+.gpfocus > .B-vCdL38RiJlhfSRgZv78 ._3Rb_j3lgHaVVIud4Gla7_m ._3XsLynGyI82XQfWQ8FBuOT,
+.My_SveQxVY_oRxfkK5mqN ._3ry-JDFfnNe58WNZ7U6aVf { color: var(--lc-ink) !important; }
+._1tBzypb5E2AwNuBuVns9Hl :is(.DialogDropDown_CurrentDisplay, .DialogDropDown_Arrow) { background: transparent !important; }
+/* After-pass hovermap: the "2 copies" badge on capsules was a white ring and figure; the
+ * dossier's checking-for-updates line and spinner and its release date were Steam white. */
+._3zxPLsbnU5LuorR0_EPCEC { color: var(--lc-ink) !important; border-color: var(--lc-lavender) !important; background: var(--lc-black) !important; }
+._1eiueQDKgtDTuhHA4pVR1M ._2EXJTyc69b45nXI4h3RknI { color: var(--lc-ink) !important; }
+._1eiueQDKgtDTuhHA4pVR1M .TdcThDOY4vwkhb9IjZbAl { border-color: var(--lc-surface) !important; border-left-color: var(--lc-gold) !important; }
+._2jPMy2QZr8bWi6yrk5ZzHA ._3cntzF30xAuwn1ARWJjvCb ._1OWQ9x11PhUMMRAfAu4d_4 .izVv8jajo7mehdAkZozAK { color: var(--lc-ink) !important; }
+._8YrRmy_c6O0FCxFT8gjqo svg path { fill: var(--lc-ink) !important; }
+/* Game list rows: the ring behind a row's progress glyph was 24 % white; the dynamic-collection
+ * bolt in a collection's list header took Steam's pale blue through currentColor. */
+._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 svg:not(.SVGIcon_FriendIcon) circle:not(.SVGIcon_ProgressCircle) { fill: var(--lc-surface) !important; }
+svg.SVGIcon_DynamicCollection { color: var(--lc-lavender); }
 
 /* Capsules: plain image plates; the hovered/focused one gets the gold
  * row-selection marker underneath. */
@@ -563,6 +716,9 @@
 }
 
 .MyNb5dG3FsBnKdp8j_ntk { display: none !important; }
+/* Steam's 1 px grey hairline (rgba 201,201,201,.06) round every capsule, and any hover tint on it:
+ * the gold marker below is the only hover mark (round 11). */
+.WYgDg9NyCcMIVuMyZ_NBC, ._1pwP4eeP1zQD7PEgmsep0W:hover .WYgDg9NyCcMIVuMyZ_NBC { border-color: transparent !important; }
 
 ._1pwP4eeP1zQD7PEgmsep0W:hover .WYgDg9NyCcMIVuMyZ_NBC,
 ._1pwP4eeP1zQD7PEgmsep0W.gpfocus .WYgDg9NyCcMIVuMyZ_NBC {
@@ -634,3 +790,40 @@
 
 /* Steam's ghost install icon on every unhovered capsule read as a smudge: only on hover. */
 ._2BOmkMg4r689AAjdLObYs2:not(:hover) ._8YrRmy_c6O0FCxFT8gjqo { opacity: 0 !important; }
+
+/* Dynamic collection bolt (collection header and sidebar) was Steam blue: it follows its label. */
+._2cTiGDjpUyBonh9hRHHcwz { color: var(--lc-lavender) !important; } /* DynamicCollectionLabel in the collection header (Steam grey) */
+.SVGIcon_DynamicCollection, .SVGIcon_DynamicCollection * { fill: currentColor !important; }
+
+/* Collections page (/library/collections), round 10. Steam's tiles were slate (#313d53) with a
+ * blurred, colour-blended wash of the art (glass) and white-edged covers; the heading a grey
+ * label on a fading hairline. Now: the heading is a title-interrupted rail like the shelves, each
+ * tile a black plate on a lavender base rail with the covers edged in black, the new-collection
+ * tile a lavender outline. Hover and focus stay with css/fx.css (lock-on, gold label).
+ * Steam's names: Header, Label, Rule; Collection, CollectionBG, CapsuleImage, DynamicCollection. */
+.u1xD3KJEgksF_J_5TLZzO ._2Th-vimU76KOpmdy45yu52 { align-items: center; color: var(--lc-gold) !important; }
+._2Th-vimU76KOpmdy45yu52 ._3ONu7-h8EhRcUI72YoSVbD {
+	color: var(--lc-gold) !important;
+	font-size: 24px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+	letter-spacing: .05em !important;
+	text-transform: uppercase;
+}
+.u1xD3KJEgksF_J_5TLZzO ._2Th-vimU76KOpmdy45yu52 ._2wbrxC_eBJa8BqRcsMJhlb {
+	height: 18px !important;
+	margin-left: 12px !important;
+	background: linear-gradient(90deg, var(--lc-lavender) 0 calc(100% - 31px), transparent calc(100% - 31px) calc(100% - 26px), var(--lc-coral) calc(100% - 26px)) !important;
+	border-radius: 0 9px 9px 0;
+}
+._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) {
+	background: var(--lc-black) !important;
+	border-radius: 0 !important;
+	border-color: transparent !important;
+	box-shadow: inset 0 -6px 0 var(--lc-lavender) !important; /* LCARS rail, not a shadow */
+}
+._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 .akZKnBQkmOCFmiD2JWwfo { display: none !important; } /* blurred art wash */
+._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ { border-color: var(--lc-black) !important; box-shadow: none !important; }
+._3IWn-2rn7x98o5fDd0rAxb .sZaUDqkKPd-EtHyaNfoKG svg { background: var(--lc-black) !important; border-radius: 0 !important; }
+._3IWn-2rn7x98o5fDd0rAxb._2_dwxMdH27kBf-gQ3Wrk7z { border: 2px solid var(--lc-lavender) !important; border-radius: 0 !important; }
+._3IWn-2rn7x98o5fDd0rAxb._2_dwxMdH27kBf-gQ3Wrk7z ._1J1LQ0vGtpM3n0xw7XwQM6 { color: var(--lc-ink) !important; }

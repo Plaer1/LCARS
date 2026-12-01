@@ -30,7 +30,6 @@ const shellReady = () => {
 		&& (document.querySelector('.lc-well-art img')?.complete ?? true);
 };
 
-const reduce = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 // Steam's collection getters are MobX computeds that throw (and poison Steam's
 // own render) if read before its services finish initialising, so wait first.
@@ -53,7 +52,9 @@ const TOP_BAR = {
 	alerts: '._2Szzh5sKyGgnLUR870zbDE.RtSv39ZoBOySnb8XQ5hJf',
 	account: '._3yD46y5pd3zOGR7CzKs0mC',
 	big: '._2Szzh5sKyGgnLUR870zbDE[class*="_3LKQ3S_yqrebeNL"]',
-	controls: '.qP17eBPXkfezFfexZ4hC3',
+	min: '.qP17eBPXkfezFfexZ4hC3 .minimizeButton',
+	max: '.qP17eBPXkfezFfexZ4hC3 :is(.maximizeButton, .restoreButton)',
+	close: '.qP17eBPXkfezFfexZ4hC3 .closeButton',
 };
 
 function alignTopBar(root) {
@@ -147,7 +148,8 @@ async function jingle(at) {
 		const j = await import('./jingles.js');
 		const list = await j.list();
 		const n = /^local:(\d+)$/.exec(choice);
-		const entry = n ? list[Number(n[1]) - 1] : list[Math.floor(Math.random() * list.length)];
+		const auto = list.filter(e => !e.long); // the Long Way cuts are only ever played by name
+		const entry = n ? list[Number(n[1]) - 1] : auto[Math.floor(Math.random() * auto.length)];
 		if (entry) await j.play(entry, undefined, at);
 	} catch (e) { console.warn('[lcarsv2] jingle:', e); }
 }
@@ -173,16 +175,43 @@ async function finalWindow() {
 	return true;
 }
 
+// css/boot.css covers the main window with a standby well while the overlay is on its way. It is
+// opt-in (html.lc-boot-cover, set below), so a CSS reload in a window that never ran this module
+// never shows it. This lifts it: when the overlay is up, or at once when no intro plays here.
+const coverDone = () => {
+	document.documentElement.classList.remove('lc-boot-cover');
+	document.documentElement.classList.add('lc-boot-done');
+};
+// The cover's gate (css/boot.css): set as this module loads, so only windows running this boot.js
+// can show the cover; an older boot.js never sets it and so never hits the 12 s cover on a CSS reload.
+document.documentElement.classList.add('lc-boot-cover');
+
+// The library view the shell will show (js/ops.js keeps it in localStorage 'lcarsv2-ops-off'):
+// the top bar starts with it, so its title and toggle do not switch mid-hold (round 11).
+const shelvesMode = () => { try { return localStorage.getItem('lcarsv2-ops-off') === '1'; } catch (_) { return false; } };
+const bootTitle = () => document.querySelector('.lc-title')?.textContent.trim() || `LCARS • ${shelvesMode() ? 'Shelves' : 'Operations'}`;
+
 export function install() {
 	window[KEY]?.stop();
-	if (window[DONE] || document.title !== 'Steam') return;
+	if (window[DONE] || document.title !== 'Steam') return coverDone();
 	window[DONE] = true;
-	finalWindow().then(final => { if (final) boot(); });
+	finalWindow().then(final => {
+		if (final) boot();
+		else setTimeout(coverDone, 8000); // being replaced; lift the cover anyway if the rebuild never comes
+	}).catch(coverDone);
 }
 
 function boot() {
+	const css = getComputedStyle(document.documentElement);
+	// The "Disable startup intro" setting. The jingle has its own setting, so it still plays.
+	if (css.getPropertyValue('--lc-intro').includes('off')) {
+		coverDone();
+		if (css.getPropertyValue('--lc-ui-sounds').trim() === '1') jingle();
+		return;
+	}
 	const root = document.createElement('div');
 	root.id = 'lc-boot';
+	if (shelvesMode()) root.dataset.mode = 'shelves'; // css/boot.css lights SHELVES instead of OPS
 	root.setAttribute('aria-hidden', 'true');
 	root.innerHTML = `
 		<div class="b-center"><div class="b-well"></div></div>
@@ -191,7 +220,7 @@ function boot() {
 		<div class="b-bank">${['01', '02', '03', '04', '05', '06'].map((n, i) => `<i style="--n:${i}"><b>${n}</b></i>`).join('')}</div>
 		<div class="b-top">
 			<i class="b-bar"></i>
-			<div class="b-title"><span>Library • Operations</span></div>
+			<div class="b-title"><span>${bootTitle()}</span></div>
 			<i class="b-beam"></i>
 			<i class="b-toggle"></i>
 			<div class="b-ops"><span>Ops</span></div>
@@ -200,7 +229,9 @@ function boot() {
 			<div class="b-alerts"><span>Alerts</span></div>
 			<div class="b-account"><span></span></div>
 			<div class="b-big"><span>Big Picture</span></div>
-			<i class="b-controls"></i>
+			<i class="b-min"></i>
+			<i class="b-max"></i>
+			<i class="b-close"></i>
 		</div>
 		<div class="b-rail b-rail-base"></div>
 		<div class="b-frame"></div>
@@ -232,8 +263,8 @@ function boot() {
 		root.querySelector('.b-rail-base').remove();
 	}
 	document.body.appendChild(root);
-	if (reduce()) root.classList.add('still');
-	else for (const a of root.getAnimations({ subtree: true })) a.playbackRate = 1 / STRETCH;
+	coverDone(); // the overlay is up: the standby cover under it can go
+	for (const a of root.getAnimations({ subtree: true })) a.playbackRate = 1 / STRETCH;
 
 	const timers = [];
 	const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -244,13 +275,12 @@ function boot() {
 		finished = true;
 		sound?.close();
 		root.classList.add('out');
-		setTimeout(() => root.remove(), reduce() ? 200 : HANDOVER);
+		setTimeout(() => root.remove(), HANDOVER);
 		removeEventListener('keydown', finish, true);
 		removeEventListener('pointerdown', finish, true);
 	};
 
-	if (reduce()) { at(400, finish); }
-	else {
+	{
 		at(1050 * STRETCH, () => recordCount().then(n => {
 			countUp(root.querySelector('.b-records'), n, 600 * STRETCH);
 			fillStream(root.querySelector('.b-stream > div'));
@@ -282,7 +312,6 @@ function boot() {
 	if (sounds) {
 		requestAnimationFrame(() => {
 			if (finished) return;
-			if (reduce()) { jingle(); return; }
 			try {
 				const ctx = new AudioContext();
 				ctx.resume?.();

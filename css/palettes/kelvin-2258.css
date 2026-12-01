@@ -1,0 +1,19 @@
+/* LCARSv2 palette preset: Kelvin timeline (2258).
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Star Trek (2009) films (39 panels): amber, peach, ice blue, pink-red (lifted), bezel ice, teal (lifted), navy ground.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
+
+/* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
+:root:root {
+	--lc-palette-jingle: "local:1"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #eef7f6;
+	--lc-gold: #b28345;
+	--lc-peach: #eab393;
+	--lc-lavender: #9ec9eb;
+	--lc-coral: #d8455f;
+	--lc-lilac: #c5e0d9;
+	--lc-steel: #14a090;
+	--lc-surface: #0c2550;
+	--lc-disabled: #5c7c8c;
+}

@@ -7,6 +7,7 @@
 // shortcut: the card is Steam's right panel by class name, and Steam may reuse
 // that node, so a game-to-game swap slides the new content out too.
 
+import { reduced } from './a11y.js';
 import { currentPath, host, mainHistory, navigate, uiScale } from './data.js';
 import { esc, opsMode, setOpsMode } from './ops.js';
 import { on, registry } from './ops-api.js';
@@ -25,7 +26,6 @@ const SWAP_PX = 64;     // card travel game to game
 const LEAD_PX = 6;      // peach leading-edge bar
 const TOOL_FIRST = ['columns', 'tabs', 'filter'];
 
-const reduced = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const ops = () => window[OPS]?.api || null;
 const el = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
 
@@ -37,6 +37,103 @@ const toolIds = () => {
 // Steam's right panel holds the game page. It is not the register's next
 // sibling (the parked game list is), so ask for the panel by its class.
 const CARD = '._3BFcmjAaMyP6GTPwc0VyWi';
+// Two frames closer than this mean Steam's render has let go of the thread.
+const SMOOTH_MS = 40;
+
+// Runs fn once frames flow again (two in a row under SMOOTH_MS), at most cap ms later.
+const whenSmooth = (fn, cap = 900) => {
+	const t0 = performance.now();
+	let last = 0;
+	const tick = now => {
+		if ((last && now - last < SMOOTH_MS) || now - t0 > cap) { fn(); return; }
+		last = now;
+		requestAnimationFrame(tick);
+	};
+	requestAnimationFrame(tick);
+};
+
+/* ---------------------------------------------- sliding cards (round 10)
+ * css/cards-motion.css docks a page's cards as Steam mounts them. Steam mounts them inside its
+ * render stall, and an entrance started there would be over (or jump) before the first frame
+ * shows, so after a route change they wait at their first frame (html.lc-cards-hold) until
+ * the stall ends; then each visible card gets its step from where it sits, top-left first, so the
+ * page docks in reading order. Keep CARDS in step with the card list in cards-motion.css. */
+const CARDS = '._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W';
+const CARD_STEPS = 9; // the last step starts at 360 ms (cards-motion.css --lc-card-step)
+let cardsTimer = 0;
+const cardsOrder = () => {
+	const H = innerHeight, W = innerWidth, seen = [];
+	for (const n of document.querySelectorAll(CARDS)) { // every read first, then every write
+		const r = n.getBoundingClientRect();
+		if (r.width && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W) seen.push([n, r]);
+	}
+	for (const [n, r] of seen) n.style.setProperty('--lc-i', String(Math.min(CARD_STEPS, Math.round((r.top / H) * 6 + (r.left / W) * 4))));
+	// Gone once docked, so a card that mounts again later takes its row order (the :nth-child rules).
+	setTimeout(() => { for (const [n] of seen) n.style.removeProperty('--lc-i'); }, 1200);
+};
+const cardsHold = () => {
+	if (reduced()) return;
+	const html = document.documentElement;
+	html.classList.add('lc-cards-hold');
+	clearTimeout(cardsTimer);
+	let done = false;
+	const go = () => {
+		if (done) return;
+		done = true;
+		clearTimeout(cardsTimer);
+		try { cardsOrder(); } catch (_) { /* order is cosmetic; the release below is what matters */ }
+		html.classList.remove('lc-cards-hold');
+	};
+	cardsTimer = setTimeout(go, 1200); // never leave a page's cards hidden (rAF stops while the window is hidden)
+	// Released on the first frame after Steam's render stall, not after two smooth frames: the
+	// theme's re-measures hold the thread for another 0.5-1 s after it, and waiting for those kept
+	// the rendered page empty that long (round 10 film). These entrances are translate and
+	// opacity, which the compositor runs through those stalls once the first frame commits them.
+	const t0 = performance.now();
+	let last = t0;
+	const tick = now => {
+		if (done) return;
+		const gap = now - last;
+		last = now;
+		if (gap > 100 || now - t0 > 400) { go(); return; } // after the stall, or none came
+		requestAnimationFrame(tick);
+	};
+	requestAnimationFrame(tick);
+};
+
+// Outside route changes (boot, a shelf paged, rows scrolled in) cards mount with no hold, and
+// capsules sit alone in their wrappers, so their :nth-child step is 0 and they all dock at once
+// (round 10). Cards mounted together get a step as they mount, before their first style, so
+// nothing has started yet: a diagonal wave, the card's place in its shelf plus its shelf's place in
+// the batch. DOM order, no layout read (a mount batch can hold 70 capsules). An order applied
+// once the entrance had started came too late after Steam's stalls (round 11, 3440 px window), and
+// a longer delay on an entrance already played would play it again.
+const SHELF = '.V7RuDNUxhxoBRaiGWbk3B, .DGRkX_HYUzbFaqRysWQVi, ._3CJctA7pLVdwHzNF5JmORE';
+const orderMounted = records => {
+	if (document.documentElement.classList.contains('lc-cards-hold')) return; // the route change orders these
+	const fresh = [];
+	for (const r of records) for (const n of r.addedNodes) {
+		if (n.nodeType !== 1) continue;
+		if (n.matches(CARDS)) fresh.push(n);
+		else if (n.firstElementChild) fresh.push(...n.querySelectorAll(CARDS));
+	}
+	if (fresh.length < 2) return;
+	const shelves = new Map(); // shelf -> its cards, in DOM order
+	for (const n of fresh) {
+		const s = n.closest(SHELF) || n.parentElement?.parentElement;
+		if (!shelves.has(s)) shelves.set(s, []);
+		shelves.get(s).push(n);
+	}
+	// A shelf's cards spread over six steps whatever its width (16 capsules a row at 3440 px), one
+	// step later per shelf down the batch.
+	let row = 0;
+	for (const cards of shelves.values()) {
+		cards.forEach((n, col) => n.style.setProperty('--lc-i', String(Math.min(CARD_STEPS, row + Math.round(col * 6 / Math.max(1, cards.length - 1))))));
+		row++;
+	}
+	setTimeout(() => { for (const n of fresh) n.style.removeProperty('--lc-i'); }, 1500);
+};
+
 const gameCard = root => {
 	const c = root.parentElement?.querySelector(`:scope > ${CARD}`);
 	return c && c.getBoundingClientRect().width > 0 ? c : null;
@@ -48,13 +145,18 @@ const gameCard = root => {
 // this app exists and frames flow again; then the real content swipes in.
 const whenRendered = (root, appid, fn) => {
 	const t0 = performance.now();
+	let last = 0;
 	const tick = now => {
 		if (!root.isConnected) return;
 		const card = gameCard(root);
 		// rAF can't run while Steam's render blocks the thread, so the first frame
-		// that sees the new readout is already after the render.
+		// that sees the new readout is already after the render. The theme's own
+		// re-measures (ops.js, steam.js) still hold the thread for 100-650 ms after it
+		// (round 8 trace), and a swipe started then jumped: wait for two frames in a row.
 		const ready = card && (!appid || card.querySelector(`.lc-readout[data-appid="${appid}"]`)); // home: shelves are already rendered
-		if (ready || now - t0 > 1500) { if (card) fn(card); else release(); return; }
+		const smooth = last && now - last < SMOOTH_MS;
+		last = now;
+		if ((ready && smooth) || now - t0 > 1500) { if (card) fn(card); else release(); return; }
 		requestAnimationFrame(tick);
 	};
 	requestAnimationFrame(tick);
@@ -92,6 +194,9 @@ const FROZEN = ['display', 'gridTemplateRows', 'gridTemplateColumns', 'gap', 'pa
 const fixedCopy = (node, rect, z) => {
 	const c = node.cloneNode(true);
 	c.removeAttribute('tabindex');
+	// A clone restarts every CSS entrance it carries (readout blocks, bank grow, bracket):
+	// the frozen page would blink out and back in. ops-motion.css stops them (round 8).
+	c.classList.add('lc-mo-copy');
 	const cs = getComputedStyle(node);
 	for (const k of FROZEN) c.style[k] = cs[k];
 	Object.assign(c.style, {
@@ -137,7 +242,9 @@ function makeGhost(root) {
 const GROW_MS = 720;
 // A frozen copy never outlives this: a move cut short by another one must not
 // strand it on screen (user, round 6: a stale game page sat over the library).
-const COPY_LIFE = 3000;
+// 4 s (was 3): Steam's render after a click was measured at up to 3.2 s (round 8), and the grow
+// then waits up to 0.9 s for free frames.
+const COPY_LIFE = 4000;
 
 // Land every move still in flight (only ours: Steam animates with CSS), so the
 // page is settled before it is copied and old copies run their own clean-up.
@@ -577,8 +684,19 @@ export function install() {
 	 *   those calls are held while the live page slides off to the right over
 	 *   the library, which Steam has already drawn underneath, then replayed. */
 	const WEB_IN_MS = 520, WEB_OUT_MS = 440;
-	const webSlide = (() => {
-		const mgr = host().MainWindowBrowserManager, b = mgr?.m_browser;
+	// Steam creates the view after this module installs at boot, and may replace it later, so
+	// the wrap follows whatever view Steam holds (syncView, from the 500 ms re-hook below).
+	// Round 8: wrapped once at install, it found no view and every web page cut in unwrapped.
+	let webSlide = null, webView = null;
+	const syncView = () => {
+		let b = null;
+		try { b = host().MainWindowBrowserManager?.m_browser || null; } catch (_) { return; }
+		if (b === webView) return;
+		try { webSlide?.stop(); } catch (_) { /* the old view is gone */ }
+		webView = b;
+		try { webSlide = b ? wrapView(b) : null; } catch (_) { webSlide = null; } // a refused wrap leaves Steam's own view as it is
+	};
+	const wrapView = b => {
 		// The view outlives this window's scripts (it belongs to SharedJSContext): unwrap a previous install first.
 		try { b?.SetBounds?.__lcStop?.(); } catch (_) { /* its window is gone; the restore below is all that matters */ }
 		if (!b || typeof b.SetBounds !== 'function' || b.SetBounds.__lcWeb) return null;
@@ -691,7 +809,8 @@ export function install() {
 		};
 		b.SetBounds.__lcStop = stop;
 		return { stop };
-	})();
+	};
+	syncView();
 
 	const arrive = () => {
 		if (reduced() || webSlide) return; // the web view slides off the library instead
@@ -723,8 +842,11 @@ export function install() {
 	const grow = root => {
 		const g = S.grow;
 		S.grow = null;
-		// The full layout lands at the end of this task; measure it before it paints.
-		requestAnimationFrame(() => {
+		// The full layout lands at the end of this task. ops.js then re-lays the register for
+		// up to ~650 ms; a clip-path grow started inside that stalled on a narrow strip of
+		// register beside a black well, then jumped (round 8). The frozen page covers the well
+		// until frames flow, which matches the move's first frame.
+		whenSmooth(() => {
 			if (!root.isConnected) { g.drop(); return; }
 			growChoreography(root, g, a => { S.anims.add(a); a.addEventListener('finish', () => S.anims.delete(a)); a.addEventListener('cancel', () => S.anims.delete(a)); });
 		});
@@ -747,6 +869,8 @@ export function install() {
 
 	const stop = () => {
 		release();
+		clearTimeout(cardsTimer);
+		document.documentElement.classList.remove('lc-cards-hold');
 		S.ghost?.drop();
 		S.ghost = null;
 		S.grow?.drop();
@@ -754,6 +878,8 @@ export function install() {
 		S.push?.drop();
 		S.push = null;
 		webSlide?.stop();
+		webSlide = null;
+		webView = null;
 		for (const off of S.unsubs) off();
 		closeFly(false);
 		S.btn?.remove();
@@ -770,6 +896,9 @@ export function install() {
 	window[KEY] = { stop };
 
 	S.unsubs.push(on('modeWillChange', onModeWill), on('modeChange', onMode));
+	const mounts = new MutationObserver(records => { if (!reduced()) try { orderMounted(records); } catch (_) { /* order is cosmetic */ } });
+	mounts.observe(document.body, { childList: true, subtree: true });
+	S.unsubs.push(() => mounts.disconnect());
 
 	// Freeze the content before Steam re-renders it. History listeners can run
 	// after the router has already drawn the new page (going home did), so the
@@ -791,15 +920,19 @@ export function install() {
 			const fn = function (...args) {
 				// Steam re-writes the entry it is on after a game page loads; that is no
 				// move, and settling here would cut a running squeeze short.
-				const to = typeof args[0] === 'string' ? args[0] : args[0]?.pathname;
-				const same = (k === 'push' || k === 'replace') && typeof to === 'string' && to.split(/[?#]/)[0] === currentPath();
-				if (!same && !reduced() && !S.away && ops()?.state.mode === 'compact' && currentPath().startsWith('/library')) {
-					preCopy?.drop();
-					S.push?.drop(); S.push = null;
-					S.grow?.drop(); S.grow = null;
-					settle();
-					preCopy = contentGhost();
-				}
+				// The theme's part must never throw: this is Steam's own history (Big Picture
+				// shares it), and a throw here broke its render (round 7: reduced() on a detached window).
+				try {
+					const to = typeof args[0] === 'string' ? args[0] : args[0]?.pathname;
+					const same = (k === 'push' || k === 'replace') && typeof to === 'string' && to.split(/[?#]/)[0] === currentPath();
+					if (!same && !reduced() && !S.away && ops()?.state.mode === 'compact' && currentPath().startsWith('/library')) {
+						preCopy?.drop();
+						S.push?.drop(); S.push = null;
+						S.grow?.drop(); S.grow = null;
+						settle();
+						preCopy = contentGhost();
+					}
+				} catch (_) { preCopy = null; }
 				return orig.apply(this, args);
 			};
 			fn.__lcOrig = orig;
@@ -809,34 +942,37 @@ export function install() {
 		S.unsubs.push(() => { preCopy?.drop(); preCopy = null; });
 
 		try {
-			const off = hist.listen?.((loc, action) => {
-				S.back = /pop/i.test(String(action ?? ''));
-				const lib = String(loc?.pathname || '').startsWith('/library'), wasAway = S.away;
-				if (lib && wasAway) arrive();
-				S.away = !lib;
-				const p = String(loc?.pathname || ''), compact = ops()?.state.mode === 'compact';
-				let copy = preCopy;
-				preCopy = null;
-				// Steam re-writes the entry it is on (a replace after a game page loads):
-				// not a move, and a copy kept here would freeze the live page under it.
-				if (p === S.path) { copy?.drop(); copy = null; }
-				S.path = p;
-				// Leaving a game page for the OPS home: the old page is what the register pushes away.
-				if (copy && p === '/library/home' && opsMode() === 'ops' && compact) { S.grow?.drop(); S.grow = copy; }
-				// Staying in the sidebar layout (game, game, SHELVES home): the old page gets pushed out.
-				else if (copy && compact && !wasAway && (/^\/library\/app\/\d+/.test(p) || (p === '/library/home' && opsMode() === 'shelves'))) {
-					S.push?.drop();
-					S.push = copy;
-					// A game page always arrives from the right, the home from the left. Not from the
-					// history action: browser forward is a pop too, so it read as going back.
-					copy.dir = p === '/library/home' ? -1 : 1;
-				} else copy?.drop();
-			});
+			const off = hist.listen?.((loc, action) => { try { onMove(loc, action); } catch (_) { preCopy?.drop?.(); preCopy = null; } });
 			if (typeof off === 'function') S.unsubs.push(off);
 		} catch (_) { /* no listener: moves count as forward */ }
+		// Kept out of Steam's history call stack's way: a throw in here must not reach Steam.
+		function onMove(loc, action) {
+			S.back = /pop/i.test(String(action ?? ''));
+			const lib = String(loc?.pathname || '').startsWith('/library'), wasAway = S.away;
+			if (lib && wasAway) arrive();
+			S.away = !lib;
+			const p = String(loc?.pathname || ''), compact = ops()?.state.mode === 'compact';
+			let copy = preCopy;
+			preCopy = null;
+			// Steam re-writes the entry it is on (a replace after a game page loads):
+			// not a move, and a copy kept here would freeze the live page under it.
+			if (p === S.path) { copy?.drop(); copy = null; }
+			else if (lib) cardsHold(); // the new page's cards dock once Steam has rendered it
+			S.path = p;
+			// Leaving a game page for the OPS home: the old page is what the register pushes away.
+			if (copy && p === '/library/home' && opsMode() === 'ops' && compact) { S.grow?.drop(); S.grow = copy; }
+			// Staying in the sidebar layout (game, game, SHELVES home): the old page gets pushed out.
+			else if (copy && compact && !wasAway && (/^\/library\/app\/\d+/.test(p) || (p === '/library/home' && opsMode() === 'shelves'))) {
+				S.push?.drop();
+				S.push = copy;
+				// A game page always arrives from the right, the home from the left. Not from the
+				// history action: browser forward is a pop too, so it read as going back.
+				copy.dir = p === '/library/home' ? -1 : 1;
+			} else copy?.drop();
+		}
 	};
 	hook();
-	const rehook = setInterval(hook, 500);
+	const rehook = setInterval(() => { hook(); syncView(); }, 500);
 	S.unsubs.push(() => clearInterval(rehook));
 
 	// Install may run after the register already shows a mode.

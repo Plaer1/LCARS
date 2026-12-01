@@ -1,17 +1,19 @@
-/* LCARSv2 palette preset: Cardassian (Deep Space 9 station).
- * Source hexes: trekcolors R package (leonawicz), lcars palettes; slot
- * mapping and contrast lifts are LCARSv2's (black text on fills stays
- * legible). Only slots change; geometry and fonts stay the design doc's. */
+/* LCARSv2 palette preset: Cardassian (DS9 station).
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Cardassian station screens and consoles (43 panels): orange nubs, khaki pane lines, steel-teal frames, red (#cc3d2f lifted), mauve, green text.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
 
 /* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
 :root:root {
-	--lc-palette-jingle: "local:3"; /* the cover of this era (js/boot.js) */
-	--lc-gold: #f9ab3c;
-	--lc-peach: #d98825;
-	--lc-lavender: #a1b3e2;
-	--lc-coral: #cd531c;
-	--lc-lilac: #8b799c;
-	--lc-steel: #3c999c;
+	--lc-palette-jingle: "local:4"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
+	--lc-gold: #fe9832;
+	--lc-peach: #cdd384;
+	--lc-lavender: #62a3af;
+	--lc-coral: #d14537;
+	--lc-lilac: #99779d;
+	--lc-steel: #399847;
 	--lc-surface: #1d1712;
-	--lc-disabled: #8c645b;
+	--lc-disabled: #946b61;
 }

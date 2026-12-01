@@ -1,0 +1,19 @@
+/* LCARSv2 palette preset: Bajoran.
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Bajoran consoles, scrolls and padds: amber, parchment, pale teal hairlines, copper, cream tick rings, jade, teal-green plate.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
+
+/* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
+:root:root {
+	--lc-palette-jingle: "local:4"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
+	--lc-gold: #e0961a;
+	--lc-peach: #efe099;
+	--lc-lavender: #7ac1c2;
+	--lc-coral: #c78650;
+	--lc-lilac: #a7a380;
+	--lc-steel: #2bc697;
+	--lc-surface: #1b2922;
+	--lc-disabled: #7f8a7c;
+}

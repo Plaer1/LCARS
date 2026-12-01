@@ -1,0 +1,19 @@
+/* LCARSv2 high contrast: Steam's High Contrast Mode setting (html.lc-contrast, js/a11y.js).
+ * Sentence case and a wider, more legible face; the startup intro keeps its own type. */
+html.lc-contrast:root:root { /* beats the palette sheets' :root:root */
+	--lc-font: 'Motiva Sans', 'Segoe UI', Arial, sans-serif;
+	--lc-disabled: #c8c0cc;
+}
+
+html.lc-contrast :not(#lc-boot, #lc-boot *),
+html.lc-contrast :not(#lc-boot, #lc-boot *)::before,
+html.lc-contrast :not(#lc-boot, #lc-boot *)::after,
+html.lc-contrast ::placeholder {
+	text-transform: none !important;
+	letter-spacing: normal !important;
+}
+
+/* The readout's type is sized for the narrow face; the wider one needs more room per digit. */
+html.lc-contrast .lc-well-data dd { font-size: clamp(10px, calc(var(--block) / 5), var(--dd-max)); }
+html.lc-contrast .lc-well-data dt,
+html.lc-contrast .lc-well-data dd small { font-size: clamp(7px, calc(var(--block) / 9.5), var(--dt-max)); }

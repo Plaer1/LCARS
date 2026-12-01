@@ -1,0 +1,222 @@
+/* LCARSv2 sliding cards (round 10): the Ops register's card motion on every client page.
+ * A page's cards dock in from the right one step after another (a short slide, lit in four
+ * hard steps) and its rails grow out along their long axis, the way a console builds a well.
+ * Keyframes only (frame.css and settings.css zero transitions), and only translate, scale and
+ * opacity, so the moves run on the compositor and never re-lay the page.
+ *
+ * Imported by ops-motion.css (main window), settings.css (Settings, Properties) and
+ * client-windows.css (Friends, chat, dialogs). Web pages: web-motion.css. Menus: bank-motion.css.
+ *
+ * Order: --lc-i is the card's step (0-9). The :nth-child rules below give one inside its row;
+ * after a main-window route change js/ops-motion.js (cards) sets it inline from where the card
+ * sits on screen, top-left first, and holds every entrance paused (html.lc-cards-hold) until
+ * Steam's render has let go of the thread.
+ * Every entrance is !important: a later :hover or :active animation would otherwise replace it
+ * and, on leaving, restart it. */
+
+:root {
+	--lc-card-ms: 280ms;    /* one card's slide */
+	--lc-card-light: 200ms; /* its four lighting steps */
+	--lc-card-step: 40ms;   /* between cards; the tenth card starts at 360 ms, docked by 640 ms */
+	--lc-card-x: 48px;      /* travel, from the right as the Ops game card */
+	--lc-rail-ms: 240ms;    /* a rail growing out of its cap */
+}
+
+@keyframes lc-card-dock { from { translate: var(--lc-card-x) 0; } to { translate: none; } }
+@keyframes lc-card-lit { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lc-rail-grow { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* ------------------------------------------------------------ order */
+
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW,
+	._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W,
+	.DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro) {
+	--lc-i: 0;
+}
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(2) { --lc-i: 1; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(3) { --lc-i: 2; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(4) { --lc-i: 3; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(5) { --lc-i: 4; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(6) { --lc-i: 5; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(7) { --lc-i: 6; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(8) { --lc-i: 7; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(9) { --lc-i: 8; }
+:is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW, ._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, .DialogBody > *, .friend, .groupHeaderContainer, .lc-ro-grid .ro):nth-child(n+10) { --lc-i: 9; }
+
+/* ------------------------------------------------------------ cards */
+
+/* Main window: Shelves and collection capsules, collection tiles, game page sections, its
+ * activity records and community tiles. The game page's top-level parts already trail the Ops
+ * card swipe (ops-motion.js trail); these are the cards inside them. */
+html.lc-shell :is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW,
+	._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W),
+/* Main-window dialogs: their rows follow the dialog's energize (ops-motion.css), one step behind. */
+html.lc-shell .ModalPosition_Content .DialogBody > *,
+/* Settings and Properties: a page's sections and rows dock as the page opens or changes. */
+html.lc-settings .DialogBody > *,
+/* Friends List: group heads and rows (a group opened, the list first drawn). */
+html.MillenniumWindow_FriendsList :is(.groupHeaderContainer, .friend) {
+	animation:
+		lc-card-dock var(--lc-card-ms) cubic-bezier(.2, .8, .2, 1) backwards,
+		lc-card-lit var(--lc-card-light) steps(4, jump-none) backwards !important;
+	animation-delay: calc(var(--lc-i, 0) * var(--lc-card-step)) !important;
+}
+
+/* Dialog rows start once the dialog's frame has energized (200 ms). */
+html.lc-shell .ModalPosition_Content .DialogBody > * {
+	animation-delay: calc(160ms + var(--lc-i, 0) * var(--lc-card-step)) !important;
+}
+
+/* Rows in narrow columns travel less. */
+html.lc-settings .DialogBody > *, html.MillenniumWindow_FriendsList :is(.groupHeaderContainer, .friend) { --lc-card-x: 28px; }
+
+/* ------------------------------------------------------------ rails */
+
+/* Section rails grow out of their caps: Shelves and What's New headers, game page sections,
+ * the collection page's title rail, and the game page's link strip. */
+html.lc-shell :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::after,
+html.lc-shell :is(._2rqTSCLSSEycEiuCS_OkpX > ._1grg9gmk1v5ri4iOuDymaz, .DgVQapkBmhAW6oPY5rPZo),
+html.lc-settings .SettingsDialogSubHeader::before {
+	transform-origin: left center;
+	animation: lc-rail-grow var(--lc-rail-ms) steps(6, end) backwards !important;
+}
+
+/* The caps light first, in the same hard steps as the cards. */
+html.lc-shell :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::before {
+	animation: lc-card-lit var(--lc-card-light) steps(4, jump-none) backwards !important;
+}
+
+/* ------------------------------------------------------------ set pieces (round 11) */
+
+/* Game page readout: the six blocks step in as cards in reading order (replaces readout.css's
+ * fade-up, lc-block-in). They wait while the Ops card is held off-screen (html.lc-card-hold),
+ * so they dock as the card swipes in, not under it. */
+html.lc-shell .lc-ro-grid .ro {
+	animation:
+		lc-card-dock var(--lc-card-ms) cubic-bezier(.2, .8, .2, 1) backwards,
+		lc-card-lit var(--lc-card-light) steps(4, jump-none) backwards !important;
+	animation-delay: calc(80ms + var(--lc-i, 0) * 60ms) !important;
+	--lc-card-x: 32px;
+}
+
+/* Collection tiles (/library/collections): the lavender base rail draws first, left to right,
+ * then the plate fills upward from it and the art and name dock onto it. */
+@keyframes lc-tile-rail {
+	0% { clip-path: inset(calc(100% - 6px) 100% 0 0); animation-timing-function: steps(5, end); }
+	45% { clip-path: inset(calc(100% - 6px) 0 0 0); animation-timing-function: steps(4, end); }
+	100% { clip-path: inset(0); }
+}
+html.lc-shell ._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) {
+	animation: lc-tile-rail 360ms backwards !important;
+	animation-delay: calc(var(--lc-i, 0) * var(--lc-card-step)) !important;
+}
+html.lc-shell ._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) > * {
+	animation:
+		lc-card-dock var(--lc-card-ms) cubic-bezier(.2, .8, .2, 1) backwards,
+		lc-card-lit var(--lc-card-light) steps(4, jump-none) backwards !important;
+	animation-delay: calc(160ms + var(--lc-i, 0) * var(--lc-card-step)) !important; /* --lc-i: the tile's */
+}
+
+/* Framerate prompt (game page): the lilac rail draws in, the left bar down first, then the top
+ * across, then the panel fills; its two answer pills step in after it. */
+@keyframes lc-prompt-rail {
+	0% { clip-path: polygon(0 0, 11px 0, 11px 8px, 11px 8px, 11px 0, 0 0); animation-timing-function: steps(4, end); }
+	40% { clip-path: polygon(0 0, 11px 0, 11px 8px, 11px 8px, 11px 100%, 0 100%); animation-timing-function: steps(5, end); }
+	70% { clip-path: polygon(0 0, 100% 0, 100% 8px, 11px 8px, 11px 100%, 0 100%); animation-timing-function: ease-out; }
+	100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 11px 100%, 0 100%); }
+}
+html.lc-shell .v66w8s0IBeRURM9hD5nAw {
+	animation: lc-prompt-rail 480ms 120ms backwards !important;
+}
+html.lc-shell .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X {
+	--lc-card-x: 24px;
+	animation:
+		lc-card-dock 200ms cubic-bezier(.2, .8, .2, 1) backwards,
+		lc-card-lit 160ms steps(4, jump-none) backwards !important;
+	animation-delay: 560ms !important;
+}
+html.lc-shell .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X:nth-child(2) { animation-delay: 620ms !important; }
+html.lc-shell .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X:nth-child(n+3) { animation-delay: 680ms !important; }
+
+/* Downloads: the chart's graticule sweeps in left to right in ten hard steps, and the idle
+ * hero's TRANSFER IDLE blinks in once. */
+@keyframes lc-chart-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes lc-idle-blink { 0% { opacity: 0; } 30% { opacity: 1; } 55% { opacity: 0; } 75%, 100% { opacity: 1; } }
+html.lc-shell ._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP {
+	animation: lc-chart-sweep 400ms steps(10, end) 120ms backwards !important;
+}
+html.lc-shell ._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z::after {
+	animation: lc-idle-blink 600ms steps(1, end) 300ms backwards !important;
+}
+
+/* ------------------------------------------------------------ hold and copies */
+
+/* After a route change the entrances wait at their first frame (hidden, off to the right)
+ * until frames flow; js/ops-motion.js lifts this within 1.2 s at most. */
+html.lc-cards-hold :is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW,
+	._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W),
+html.lc-cards-hold :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::after,
+html.lc-cards-hold :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::before,
+html.lc-cards-hold :is(._2rqTSCLSSEycEiuCS_OkpX > ._1grg9gmk1v5ri4iOuDymaz, .DgVQapkBmhAW6oPY5rPZo),
+html.lc-cards-hold :is(.lc-ro-grid .ro, ._3IWn-2rn7x98o5fDd0rAxb > *, .v66w8s0IBeRURM9hD5nAw, .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X, ._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP),
+html.lc-cards-hold ._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z::after,
+/* The game page's own parts also wait while the Ops card is held off-screen (ops-motion.js hold).
+ * The pill selector is spelled out so the hold matches the pills' own rule in specificity. */
+html.lc-card-hold :is(.lc-ro-grid .ro, .v66w8s0IBeRURM9hD5nAw, .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X) {
+	animation-play-state: paused !important;
+}
+
+/* Frozen page copies (ops-motion.js fixedCopy) hold still: a copy must not dock again. */
+html.lc-shell .lc-mo-copy :is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW,
+	._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W, ._2rqTSCLSSEycEiuCS_OkpX > ._1grg9gmk1v5ri4iOuDymaz, .DgVQapkBmhAW6oPY5rPZo,
+	.lc-ro-grid .ro, ._3IWn-2rn7x98o5fDd0rAxb > *, .v66w8s0IBeRURM9hD5nAw, .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X),
+html.lc-shell .lc-mo-copy :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::after,
+html.lc-shell .lc-mo-copy :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::before {
+	animation: none !important;
+}
+
+/* ------------------------------------------------------------ calm */
+
+@media (prefers-reduced-motion: reduce) {
+	html.lc-shell :is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW,
+		._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W),
+	html.lc-shell .ModalPosition_Content .DialogBody > *,
+	html.lc-settings .DialogBody > *,
+	html.MillenniumWindow_FriendsList :is(.groupHeaderContainer, .friend),
+	html.lc-shell :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::after,
+	html.lc-shell :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::before,
+	html.lc-shell :is(._2rqTSCLSSEycEiuCS_OkpX > ._1grg9gmk1v5ri4iOuDymaz, .DgVQapkBmhAW6oPY5rPZo),
+	html.lc-settings .SettingsDialogSubHeader::before,
+	html.lc-shell .lc-ro-grid .ro,
+	html.lc-shell ._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z),
+	html.lc-shell ._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) > *,
+	html.lc-shell .v66w8s0IBeRURM9hD5nAw,
+	html.lc-shell .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X,
+	html.lc-shell ._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP,
+	html.lc-shell ._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z::after {
+		animation: none !important;
+	}
+}
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	html.lc-shell :is(._1pwP4eeP1zQD7PEgmsep0W, ._3YO5BpDmZERh_G8kaWbaSJ, .Collection, ._2r4TK4BAuU-J4FuF_O7v_5, ._3QS6OBHpvI5bXsSQA2zQuW,
+		._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5, ._1HZy7BvOZuPT8feUwadL4W),
+	html.lc-shell .ModalPosition_Content .DialogBody > *,
+	html.lc-settings .DialogBody > *,
+	html.MillenniumWindow_FriendsList :is(.groupHeaderContainer, .friend),
+	html.lc-shell :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::after,
+	html.lc-shell :is(._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO, .V7RuDNUxhxoBRaiGWbk3B > :first-child, ._1Q2q_tQ9_Eq8YdEHNAHS3F)::before,
+	html.lc-shell :is(._2rqTSCLSSEycEiuCS_OkpX > ._1grg9gmk1v5ri4iOuDymaz, .DgVQapkBmhAW6oPY5rPZo),
+	html.lc-settings .SettingsDialogSubHeader::before,
+	html.lc-shell .lc-ro-grid .ro,
+	html.lc-shell ._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z),
+	html.lc-shell ._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) > *,
+	html.lc-shell .v66w8s0IBeRURM9hD5nAw,
+	html.lc-shell .v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X,
+	html.lc-shell ._1bq4x9pa4-9RLY-dXWUZTp ._1BxZDLT8KveuJzn-1q4NTP,
+	html.lc-shell ._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z::after {
+		animation: none !important;
+	}
+}
+/* end of generated */

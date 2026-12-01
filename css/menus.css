@@ -3,10 +3,13 @@
  * separate popup windows Steam opens for root and SuperNav menus (patched
  * by skin.json on "...Menu" / "...Supernav" window titles).
  *
- * Construction (spec "single menu" + "dialog rail"): one frame owns the
- * curved lavender rail down the left and a base rail; rows are a black
- * register; the row under the pointer or keyboard takes the gold fill
- * with black ink; actions (Play/Install) are gold command segments. */
+ * Construction: an LCARS "[" panel. A number column in the menu's colour
+ * (--lc-ext in popup windows, lavender in-page) runs down the left and joins
+ * thin top and base arms through elbows; the right side stays open. Each row
+ * owns one numbered block of the column, split from the next by a black slice;
+ * the label sits on black beside it. The row under the pointer or keyboard
+ * turns gold with black ink and an ink block; checked rows carry a gold block
+ * and gold label; actions (Play/Install) are gold command bars. */
 
 html.MillenniumWindow_ContextMenu, html.MillenniumWindow_ContextMenu body,
 .ContextMenuPopupBody {
@@ -16,101 +19,160 @@ html.MillenniumWindow_ContextMenu, html.MillenniumWindow_ContextMenu body,
 
 html.MillenniumWindow_ContextMenu body * { font-family: var(--lc-font) !important; }
 
-/* Frame. Popup windows are sized by Steam to the menu, so the rail is drawn
- * with inset shadows rather than borders: no size change, nothing clipped. */
-.PP7LM0Ow1K5qkR8WElLpt { /* contextMenu */
-	background: var(--lc-black) !important;
+/* Frame. Popup windows are sized by Steam to the menu, so the column and arms
+ * are inset fills rather than borders: no size change, nothing clipped. The two
+ * 4px radial tiles are the inner fillets where the arms meet the column. */
+.PP7LM0Ow1K5qkR8WElLpt, ._29AJUo6aKT93gX24N5WFj_ { /* contextMenu, ComboboxSelectorContextMenu (searchable pickers) */
+	--lc-mc: var(--lc-ext, var(--lc-lavender));
+	--lc-mcol: 34px;
+	background:
+		radial-gradient(circle at 100% 100%, transparent 3.5px, var(--lc-mc) 4px) var(--lc-mcol) var(--lc-marm, 6px) / 4px 4px no-repeat,
+		radial-gradient(circle at 100% 0, transparent 3.5px, var(--lc-mc) 4px) var(--lc-mcol) calc(100% - 6px) / 4px 4px no-repeat,
+		var(--lc-black) !important;
 	border: 0 !important;
-	border-radius: 0 !important;
-	box-shadow: inset 8px 0 0 var(--lc-lavender), inset 0 -5px 0 var(--lc-lavender) !important;
+	border-radius: 20px 0 0 20px !important;
+	box-shadow: inset var(--lc-mcol) 0 0 var(--lc-mc), inset 0 var(--lc-marm, 6px) 0 var(--lc-mc), inset 0 -6px 0 var(--lc-mc) !important;
 	padding: 0 !important;
 	color: var(--lc-ink) !important;
+	counter-reset: lc-menu;
 }
 
-/* In-page menus can afford a real outer elbow and a drop separation. */
-html:not(.MillenniumWindow_ContextMenu) .PP7LM0Ow1K5qkR8WElLpt {
-	border-radius: 18px 0 0 12px !important;
-	box-shadow: inset 8px 0 0 var(--lc-lavender), inset 0 -5px 0 var(--lc-lavender), inset 0 5px 0 var(--lc-lavender), 0 0 0 3px var(--lc-black) !important; /* a full bracket; no drop shadows */
-	padding-top: 5px !important;
+/* In-page menus: a 3px black ring keeps the panel off whatever is behind it (no drop shadows). */
+html:not(.MillenniumWindow_ContextMenu) :is(.PP7LM0Ow1K5qkR8WElLpt, ._29AJUo6aKT93gX24N5WFj_) {
+	box-shadow: inset var(--lc-mcol) 0 0 var(--lc-mc), inset 0 6px 0 var(--lc-mc), inset 0 -6px 0 var(--lc-mc), 0 0 0 3px var(--lc-black) !important;
 }
+
+/* A picker's search field sits on black in the label lane (it was Steam's slate well). */
+._29AJUo6aKT93gX24N5WFj_ ._3GbHFVMCkeB-Dv1uphs9Xo { background: var(--lc-black) !important; border: 0 !important; box-shadow: none !important; margin-left: calc(var(--lc-mcol, 34px) + 8px) !important; }
 
 /* Dropdowns put rows straight in the frame (no contents wrapper), so the
- * frame itself needs the inset that keeps rows off the rail. */
-.PP7LM0Ow1K5qkR8WElLpt.EDl_mzaY3WxkgmYVD8W4d { padding: 6px 4px 9px 12px !important; }
+ * frame itself needs the inset that keeps rows clear of the arms. */
+.PP7LM0Ow1K5qkR8WElLpt.EDl_mzaY3WxkgmYVD8W4d { padding: 10px 4px 10px 0 !important; }
 
 ._2EstNjFIIZm_WUSKm5Wt7n, ._3pofGqV0buiKAfMPEs3_82 { /* contents, MenuPopup */
 	background: transparent !important;
 	border: 0 !important;
 	box-shadow: none !important;
-	padding: 0 0 5px 8px !important;
+	padding: 10px 8px 10px 0 !important;
 	border-radius: 0 !important;
+	counter-reset: lc-menu;
 }
 
-/* Rows: a register. */
+/* Rows: label on black, right of the column. */
 ._1n7Wloe5jZ6fSuvV18NNWI, .contextMenuItem { /* contextMenuItem */
+	position: relative;
+	counter-increment: lc-menu;
 	background: var(--lc-black) !important;
 	color: var(--lc-ink) !important;
 	border: 0 !important;
 	border-radius: 0 !important;
-	box-shadow: inset 0 -1px 0 var(--lc-surface) !important;
+	box-shadow: none !important;
 	font-size: 15px !important;
 	font-weight: 500 !important;
 	letter-spacing: .06em !important;
 	text-transform: uppercase !important;
-	padding-left: 14px !important;
+	padding-left: calc(var(--lc-mcol, 34px) + 12px) !important;
+}
+
+/* The row's block of the column: its number low-right in black, a 3px black slice above. */
+._1n7Wloe5jZ6fSuvV18NNWI::before, .contextMenuItem::before {
+	content: counter(lc-menu, decimal-leading-zero);
+	position: absolute;
+	top: 3px;
+	bottom: 0;
+	left: 0;
+	width: var(--lc-mcol, 34px);
+	box-sizing: border-box;
+	padding: 0 5px 2px 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	background: var(--lc-mc, var(--lc-lavender));
+	color: var(--lc-black);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	line-height: 1;
+	text-transform: none;
 }
 
 ._1n7Wloe5jZ6fSuvV18NNWI:hover, ._1n7Wloe5jZ6fSuvV18NNWI.gpfocus, ._1n7Wloe5jZ6fSuvV18NNWI:focus-visible,
 ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK, .contextMenuItem:hover {
 	background: var(--lc-gold) !important;
 	color: var(--lc-black) !important;
-	box-shadow: inset 6px 0 0 var(--lc-ink) !important;
+	box-shadow: none !important;
+	outline: 0 !important;
 }
 
-._1n7Wloe5jZ6fSuvV18NNWI:hover *, ._1n7Wloe5jZ6fSuvV18NNWI.gpfocus * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+._1n7Wloe5jZ6fSuvV18NNWI:hover::before, ._1n7Wloe5jZ6fSuvV18NNWI.gpfocus::before, ._1n7Wloe5jZ6fSuvV18NNWI:focus-visible::before,
+._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK::before, .contextMenuItem:hover::before { background: var(--lc-ink); }
 
-._1n7Wloe5jZ6fSuvV18NNWI.disabled, ._1n7Wloe5jZ6fSuvV18NNWI[aria-disabled="true"] { color: var(--lc-disabled) !important; }
+._1n7Wloe5jZ6fSuvV18NNWI:hover *, ._1n7Wloe5jZ6fSuvV18NNWI.gpfocus *, ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+
+/* Checked (Friends > Online, menuChecked toggles): gold block and gold label. */
+._1n7Wloe5jZ6fSuvV18NNWI:is(.menuChecked, [aria-checked="true"], :has(.StatusEntry .Icon svg)) { color: var(--lc-gold) !important; }
+._1n7Wloe5jZ6fSuvV18NNWI:is(.menuChecked, [aria-checked="true"], :has(.StatusEntry .Icon svg))::before { background: var(--lc-gold); }
+._1n7Wloe5jZ6fSuvV18NNWI:is(.menuChecked, [aria-checked="true"], :has(.StatusEntry .Icon svg)):is(:hover, .gpfocus) { color: var(--lc-black) !important; }
+._1n7Wloe5jZ6fSuvV18NNWI:is(.menuChecked, [aria-checked="true"], :has(.StatusEntry .Icon svg)):is(:hover, .gpfocus)::before { background: var(--lc-ink); }
+
+/* Disabled: dim label, unlit block, no fill under the pointer. */
+._1n7Wloe5jZ6fSuvV18NNWI:is(.disabled, .d8GPmAyQdRQwoHiPbc8Js, [aria-disabled="true"]),
+._1n7Wloe5jZ6fSuvV18NNWI:is(.disabled, .d8GPmAyQdRQwoHiPbc8Js, [aria-disabled="true"]):is(:hover, .gpfocus) {
+	background: var(--lc-black) !important;
+	color: var(--lc-disabled) !important;
+}
+._1n7Wloe5jZ6fSuvV18NNWI:is(.disabled, .d8GPmAyQdRQwoHiPbc8Js, [aria-disabled="true"])::before { background: var(--lc-surface); color: var(--lc-disabled); }
+._1n7Wloe5jZ6fSuvV18NNWI:is(.disabled, .d8GPmAyQdRQwoHiPbc8Js, [aria-disabled="true"]) * { color: var(--lc-disabled) !important; fill: var(--lc-disabled) !important; }
+
+/* Section headings inside a menu: an unnumbered block and a label in the menu's colour. */
+._1n7Wloe5jZ6fSuvV18NNWI._2Bb4JC5n6anf32WgmTfeMP { counter-increment: none; color: var(--lc-mc, var(--lc-lavender)) !important; }
+._1n7Wloe5jZ6fSuvV18NNWI._2Bb4JC5n6anf32WgmTfeMP::before { content: ''; }
 
 ._2qdHlYPUfe_wwwtyPIu7m3 { color: inherit !important; } /* submenu label */
 
-/* Submenu marker: a small peach end-cap instead of a chevron. */
-._2RlEO6dx1vo3OB7EFJnzDi { position: relative; }
+/* Submenu marker: a peach end-cap at the row's right instead of a chevron. */
+._2RlEO6dx1vo3OB7EFJnzDi { position: relative; padding-right: 30px !important; }
 ._2RlEO6dx1vo3OB7EFJnzDi svg { display: none !important; }
 
 ._2RlEO6dx1vo3OB7EFJnzDi::after {
 	content: '';
 	position: absolute;
-	right: 8px;
+	right: 6px;
 	top: 50%;
-	width: 14px;
+	width: 16px;
 	height: 12px;
 	transform: translateY(-50%);
 	background: var(--lc-peach);
 	border-radius: 0 6px 6px 0;
 }
 
-._2RlEO6dx1vo3OB7EFJnzDi:hover::after, ._2RlEO6dx1vo3OB7EFJnzDi.gpfocus::after { background: var(--lc-black); }
+._2RlEO6dx1vo3OB7EFJnzDi:hover::after, ._2RlEO6dx1vo3OB7EFJnzDi.gpfocus::after, ._2RlEO6dx1vo3OB7EFJnzDi._18z-3vkWndCBO5WJgFldRK::after { background: var(--lc-black); }
 
-/* Play / Install / Update at the top of game menus: gold command. */
+/* Play / Install / Update at the top of game menus: a gold command bar out of the column. */
 .DesktopUI .Z5iAXBkRFGnwpXsO8ANTl, .Z5iAXBkRFGnwpXsO8ANTl {
+	counter-increment: none;
 	background: var(--lc-gold) !important;
 	color: var(--lc-black) !important;
 	font-weight: 600 !important;
 	letter-spacing: .1em !important;
 	box-shadow: none !important;
 	border-radius: 0 16px 16px 0 !important;
-	margin: 4px 8px 6px 0 !important;
+	margin: 3px 8px 6px 0 !important;
 }
 
+.Z5iAXBkRFGnwpXsO8ANTl::before { display: none !important; }
 .Z5iAXBkRFGnwpXsO8ANTl:hover { background: var(--lc-ink) !important; }
 .Z5iAXBkRFGnwpXsO8ANTl svg, .Z5iAXBkRFGnwpXsO8ANTl svg * { fill: var(--lc-black) !important; }
 
-/* Separators: a black slice with a short lavender tick. */
-._2kvdTEDgtIT7T9wZIzanom, .contextMenuSeparator, ._1n7Wloe5jZ6fSuvV18NNWI + hr {
-	height: 6px !important;
-	background: linear-gradient(90deg, var(--lc-lavender) 0 26px, transparent 26px) 0 50% / 100% 2px no-repeat var(--lc-black) !important;
+/* Separators: the column breaks for a black slice; a short rail segment in the menu's
+ * colour sits in the label lane. */
+._2kvdTEDgtIT7T9wZIzanom, .contextMenuSeparator, ._1n7Wloe5jZ6fSuvV18NNWI + hr, hr._21GPYlKBCLsHQpTsHw_RL_ {
+	height: 9px !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
 	border: 0 !important;
-	margin: 2px 0 !important;
+	background: linear-gradient(var(--lc-mc, var(--lc-lavender)), var(--lc-mc, var(--lc-lavender))) calc(var(--lc-mcol, 34px) + 12px) 6px / 28px 3px no-repeat var(--lc-black) !important;
 }
 
 /* Checkbox rows (collection filters). */
@@ -208,3 +270,19 @@ dialog .DialogContent._DialogLayout .DialogButton:hover:not(:disabled) { backgro
 ._3wtPUBfilFITcl1s4u6A7T .Oo5JPcEk_erKEYAzYp2nY:hover { background: var(--lc-surface) !important; }
 ._3wtPUBfilFITcl1s4u6A7T .Oo5JPcEk_erKEYAzYp2nY.gkgG-dWgjpwS_aqlcMNTM { background: var(--lc-gold) !important; color: var(--lc-black) !important; box-shadow: none; border-radius: 0 21px 21px 0 !important; }
 ._3wtPUBfilFITcl1s4u6A7T .gkgG-dWgjpwS_aqlcMNTM *, ._3wtPUBfilFITcl1s4u6A7T .gkgG-dWgjpwS_aqlcMNTM svg { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+
+/* Tooltips (TextToolTip): a small PADD plate. A lavender lead block with a rounded left end,
+ * a black well, ink caps; a black ring keeps it off what lies behind (no drop shadow). */
+._2FxbHJzYoH024ko7zqcJOf {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	color: var(--lc-ink) !important;
+	border: 0 !important;
+	border-radius: 12px 0 0 12px !important;
+	box-shadow: inset 10px 0 0 var(--lc-lavender), 0 0 0 2px var(--lc-black) !important;
+	padding: 4px 12px 4px 20px !important;
+	font-family: var(--lc-font) !important;
+	font-size: 14px !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase;
+}

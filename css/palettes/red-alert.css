@@ -1,17 +1,19 @@
 /* LCARSv2 palette preset: Red alert.
- * Source hexes: trekcolors R package (leonawicz), lcars palettes; slot
- * mapping and contrast lifts are LCARSv2's (black text on fills stays
- * legible). Only slots change; geometry and fonts stay the design doc's. */
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Alert states across TNG, films, DS9, Voyager and TOS: red rails, yellow titles and active items, white flash blocks, light grey, khaki, coral-red.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
 
 /* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
 :root:root {
 	--lc-palette-jingle: "local:2"; /* the cover of this era (js/boot.js) */
-	--lc-gold: #ff5f52;
-	--lc-peach: #f1dfbf;
-	--lc-lavender: #d87f8c;
-	--lc-coral: #e8a33d;
-	--lc-lilac: #9e9993;
-	--lc-steel: #c05968;
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
+	--lc-gold: #fefe66;
+	--lc-peach: #fc0101;
+	--lc-lavender: #d2d2d2;
+	--lc-coral: #fdfefd;
+	--lc-lilac: #aeae83;
+	--lc-steel: #cb6265;
 	--lc-surface: #240a10;
-	--lc-disabled: #6e6f69;
+	--lc-disabled: #73756f;
 }

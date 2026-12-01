@@ -18,11 +18,11 @@
 	--lc-peach: #ffbd8f;
 	--lc-gold: #ffad00;
 	--lc-surface: #201b2a;
-	--lc-disabled: #756879;
+	--lc-disabled: #7e7081;
 	/* Two quieter rail tones so long banks don't read as one flat slab;
 	 * both are mixes of the authored lavender/peach roles above. */
-	--lc-lilac: #c9a6e8;
-	--lc-steel: #8f8ad8;
+	--lc-lilac: #d4a5e2;
+	--lc-steel: #807fc3;
 
 	--lc-font: 'LC Antonio', 'Antonio', 'Arial Narrow', sans-serif;
 	--lc-prose: Arial, 'Helvetica Neue', sans-serif;
@@ -37,4 +37,39 @@
 	--lc-fillet: 26px;       /* inner black cutout radius */
 	--lc-cap: 22px;          /* outward command caps */
 	--lc-command: 36px;      /* native command height */
+
+	/* Shared seam (element:seam): two 9 px arms with a 5 px black gap, cut into runs, a gold
+	 * anchor block near the elbow on both arms and a coral end block at the frame edge. Used as
+	 * `background: var(--lc-seam)` on a 23 px strip (Ops header, game readout, downloads; moved from frame.css).
+	 * Slices are transparent so the black well shows through. */
+
+	--lc-seam:
+		linear-gradient(90deg, var(--lc-lavender) 0 52px, transparent 52px 57px, var(--lc-gold) 57px 92px, transparent 92px 97px, var(--lc-lavender) 97px calc(100% - 190px), transparent calc(100% - 190px) calc(100% - 185px), var(--lc-peach) calc(100% - 185px) calc(100% - 46px), transparent calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px)) top / 100% 9px no-repeat,
+		linear-gradient(90deg, var(--lc-lilac) 0 52px, transparent 52px 57px, var(--lc-gold) 57px 92px, transparent 92px 97px, var(--lc-steel) 97px 58%, transparent 58% calc(58% + 5px), var(--lc-lavender) calc(58% + 5px) calc(100% - 46px), transparent calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px)) bottom / 100% 9px no-repeat;
+	/* Backdrop only for pages whose own background was busy art (html.lc-lineart); flat pages stay
+	 * flat black (user, 2026-11-25: "just places that already had busy backgrounds"): a calm info-screen
+	 * ground, a faint wash in the palette's own lilac and steel, a major grid every 120 px and a
+	 * minor grid every 24 px. Content plates on top stay black. Use as `background: var(--lc-backdrop)`
+	 * with background-attachment fixed where the page scrolls. */
+	--lc-backdrop:
+		radial-gradient(ellipse 70% 60% at 12% 0%, color-mix(in srgb, var(--lc-lilac) 11%, transparent), transparent 70%),
+		radial-gradient(ellipse 60% 70% at 100% 100%, color-mix(in srgb, var(--lc-steel) 13%, transparent), transparent 70%),
+		linear-gradient(color-mix(in srgb, var(--lc-steel) 16%, transparent) 1px, transparent 1px) 0 0 / 100% 120px,
+		linear-gradient(90deg, color-mix(in srgb, var(--lc-steel) 16%, transparent) 1px, transparent 1px) 0 0 / 120px 100%,
+		linear-gradient(color-mix(in srgb, var(--lc-lavender) 6%, transparent) 1px, transparent 1px) 0 0 / 100% 24px,
+		linear-gradient(90deg, color-mix(in srgb, var(--lc-lavender) 6%, transparent) 1px, transparent 1px) 0 0 / 24px 100%,
+		var(--lc-black);
+	/* macOS only (css/mac.css, user 2026-11-25): the window buttons in macOS traffic-light colours.
+	 * Not palette roles: the same three on every palette, used only under html.lc-mac. */
+	--lc-mac-close: #ff5f57;
+	--lc-mac-min: #febc2e;
+	--lc-mac-max: #28c840;
+	/* Tick scale (element:scale): a minor tick every 8 px, a major every 40 px, along the bottom edge. */
+	--lc-ticks:
+		repeating-linear-gradient(90deg, var(--lc-lavender) 0 2px, transparent 2px 40px) bottom / 100% 12px no-repeat,
+		repeating-linear-gradient(90deg, var(--lc-lavender) 0 1px, transparent 1px 8px) bottom / 100% 6px no-repeat;
 }
+
+/* No glass anywhere (user, 2026-11-25: "so much glass and blur!??? since when was that lcars"):
+ * every document that loads the tokens drops Steam's backdrop blurs. LCARS panels are flat. */
+*, *::before, *::after { backdrop-filter: none !important; }

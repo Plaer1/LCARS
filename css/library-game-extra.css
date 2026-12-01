@@ -230,8 +230,8 @@
 ._2g3Gley034M1ZGhcq005s,
 ._5uvIN6jXDXzzck59F-nhv a {
 	color: var(--lc-lavender) !important;
-	text-decoration: underline;
-	text-decoration-color: rgba(170, 160, 245, .4);
+	text-decoration: underline !important; /* Steam's own rule removed the underline */
+	text-decoration-color: color-mix(in srgb, var(--lc-lavender) 40%, transparent) !important;
 }
 
 ._2g3Gley034M1ZGhcq005s:hover {
@@ -254,8 +254,68 @@
 	padding: 0 12px 0 18px !important;
 	border-radius: 12px 0 0 12px;
 }
+
+/* Major update plates (featured and in the feed, round 7): Steam's blue gradient, blue left bar
+ * and blue "Major Update" type label. A black well; the type label in peach like other event types. */
+._39Zk32AvV5cr6g-83IVRVS { background: var(--lc-black) !important; background-image: none !important; border-image: none !important; border-color: transparent !important; }
+._39Zk32AvV5cr6g-83IVRVS .LibriMVXcLl1HB60ZUp78 { background: var(--lc-black) !important; background-image: none !important; } /* slate radial glow */
+.UVeN0kaD3zv1feMj_mMw5.Panel:has(> .Panel > ._39Zk32AvV5cr6g-83IVRVS) { box-shadow: none !important; } /* the feed's left bar showed as a stub under the plate */
+._3oMUSjOFNB0E9LWcL2sE7 { background: var(--lc-steel) !important; background-image: none !important; }
+._39Zk32AvV5cr6g-83IVRVS ._1ujzuoxGhLunHZQqHAqRgg, ._39Zk32AvV5cr6g-83IVRVS ._1ujzuoxGhLunHZQqHAqRgg * { color: var(--lc-peach) !important; }
+/* Every event plate (round 10 hovermap): the type and day line ("NEWS - NOVEMBER 16") and the
+ * summary were Steam grey rgb(146,151,153). Type line peach like the major-update plate, summary
+ * in the prose font in lavender, the way activity descriptions read. */
+._1ujzuoxGhLunHZQqHAqRgg, ._1ujzuoxGhLunHZQqHAqRgg * { color: var(--lc-peach) !important; }
+.Ru7OBQzSxqIo3jIsbtV9g { color: var(--lc-lavender) !important; font-family: var(--lc-prose) !important; letter-spacing: 0 !important; }
+/* Activity post box: the emoticon glyph is black on its lavender block; Steam turned it white on hover. */
+.bACIuqv-b_9TztCczFK19 svg path { stroke: var(--lc-black) !important; }
+.bACIuqv-b_9TztCczFK19:hover { background: var(--lc-gold) !important; }
+/* Game page achievements panel: descriptions went 50 % white on hover, the row icons' glyph white. */
+._1j_gja8bHXjiS-BeSQk8hb ._1s_9cSxUjb4609MSH0EjWH ._2gLHbXukQBdrIKhqEYVvOe { color: var(--lc-lavender) !important; }
+._1SIa8xLHqCJGyeA9sQ4yK_:hover svg._2RwHEhnDQNfN31QK-EOHy7 path { fill: var(--lc-gold) !important; }
+
+/* Friends panel: away "z z z" and the mobile status icon were Steam blue (as the Friends window). */
+._4ZTzGZ5TTgFyfw1DcXLXS .SnoozeZ { color: var(--lc-peach) !important; }
+._4ZTzGZ5TTgFyfw1DcXLXS .PersonaStatusIcon svg, ._4ZTzGZ5TTgFyfw1DcXLXS .PersonaStatusIcon svg * { fill: var(--lc-peach) !important; }
+
 ._1HZy7BvOZuPT8feUwadL4W { border: 0 !important; box-shadow: none !important; background: none !important; }
 
 /* The link strip (note 13): only as much room as its pills need. */
 ._3-V8vjmrwuJM6Ws3tsjFJj { margin: 8px 0 10px !important; }
 ._3-V8vjmrwuJM6Ws3tsjFJj ._31ptFGGMZrSQc5BCX1e5lm { padding: 2px 0 !important; }
+
+/* PLAY / STOP / INSTALL split control (round 7). With Steam's streaming selector the
+ * selector cell is the control's rounded end, one slice after the label, so the separate
+ * terminal cap (library-game.css ::after) goes; without a selector the cap stays.
+ * Here, not in library-game.css, so it wins over readout.css's round-6 rules. */
+._1FnJ6dPuknQFQ2RTpKTI16:has(> ._2q-gZ3XJzlvSGHSF-GvSmi) { display: flex !important; margin-right: 0 !important; border-radius: 0 999px 999px 0 !important; }
+._1FnJ6dPuknQFQ2RTpKTI16:has(> ._2q-gZ3XJzlvSGHSF-GvSmi)::after { display: none; }
+html.lc-readout-on ._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16:has(> ._2q-gZ3XJzlvSGHSF-GvSmi) { width: 100% !important; }
+._1FnJ6dPuknQFQ2RTpKTI16 > ._3ydigb6zZAjJ0JCDgHwSYA { flex: 1 1 auto; min-width: 0; }
+
+._1FnJ6dPuknQFQ2RTpKTI16 ._2q-gZ3XJzlvSGHSF-GvSmi._2q-gZ3XJzlvSGHSF-GvSmi._2q-gZ3XJzlvSGHSF-GvSmi {
+	flex: 0 0 46px;
+	width: 46px !important;
+	height: auto !important;
+	align-self: stretch;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	padding: 0 4px 0 0 !important;
+	box-sizing: border-box;
+	background: inherit !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-left: var(--lc-slice) solid var(--lc-black) !important;
+	border-radius: 0 999px 999px 0 !important;
+	box-shadow: none !important;
+}
+._1FnJ6dPuknQFQ2RTpKTI16 ._2q-gZ3XJzlvSGHSF-GvSmi._2q-gZ3XJzlvSGHSF-GvSmi._2q-gZ3XJzlvSGHSF-GvSmi:hover { background: var(--lc-ink) !important; }
+._1FnJ6dPuknQFQ2RTpKTI16 ._2q-gZ3XJzlvSGHSF-GvSmi > svg { width: 20px !important; height: 20px !important; flex: 0 0 20px; margin: 0 !important; }
+
+/* STOP: Steam's X icon is two white stroked lines, which read as a faint ghost on the cap. */
+._1FnJ6dPuknQFQ2RTpKTI16 svg line { stroke: var(--lc-black) !important; }
+._1FnJ6dPuknQFQ2RTpKTI16 ._3ydigb6zZAjJ0JCDgHwSYA > svg.SVGIcon_X_Line { width: 24px !important; height: 24px !important; flex: 0 0 24px; margin-right: 8px; }
+
+/* No action available (Steam's Disabled): the disabled tone, not a live command colour. */
+._1FnJ6dPuknQFQ2RTpKTI16._1Pb6PMh_3L5p5NzuUz0Pp9 { background: var(--lc-disabled) !important; }

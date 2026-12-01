@@ -1,29 +1,42 @@
-// LCARSv2 library achievements helpers (slice S07). The CSS draws the gauges
-// and chips; this does two things CSS cannot: tags RARE (global unlock under
-// 5%) and classified (hidden) rows from their text, and fills the gauge bars
-// with Web Animations (length-scaled, jittered, ticked). Bars are filled once,
-// when they first enter the viewport. The inline width stays the data: the
-// animation only scales the bar's transform and restores it when it ends.
+// LCARSv2 library achievements helpers. The CSS (css/achievements.css) draws the panel,
+// gauge and rows; this does what CSS cannot: tags rows from their text (unlocked or
+// locked, RARE when the global unlock rate is under 5%) and the hidden-achievements box
+// (classified), and fills the header gauge with Web Animations (length-scaled, ticked)
+// once when the page opens.
+// Round 7: ported to Steam's rebuilt page (utility-class markup). Steam's own names:
+// AchievementsPageContainer, Unlocked (the gauge fill, sized by its parent's
+// --grid-columns: "<unlocked>fr <locked>fr"), the achievement rows, the hidden box.
 // Idempotent: install() stops any earlier copy first, and stop() removes every
 // class, observer and animation it added.
+import { reduced } from './a11y.js';
 
 const KEY = '__lcarsV2AchievementsV1';
-const OVERLAY = '.HruWVPwIDh2FFOOH7OiSs';
-const ROW = '._316Uo4SBrQ_beBdSYn2HNO';
-const NAME = '._3LS_NZyqY77COuRN-Z3TVB';
-const PCT = '._17WmAft0lOwrau_jKP2_JW';
-const BAR = '._2lgHVJbZwxb10Md7bZ6USU, ._2_0JonK7eKEvh8IoOvq0-B'; // global row fill, header fill
+const OVERLAY = '.gioyPMOZttYFcnmgLnsWf'; // AchievementsPageContainer
+const ROW = '.Cgo8G5L7D0oP0OHVGcq_D';
+const HIDDEN = '._3rxHYJ-yn5HnVZXyo_UIr6'; // "31 hidden achievements" box
+const BAR = '._3WOeX9PHv29FSw4EKlG77h'; // header gauge fill
+const TAGS = ['lc-rare', 'lc-unlocked', 'lc-locked', 'lc-classified'];
 const RARE_BELOW = 5;
 const EASE = 'cubic-bezier(.2, .8, .2, 1)';
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 function tagRows(overlay) {
 	for (const row of overlay.querySelectorAll(ROW)) {
-		const pct = row.querySelector(PCT)?.textContent.trim() ?? '';
-		const name = row.querySelector(NAME)?.textContent.trim() ?? '';
-		row.classList.toggle('lc-rare', pct.startsWith('<') || parseFloat(pct) < RARE_BELOW);
-		row.classList.toggle('lc-classified', /^hidden achievement/i.test(name));
+		const texts = [...row.querySelectorAll('span')].map(s => s.textContent.trim());
+		const pct = texts.find(t => /^<?\s*\d+(\.\d+)?\s*%$/.test(t)) ?? '';
+		const unlocked = texts.some(t => /^unlocked\b/i.test(t));
+		row.classList.toggle('lc-rare', !!pct && (pct.startsWith('<') || parseFloat(pct) < RARE_BELOW));
+		row.classList.toggle('lc-unlocked', unlocked);
+		row.classList.toggle('lc-locked', !unlocked);
 	}
+	for (const box of overlay.querySelectorAll(HIDDEN)) box.classList.add('lc-classified');
+}
+
+// The fill's share of the gauge: its parent's grid columns are "<unlocked>fr <locked>fr".
+function fraction(bar) {
+	const cols = (bar.parentElement?.style.getPropertyValue('--grid-columns') || '').match(/[\d.]+/g);
+	if (!cols || cols.length < 2) return 0;
+	const [a, b] = cols.map(Number);
+	return a + b > 0 ? a / (a + b) : 0;
 }
 
 // Keyframes for a bar that ends at fraction f. Long bars get two stepped ticks
@@ -51,39 +64,31 @@ export function install() {
 	const seenBars = new WeakSet();
 
 	const playBar = (el) => {
-		const f = Math.min(Math.max(parseFloat(el.style.width) / 100, 0), 1);
-		if (!f || reduced.matches) return;
-		const row = el.closest(ROW);
-		const index = row ? [...row.parentElement.children].indexOf(row) : 0;
+		const f = Math.min(Math.max(fraction(el), 0), 1);
+		if (!f || reduced()) return;
 		const duration = (250 + f * 650) * (0.85 + Math.random() * 0.3);
-		const delay = (index < 12 ? index * 30 : 0) + Math.random() * 120;
-		const anim = el.animate(frames(f), { duration, delay, fill: 'backwards' });
+		const anim = el.animate(frames(f), { duration, delay: 120, fill: 'backwards' });
 		anims.add(anim);
 		anim.onfinish = () => anims.delete(anim);
 	};
 
-	// Each bar fills once, when it first scrolls into view.
-	const bars = new IntersectionObserver((entries) => {
-		for (const e of entries) {
-			if (!e.isIntersecting) continue;
-			bars.unobserve(e.target);
-			playBar(e.target);
-		}
-	});
 
 	const scan = () => {
 		rowFrame = 0;
 		if (!overlay?.isConnected) return;
 		tagRows(overlay);
+		// The header gauge fills once, when the page opens (it sits at the top, in view).
 		for (const bar of overlay.querySelectorAll(BAR)) {
 			if (seenBars.has(bar)) continue;
 			seenBars.add(bar);
-			if (!reduced.matches) bars.observe(bar);
+			playBar(bar);
 		}
 	};
 
+	// Timers, not requestAnimationFrame: rAF stalls while Steam reports the window hidden
+	// or unfocused (round 7: nothing was tagged until the list scrolled).
 	const scheduleScan = () => {
-		if (!rowFrame) rowFrame = requestAnimationFrame(scan);
+		if (!rowFrame) rowFrame = setTimeout(scan, 60);
 	};
 
 	// Follow the overlay as it mounts and unmounts; it sits deep in Steam's tree.
@@ -96,12 +101,14 @@ export function install() {
 		overlay = found;
 		if (!overlay) return;
 		rowObserver = new MutationObserver(scheduleScan);
-		rowObserver.observe(overlay, { childList: true, subtree: true, characterData: true });
+		// Attributes too: React re-renders a row's className and drops the tags. Re-tagging
+		// sets the same classes, which records no mutation, so this does not loop.
+		rowObserver.observe(overlay, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
 		scheduleScan();
 	};
 
 	const scheduleAttach = () => {
-		if (!mountFrame) mountFrame = requestAnimationFrame(attach);
+		if (!mountFrame) mountFrame = setTimeout(attach, 60);
 	};
 
 	const mountObserver = new MutationObserver(scheduleAttach);
@@ -110,14 +117,11 @@ export function install() {
 	const stop = () => {
 		mountObserver.disconnect();
 		rowObserver?.disconnect();
-		bars.disconnect();
-		if (rowFrame) cancelAnimationFrame(rowFrame);
-		if (mountFrame) cancelAnimationFrame(mountFrame);
+		clearTimeout(rowFrame);
+		clearTimeout(mountFrame);
 		for (const anim of anims) anim.cancel();
 		anims.clear();
-		for (const row of document.querySelectorAll(`${ROW}.lc-rare, ${ROW}.lc-classified`)) {
-			row.classList.remove('lc-rare', 'lc-classified');
-		}
+		for (const el of document.querySelectorAll(TAGS.map(t => '.' + t).join(', '))) el.classList.remove(...TAGS);
 		overlay = null;
 		rowObserver = null;
 		if (window[KEY]?.stop === stop) delete window[KEY];

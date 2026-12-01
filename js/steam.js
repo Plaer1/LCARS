@@ -3,10 +3,12 @@
 // SuperNav destinations into the bank, and keeps the top rail's title
 // interruption and the bank's date/time readout current. Paint lives in CSS.
 
+import { reduced, watchA11y } from './a11y.js';
 import { beep, clockParts, currentPath, host, navigate, rowHeight, uiScale } from './data.js';
 import { installOps, opsMode, setOpsMode } from './ops.js';
 import { installReadout } from './readout.js';
 import { syncFlyouts } from './flyouts.js';
+import { installMacControls } from './mac-controls.js';
 
 const SEL = {
 	outer: '._3mz8wQ6Q44B8P7pzPP4Iyw',
@@ -27,8 +29,10 @@ function el(tag, cls, html = '') {
 }
 
 function install() {
+	watchA11y();
 	if (window[KEY]) { window[KEY].sync(); return; }
 	if (document.title !== 'Steam') return;
+	installMacControls(document);
 
 	let parts = null;
 	const build = outer => {
@@ -63,22 +67,44 @@ function install() {
 		if (!parts) return;
 		const now = new Date();
 		const c = clockParts(now);
-		parts.fill.querySelector('.lc-date').textContent = c.date;
-		parts.fill.querySelector('.lc-time').innerHTML = c.seconds ? `${c.time}<i>${c.seconds}</i>` : c.time;
+		// Fixed-width digits (user: the clock "changes sizes with the seconds and moves left and right"):
+		// Antonio's digits differ in width, so each sits in a box as wide as the widest one
+		// (--lc-dgw, measured once from the rendered font, in em).
+		if (!parts.fill.style.getPropertyValue('--lc-dgw') && document.fonts?.status === 'loaded') { // measure the real font, not a fallback
+			const s = getComputedStyle(parts.fill.querySelector('.lc-time'));
+			const x = document.createElement('canvas').getContext('2d');
+			x.font = `${s.fontWeight} 100px ${s.fontFamily}`;
+			const w = Math.max(...'0123456789'.split('').map(d => x.measureText(d).width)) / 100;
+			if (w > 0) parts.fill.style.setProperty('--lc-dgw', `${w.toFixed(3)}em`);
+		}
+		const mono = t => String(t).replace(/\d/g, d => `<span class="lc-dg">${d}</span>`);
+		parts.fill.querySelector('.lc-date').innerHTML = mono(c.date);
+		parts.fill.querySelector('.lc-time').innerHTML = c.seconds ? `${mono(c.time)}<i>${mono(c.seconds)}</i>` : mono(c.time);
 	};
 
 	const routeTitle = () => {
 		const current = document.querySelector(`${SEL.navItem}${SEL.navSelected}`)?.textContent.trim() || 'Steam';
 		if (!/library/i.test(current)) return current;
 		const app = /^\/library\/app\/(\d+)/.exec(currentPath());
+		// Library pages read LCARS in the rail (user, 2026-11-25: "i liked it better when it said lcars").
 		if (app) {
 			const name = host().appStore?.GetAppOverviewByAppID?.(Number(app[1]))?.display_name;
-			return name ? `Library • ${name}` : 'Library';
+			return name ? `LCARS • ${name}` : 'LCARS';
 		}
 		if (currentPath() === '/library/home') {
-			return opsMode() === 'ops' ? 'Library • Operations' : 'Library • Shelves';
+			return opsMode() === 'ops' ? 'LCARS • Operations' : 'LCARS • Shelves';
 		}
-		return 'Library';
+		// Round 10: the other library views said only "LCARS"; they name themselves like home and games do.
+		const coll = /^\/library\/collection\/([^/]+)/.exec(currentPath());
+		if (coll) {
+			let id = coll[1];
+			try { id = decodeURIComponent(id); } catch (_) {}
+			const name = host().collectionStore?.GetCollection?.(id)?.displayName;
+			return name ? `LCARS • ${name}` : 'LCARS • Collection';
+		}
+		if (currentPath() === '/library/collections') return 'LCARS • Collections';
+		if (currentPath().startsWith('/library/downloads')) return 'LCARS • Downloads';
+		return 'LCARS';
 	};
 
 	// The active department colours the frame (css/bank-motion.css). When it changes, a
@@ -90,7 +116,7 @@ function install() {
 		const at = segs.findIndex(s => s.classList.contains('_1gqEjB5QsKT_NftD1dEsdZ'));
 		if (at < 0 || at === dept) return;
 		document.documentElement.dataset.dept = at + 1;
-		if (dept >= 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		if (dept >= 0 && !reduced()) {
 			const dir = at > dept ? 1 : -1, steps = Math.abs(at - dept);
 			for (let k = 1; k <= steps; k++) {
 				segs[dept + dir * k].animate([{ filter: 'brightness(1.6)' }, { filter: 'none' }], { duration: 170, delay: (k - 1) * 55, easing: 'steps(3, end)' });
@@ -162,9 +188,15 @@ function install() {
 			// "Library • Deadlock": the department part is its own span, dropped when the rail is short (css/frame.css).
 			const [dept, view] = text.split(' • ');
 			parts.title.replaceChildren(...(view ? [Object.assign(el('span', 'lc-title-dept'), { textContent: `${dept} • ` }), view] : [text]));
-			parts.title.classList.remove('lc-sweep');
-			void parts.title.offsetWidth;
-			parts.title.classList.add('lc-sweep');
+			// One sweep per move: store -> library passes through an interim title ~300 ms
+			// before the final one, which played the sweep twice (worker M, round 8).
+			const now = performance.now();
+			if (now - (parts.title.lcSweptAt || 0) > 700) {
+				parts.title.lcSweptAt = now;
+				parts.title.classList.remove('lc-sweep');
+				void parts.title.offsetWidth;
+				parts.title.classList.add('lc-sweep');
+			}
 		}
 
 		// The view switch rides in the rail beside the title on library pages.

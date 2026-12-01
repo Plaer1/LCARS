@@ -1,0 +1,178 @@
+/* LCARSv2 round 7: background art as a sensor screen (user note 32: "a trek info screen").
+ * js/web/transitions.js lineArt finds the page's background picture, hands it over as
+ * --lc-art-src on <html>, marks its element [data-lc-art], adds html.lc-lineart and puts
+ * #lc-lineart first in <body>. Here that layer becomes a fixed screen behind the page:
+ * the picture as palette line art (SVG filter #lc-edges), a fine grid, scales on the left
+ * and bottom, corner brackets, three readout labels and a slow scan line. Everything sits
+ * under the page content (z-index -1 in body's own stacking context), never takes the
+ * pointer, and follows the palette. Profile landing pages never get it. */
+
+html.lc-lineart body { isolation: isolate; } /* the screen sits at z-index -1 inside body, over its backdrop */
+
+/* The native picture goes; the screen draws it. Page wrappers that paint solid black
+ * would cover the screen, so they go clear while it is up (#StoreTemplate and its sections:
+ * the React store pages such as the cart). */
+html.lc-lineart [data-lc-art] { background-image: none !important; }
+html.lc-lineart :is(.responsive_page_frame, .responsive_page_content, .responsive_page_template_content,
+	#ModalContentContainer, .apphub_background, .page_content_ctn, .game_page_background, [data-lc-art],
+	#StoreTemplate, #StoreTemplate section, #StoreTemplate section > div) {
+	background-color: transparent !important;
+}
+
+/* Sale-renderer pages (the specials page, sales): their ground layers are black in
+ * css/store-sale.css; clear them while the screen is up (the #lc-lineart test outranks those). */
+html.lc-lineart body.lc-sale:not(#lc-specificity) :is(.react_landing_background, .SaleBackgroundCtn, .SaleBackground, .SaleBackground > *, .SaleOuterContainer, .SaleSectionCtn) {
+	background-color: transparent !important;
+}
+
+/* Event pages (/news/.../view/): css/store-news.css paints their ground and hero slot black and
+ * fades the hero to black; clear those while the screen is up (the #lc-lineart test outranks
+ * them). The record plate itself stays black. */
+html.lc-lineart body.partner_events:not(#lc-specificity) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail),
+html.lc-lineart body.partner_events:not(#lc-specificity) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div,
+html.lc-lineart body.partner_events:not(#lc-specificity) [data-featuretarget="event-calendar"] [style*="background-color: rgb(37, 41, 46)"] {
+	background-color: transparent !important;
+}
+html.lc-lineart body.partner_events:not(#lc-specificity) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div:nth-child(2) > div:last-child { background-image: none !important; }
+
+/* Section bands on sale-renderer pages (the specials page): Steam's blurred picture bands and
+ * its capsule collages (a pointer-less box holding a tilted grid of 100+ capsule <img>s,
+ * behind the page title and behind sections such as First-Time Discounts), as line art in
+ * place. Steam's own sepia/purple tint on the grid goes first. */
+html.lc-lineart .SaleBackground div:has(> div > img:nth-child(20)) > div { filter: none !important; }
+html.lc-lineart .SaleBackground [data-lc-band],
+html.lc-lineart .SaleBackground div:has(> div > img:nth-child(20)) {
+	filter: url(#lc-edges-strong);
+	opacity: .3;
+	background-color: transparent !important;
+}
+/* The collage is busy (user: "too noisy"): the strong cut-off keeps only bold outlines, it stays
+ * faint, and its middle is cut away so the title sits on calm black; the grid leads. */
+html.lc-lineart .SaleBackground div:has(> div > img:nth-child(20)) {
+	opacity: .22;
+	-webkit-mask-image: radial-gradient(ellipse 38% 55% at 50% 22%, transparent 55%, black 100%), linear-gradient(black 30%, transparent 95%);
+	-webkit-mask-composite: source-in;
+	mask-image: radial-gradient(ellipse 38% 55% at 50% 22%, transparent 55%, black 100%), linear-gradient(black 30%, transparent 95%);
+	mask-composite: intersect;
+}
+
+#lc-lineart {
+	--la-ink: var(--lc-lavender);
+	--la-pad: 24px;
+	--la-foot: calc(var(--lc-web-edge, 8px) + var(--lc-web-bottom, 22px) + 14px);
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	/* A faint wash in the palette's own secondary rail colours (user: "tiny bit of color to
+	 * the scanner backgrounds; scheme dependant"): lilac from the top left, steel from the
+	 * bottom right, each at most 12 % over black, so text contrast barely moves. */
+	background:
+		radial-gradient(ellipse 70% 60% at 18% 0%, color-mix(in srgb, var(--lc-lilac) 12%, transparent), transparent 70%),
+		radial-gradient(ellipse 60% 55% at 88% 100%, color-mix(in srgb, var(--lc-steel) 11%, transparent), transparent 70%);
+}
+html:not(.lc-lineart) #lc-lineart { display: none; }
+/* The backdrop under art pages (css/web-frame.css) carries the grid and the palette wash, so the
+ * screen draws only its frame and the line art. */
+html.lc-framed #lc-lineart { background: none; }
+html.lc-framed #lc-lineart .lc-la-grid { display: none; }
+#lc-lineart > * { position: absolute; display: block; }
+
+/* The picture as outlines. Its own layer, so the filter runs once, not on every scroll. */
+.lc-la-art {
+	inset: 0;
+	background: var(--lc-art-src, none) center top / cover no-repeat;
+	filter: url(#lc-edges-contour); /* luminance-band contours for every source: the Sobel edge recipe drew blobs on app art (round 9) */
+	opacity: .5; /* the adaptive filter finds real contours now: kept calm behind the content */
+	-webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 92%);
+	mask-image: linear-gradient(to bottom, black 35%, transparent 92%);
+	will-change: transform;
+}
+
+/* Grid: minor lines every 48px, major every 240px, fading toward the foot. */
+.lc-la-grid {
+	inset: var(--la-pad) var(--la-pad) var(--la-foot) calc(var(--la-pad) + 18px);
+	/* Majors in the palette's steel, minors in its lavender: two tints, not grey. */
+	background:
+		linear-gradient(to right, color-mix(in srgb, var(--lc-steel) 28%, transparent) 1px, transparent 1px) 0 0 / 240px 240px,
+		linear-gradient(to bottom, color-mix(in srgb, var(--lc-steel) 28%, transparent) 1px, transparent 1px) 0 0 / 240px 240px,
+		linear-gradient(to right, color-mix(in srgb, var(--la-ink) 9%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+		linear-gradient(to bottom, color-mix(in srgb, var(--la-ink) 9%, transparent) 1px, transparent 1px) 0 0 / 48px 48px;
+	-webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+	mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/* Scales: a tick every 12px, a long tick every 48px, on the grid's left and bottom edges. */
+.lc-la-scale { opacity: .55; }
+.lc-la-y {
+	left: var(--la-pad);
+	top: var(--la-pad);
+	bottom: var(--la-foot);
+	width: 14px;
+	background:
+		repeating-linear-gradient(to bottom, var(--la-ink) 0 1px, transparent 1px 12px) right top / 6px 100% no-repeat,
+		repeating-linear-gradient(to bottom, var(--la-ink) 0 2px, transparent 2px 48px) right top / 14px 100% no-repeat;
+}
+.lc-la-x {
+	left: calc(var(--la-pad) + 18px);
+	right: var(--la-pad);
+	bottom: calc(var(--la-foot) - 14px);
+	height: 14px;
+	background:
+		repeating-linear-gradient(to right, var(--la-ink) 0 1px, transparent 1px 12px) left top / 100% 6px no-repeat,
+		repeating-linear-gradient(to right, var(--la-ink) 0 2px, transparent 2px 48px) left top / 100% 14px no-repeat;
+}
+
+/* Corner brackets in peach, framing the screen. */
+.lc-la-corner { width: 40px; height: 40px; border: 0 solid var(--lc-peach); opacity: .7; }
+.lc-tl { top: var(--la-pad); left: var(--la-pad); border-width: 3px 0 0 3px; }
+.lc-tr { top: var(--la-pad); right: var(--la-pad); border-width: 3px 3px 0 0; }
+.lc-bl { bottom: var(--la-foot); left: var(--la-pad); border-width: 0 0 3px 3px; }
+.lc-br { bottom: var(--la-foot); right: var(--la-pad); border-width: 0 3px 3px 0; }
+
+/* Readouts: small caps in the corners. */
+.lc-la-label {
+	font: 600 11px/1 var(--lc-font);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--la-ink);
+	opacity: .65;
+	white-space: nowrap;
+}
+.lc-a { top: calc(var(--la-pad) + 10px); left: calc(var(--la-pad) + 50px); }
+.lc-b { top: calc(var(--la-pad) + 10px); right: calc(var(--la-pad) + 50px); color: var(--lc-peach); }
+.lc-c { bottom: calc(var(--la-foot) + 10px); left: calc(var(--la-pad) + 50px); }
+
+/* Round 10: on store and community pages the content runs over the whole screen, so its text
+ * crossed the fixed readouts, ticks and brackets at full strength ("Luma 38-65" behind About This
+ * Game, a bracket over the system requirement tabs). They stay, a step further back. */
+html.lc-framed #lc-lineart .lc-la-label { opacity: .32; }
+html.lc-framed #lc-lineart .lc-la-corner { opacity: .38; }
+html.lc-framed #lc-lineart .lc-la-scale { opacity: .3; }
+
+/* Scan line: a gold sweep down the screen every 12 s. */
+.lc-la-scan {
+	left: var(--la-pad);
+	right: var(--la-pad);
+	top: 0;
+	height: 2px;
+	background: linear-gradient(to right, transparent, color-mix(in srgb, var(--lc-gold) 70%, transparent) 20% 80%, transparent);
+	opacity: .45;
+	animation: lc-la-scan 12s linear infinite;
+	will-change: transform;
+}
+@keyframes lc-la-scan {
+	from { transform: translateY(var(--la-pad)); }
+	to { transform: translateY(calc(100vh - var(--la-foot))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lc-la-scan { animation: none; display: none; }
+}
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	.lc-la-scan { animation: none; display: none; }
+}
+/* end of generated */

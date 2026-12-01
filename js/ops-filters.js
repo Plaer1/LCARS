@@ -5,6 +5,7 @@
 // Tab order and presets live in localStorage only; SAVE AS COLLECTION is the
 // one path that writes a Steam collection, and only when the user confirms it.
 
+import { highContrast, reduced } from './a11y.js';
 import { beep, host, tagName } from './data.js';
 import { esc } from './ops.js';
 import { registry, prefs, on, DEFAULT_TABS } from './ops-api.js';
@@ -27,7 +28,6 @@ const h = (tag, cls, html = '') => {
 	if (html) e.innerHTML = html;
 	return e;
 };
-const reduced = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 // collectionStore's getters are MobX computeds: read before Steam's services
 // finish initialising, they throw and cache the error, which then crashes
 // Steam's own render. So nothing here touches the store until it is ready.
@@ -160,7 +160,7 @@ function syncPresets() {
 	for (const id of [...registry.tabs.keys()]) {
 		if (id.startsWith('preset:')) { registry.tabs.delete(id); bases.delete(id); }
 	}
-	for (const p of presetList()) putTab('preset:' + p.name, p.name.toUpperCase(), 'preset', r => presetPasses(p, r));
+	for (const p of presetList()) putTab('preset:' + p.name, highContrast() ? p.name : p.name.toUpperCase(), 'preset', r => presetPasses(p, r));
 	applyLabels();
 }
 

@@ -25,3 +25,5 @@
 @import url('cleanup-library.css');
 @import url('downloads.css');
 @import url('console.css');
+@import url('fx.css'); /* hover, press and focus effects; replaces Steam's stock ones */
+@import url('contrast.css');

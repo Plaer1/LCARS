@@ -1,0 +1,2 @@
+/* LCARSv2 "Disable startup intro" setting, read by js/boot.js. */
+:root { --lc-intro: "off"; }

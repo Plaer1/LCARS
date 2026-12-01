@@ -1,0 +1,550 @@
+/* LCARSv2 Big Picture (round 9). Loaded by the skin.json patch for the Big Picture window and its
+ * side menus (Steam menu, Quick Access). Big Picture is a controller UI seen from across a room:
+ * labels are large, every focus is a gold fill or a gold ring, nothing moves that Steam did not move.
+ *
+ *   bigpicture-colours.css  generated: Steam's own colour rules re-pointed at the palette roles,
+ *                           so every page follows the palette, including ones not styled here.
+ *   this file               the LCARS structure: rails, banks, caps, title rails, focus.
+ *
+ * Selectors use Steam's module class names, which Millennium adds next to the hashed ones
+ * (Field, PageListColumn, BasicFooter ...); they survive Steam rebuilds that change the hashes. */
+@import url('tokens.css');
+@import url('no-shadows.css');
+@import url('bigpicture-colours.css');
+@import url('scrollbars.css');
+
+/* ------------------------------------------------------------------ ground */
+html, body { background: var(--lc-black) !important; }
+.BasicUI { color: var(--lc-ink); }
+
+/* No glass: Steam's blurred, darkened art layers become black, and the art behind the recent
+ * games row (busy, darkened) becomes the calm info-screen ground. */
+.BasicUI .BackgroundGlass { background: var(--lc-black) !important; }
+.BasicUI .BasicHome.OpaqueBackground { background: var(--lc-black) !important; }
+.BasicUI .RecentGamesBackgroundContainer { background: var(--lc-backdrop) !important; }
+.BasicUI .RecentGamesBackgroundImages,
+.BasicUI img.ImgBlur,
+.BasicUI img.ImgBlurBackdrop,
+.BasicUI .TopGradient,
+.BasicUI .CarouselCapsuleBackgroundGlow { display: none !important; } /* blurred, saturated art glow */
+
+/* Labels are LCARS type; prose (descriptions, news text, chat) keeps Steam's face. */
+.BasicUI :is(.TabTitle, .TabCount, .ActionButtonLabel, .FieldLabel, .HeaderItem.Clock,
+	.PlayBarLabel, .GameStatsSection, .EventTime, .SectionTitle, .DialogButton, .PageListItem_Title,
+	.ItemLabel, .Title, button) {
+	font-family: var(--lc-font) !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+
+/* ------------------------------------------------------------------ top rail
+ * The header becomes the frame's top rail: the search field is a black well in a lavender rail
+ * with a rounded left end; the header items are blocks after 5 px black slices; the account
+ * block closes the rail as a coral cap. */
+.BasicUI .Header.GamepadMode {
+	background: var(--lc-black) !important;
+	align-items: center;
+	padding-right: 12px;
+	box-sizing: border-box;
+}
+.BasicUI .Header.GamepadMode > .ShowingSearch {
+	height: 32px;
+	margin-left: 12px;
+	background: var(--lc-lavender) !important;
+	border-radius: 16px 0 0 16px;
+	color: var(--lc-black) !important;
+}
+.BasicUI .Header.GamepadMode > .ShowingSearch svg { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+.BasicUI .Header.GamepadMode .SearchBox {
+	height: 24px !important;
+	margin: 4px 0 !important;
+	background: var(--lc-black) !important;
+	color: var(--lc-ink) !important;
+	border: 0 !important;
+	font-family: var(--lc-font) !important;
+	letter-spacing: .06em;
+}
+.BasicUI .Header.GamepadMode .SearchBox::placeholder { color: var(--lc-lavender) !important; text-transform: uppercase; }
+.BasicUI .Header.GamepadMode > .HeaderItem {
+	height: 32px;
+	margin-left: var(--lc-slice);
+	padding: 0 10px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--lc-peach) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0;
+}
+.BasicUI .Header.GamepadMode > .HeaderItem svg { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+.BasicUI .Header.GamepadMode > .HeaderItem :is(path, circle, rect):not([fill="none"]) { fill: var(--lc-black) !important; }
+.BasicUI .Header.GamepadMode > .HeaderItem.Clock {
+	background: var(--lc-lilac) !important;
+	font-size: 22px !important;
+	font-weight: 500;
+	min-width: 72px;
+}
+.BasicUI .Header.GamepadMode > .HeaderItem:last-child {
+	background: var(--lc-coral) !important;
+	border-radius: 0 16px 16px 0;
+	padding-right: 16px;
+}
+.BasicUI .Header.GamepadMode > .HeaderItem.gpfocus,
+.BasicUI .Header.GamepadMode > .HeaderItem:hover { background: var(--lc-gold) !important; }
+/* The status stripe beside the avatar: in game gold, online steel (as the Friends List). */
+.BasicUI .CurrentUserAvatar .avatarStatus { background: var(--lc-black) !important; width: 4px !important; }
+.BasicUI .CurrentUserAvatar .avatarFrame { display: none !important; }
+
+/* ------------------------------------------------------------------ bottom rail
+ * The button legend sits on the bottom rail: a lavender arm with a gold anchor block near the
+ * left and a coral end block at the frame edge, black slices between. */
+.BasicUI .BasicFooter {
+	background:
+		linear-gradient(90deg, var(--lc-lavender) 0 52px, transparent 52px 57px, var(--lc-gold) 57px 92px,
+			transparent 92px 97px, var(--lc-lavender) 97px calc(100% - 46px), transparent calc(100% - 46px) calc(100% - 41px),
+			var(--lc-coral) calc(100% - 41px)) top / 100% 5px no-repeat,
+		var(--lc-black) !important;
+	border-top: 0 !important;
+}
+.BasicUI .BasicFooter .ActionButtonLabel {
+	color: var(--lc-ink) !important;
+	font-size: 18px !important;
+	font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ focus
+ * Controller focus must read from across the room. Rows and buttons that Steam lights with its
+ * ItemFocusAnim keyframes are gold fills with black labels (the same names, redefined, win over
+ * Steam's and the generated ones); tiles and art get a gold ring. No pulse: from = to. */
+@keyframes ItemFocusAnim-darkerGrey { from, to { background: var(--lc-gold); color: var(--lc-black); } }
+@keyframes ItemFocusAnim-darkerGrey-nocolor { from, to { background: var(--lc-gold); } }
+@keyframes ItemFocusAnim-darkGreySettings { from, to { background: var(--lc-gold); color: var(--lc-black); } }
+@keyframes ItemFocusAnim-darkGrey { from, to { background: var(--lc-gold); color: var(--lc-black); } }
+@keyframes ItemFocusAnim-grey { from, to { background: var(--lc-gold); color: var(--lc-black); } }
+@keyframes ItemFocusAnim-translucent-white-10 { from, to { background: var(--lc-gold); color: var(--lc-black); } }
+@keyframes ItemFocusAnim-translucent-white-20 { from, to { background: var(--lc-gold); color: var(--lc-black); } }
+@keyframes ItemFocusAnim-green { from, to { background: var(--lc-gold); color: var(--lc-black); } }
+@keyframes ItemFocusAnimBorder-darkGrey { from, to { border-color: var(--lc-gold); } }
+@keyframes WalkDashedOutline { from, to { outline-color: var(--lc-gold); background: var(--lc-surface); } }
+
+/* Text inside a gold focus fill is black (Steam colours the labels separately). */
+.BasicUI .Field.gpfocus :is(.FieldLabel, .FieldDescription, .FieldLabelValue, .LabelFieldValue),
+.BasicUI .Field.gpfocus svg { color: var(--lc-black) !important; fill: currentColor; }
+
+/* Art tiles and capsules: a gold ring outside the art, clear of the image. */
+.BasicUI :is(.LibraryItemBox, .Capsule, .EventPreviewContainer, .RecentGamesCapsule).gpfocus,
+.BasicUI .gpfocus > :is(.LibraryItemBox, .Capsule) {
+	outline: 4px solid var(--lc-gold) !important;
+	outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ tabs
+ * Home, Library and game page tabs: LCARS pills in a row. Idle lavender, selected gold,
+ * focused (controller) ink with a gold ring; counts are black blocks with the real count. */
+.BasicUI .TabRowTabs { gap: var(--lc-slice); }
+.BasicUI .TabRowTabs .Tab {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	margin: 0 !important;
+	padding: 4px 14px !important;
+}
+.BasicUI .TabRowTabs :is(.Tab:first-child, .TabRowSpacer + .Tab) { border-radius: 16px 0 0 16px !important; padding-left: 18px !important; }
+.BasicUI .TabRowTabs :is(.Tab:last-child, .Tab:has(+ .TabRowSpacer)) { border-radius: 0 16px 16px 0 !important; padding-right: 18px !important; }
+.BasicUI .TabRowTabs .Tab.Selected { background: var(--lc-gold) !important; }
+.BasicUI .TabRowTabs .Tab.gpfocus { background: var(--lc-ink) !important; outline: 3px solid var(--lc-gold); outline-offset: 2px; }
+.BasicUI .TabRowTabs .Tab .TabTitle { color: var(--lc-black) !important; font-size: 18px !important; font-weight: 600; }
+.BasicUI .TabRowTabs .Tab .TabCount {
+	background: var(--lc-black) !important;
+	color: var(--lc-gold) !important;
+	border-radius: 0 !important;
+	padding: 0 6px !important;
+	margin-left: 8px;
+	font-size: 16px !important;
+}
+.BasicUI .TabRowTabs .Tab :is(.TabBadge, .TabAddon) { background: var(--lc-black) !important; color: var(--lc-gold) !important; border-radius: 0 !important; }
+.BasicUI .TabRowTabs .Tab svg { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+
+/* Keyboard key caps in the legend and hints: peach caps with black keys. */
+.BasicUI .KeyCap { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 !important; border: 0 !important; }
+.BasicUI .KeyCap .Inner { color: var(--lc-black) !important; font-family: var(--lc-font) !important; text-transform: uppercase; }
+
+/* ------------------------------------------------------------------ section titles
+ * Title-interrupted rails: a short peach rail with a rounded outer end, then the title. */
+.BasicUI :is(.RecentGamesHeaderLabel, .SettingsDialogSubHeader, .SectionHeader .LabelText) {
+	white-space: nowrap;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--lc-peach) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 22px !important;
+	font-weight: 500 !important;
+	letter-spacing: .08em !important;
+	text-transform: uppercase !important;
+}
+.BasicUI :is(.RecentGamesHeaderLabel, .SettingsDialogSubHeader, .SectionHeader .LabelText)::before {
+	content: '';
+	flex: 0 0 36px;
+	height: 14px;
+	background: var(--lc-peach);
+	border-radius: 7px 0 0 7px;
+}
+.BasicUI .SectionHeader .Label { color: var(--lc-peach) !important; }
+
+/* Page titles (settings pages, dialogs): gold title closing a lavender rail that runs in from
+ * the left edge of the pane. */
+.BasicUI .DialogHeader {
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 30px !important;
+	font-weight: 500 !important;
+	letter-spacing: .08em !important;
+	text-transform: uppercase !important;
+	border-bottom: 0 !important;
+}
+.BasicUI .DialogHeader::before {
+	content: '';
+	flex: 0 0 60px;
+	height: 18px;
+	background: var(--lc-lavender);
+}
+
+/* ------------------------------------------------------------------ home */
+/* Event cards: black plates on a lavender spine; the time is a peach label above. */
+.BasicUI .EventPreviewContainer {
+	background: var(--lc-black) !important;
+	box-shadow: inset 6px 0 0 var(--lc-lavender) !important;
+	border-radius: 0 !important;
+}
+.BasicUI .EventPreviewContainer.gpfocus { box-shadow: inset 6px 0 0 var(--lc-gold) !important; }
+/* Steam's stock hover/focus effects off (scale-up, dimming, blurred darkened art): the summary it
+ * reveals sits on a black plate instead of over blurred art. */
+.BasicUI .EventPreviewContainer { transform: none !important; }
+.BasicUI .EventImageWrapper .EventImage { filter: none !important; transform: none !important; }
+.BasicUI .EventImageWrapper .Darkener { background: var(--lc-black) !important; }
+.BasicUI .LibraryItemBox { filter: none !important; }
+.BasicUI .EventPreviewContainer :is(.EventInfo, .Container) { background: var(--lc-black) !important; }
+.BasicUI .EventTime { color: var(--lc-peach) !important; font-size: 16px !important; }
+.BasicUI .EventInfo .Title .Inner { color: var(--lc-ink) !important; font-size: 18px !important; }
+.BasicUI .EventInfo .GameName { color: var(--lc-lavender) !important; }
+.BasicUI .EventSummary .EventType {
+	background: var(--lc-black) !important;
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	letter-spacing: .08em;
+}
+/* Capsule captions under the focused game. */
+.BasicUI .PortraitMessage .Message .Content { font-family: var(--lc-font) !important; text-transform: uppercase; letter-spacing: .06em; font-size: 22px !important; }
+.BasicUI .PortraitMessage .SubMessage { color: var(--lc-lavender) !important; font-family: var(--lc-font) !important; font-size: 15px !important; letter-spacing: .08em; }
+.BasicUI .PortraitMessage .SubMessage.FriendsInGame { color: var(--lc-gold) !important; }
+.BasicUI .LibraryItemBox .NumberOfCopies { background: var(--lc-black) !important; border-color: var(--lc-lavender) !important; color: var(--lc-gold) !important; }
+
+/* ------------------------------------------------------------------ game page */
+.BasicUI .AppDetailsRoot, .BasicUI .Glassy { background: var(--lc-black) !important; }
+/* The play strip: a lavender rail bracket under the hero, gold PLAY cap, peach stat labels. */
+.BasicUI .ActionButtonAndStatusPanel {
+	background: var(--lc-black) !important;
+	box-shadow: inset 0 -5px 0 var(--lc-lavender) !important;
+	padding-bottom: 12px !important;
+}
+.BasicUI .PlayButtonContainer, .BasicUI .PlayButtonContainer .PlayButton {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 22px 22px 0 !important;
+}
+.BasicUI .PlayButtonContainer .PlayButton.gpfocus { background: var(--lc-ink) !important; outline: 4px solid var(--lc-gold); outline-offset: 3px; }
+.BasicUI .PlayButtonContainer .ButtonText { color: var(--lc-black) !important; font-family: var(--lc-font) !important; font-size: 24px !important; text-transform: uppercase; letter-spacing: .1em; }
+.BasicUI .PlayButtonContainer svg { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+.BasicUI .GameStat .PlayBarLabel { color: var(--lc-peach) !important; font-size: 14px !important; letter-spacing: .1em; }
+.BasicUI .GameStat .PlayBarDetailLabel { color: var(--lc-ink) !important; font-family: var(--lc-font) !important; font-size: 20px !important; }
+.BasicUI .CloudStatusRow, .BasicUI .CloudStatusLabel { color: var(--lc-lavender) !important; font-family: var(--lc-font) !important; letter-spacing: .08em; }
+.BasicUI .MenuButton { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+.BasicUI .MenuButton:last-child { background: var(--lc-coral) !important; border-radius: 0 18px 18px 0 !important; }
+.BasicUI .MenuButton svg { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+.BasicUI .MenuButton.gpfocus { background: var(--lc-gold) !important; outline: 3px solid var(--lc-ink); outline-offset: 2px; }
+.BasicUI .AppDetailsSection { background: var(--lc-black) !important; }
+.BasicUI .FriendsSectionPlayingNow .Panel, .BasicUI .AppDetailsSection > .Panel { background: var(--lc-black) !important; }
+
+/* ------------------------------------------------------------------ settings
+ * The page list is a department bank: coloured segments with black labels, 5 px black slices,
+ * a small real ordinal code on each (its position in the list), the active page gold with an
+ * ink bar, the controller focus a gold ring inside the segment. Content is a black well. */
+.BasicUI .PageListColumn { background: var(--lc-black) !important; }
+.BasicUI .PagedSettingsDialog_PageList { counter-reset: lc-page; display: flex; flex-direction: column; gap: var(--lc-slice); padding-right: 6px; }
+.BasicUI .PagedSettingsDialog_PageListItem {
+	--lc-seg: var(--lc-peach);
+	position: relative;
+	counter-increment: lc-page;
+	min-height: 40px !important;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	display: flex !important;
+	align-items: flex-end;
+	justify-content: flex-end;
+	background: var(--lc-seg) !important;
+	border-radius: 0 !important;
+	animation: none !important;
+}
+.BasicUI .PagedSettingsDialog_PageListItem:nth-child(5n+2) { --lc-seg: var(--lc-lavender); }
+.BasicUI .PagedSettingsDialog_PageListItem:nth-child(5n+3) { --lc-seg: var(--lc-lilac); }
+.BasicUI .PagedSettingsDialog_PageListItem:nth-child(5n+4) { --lc-seg: var(--lc-steel); }
+.BasicUI .PagedSettingsDialog_PageListItem:nth-child(5n+5) { --lc-seg: var(--lc-coral); }
+.BasicUI .PagedSettingsDialog_PageListItem::before {
+	content: counter(lc-page, decimal-leading-zero);
+	position: absolute;
+	top: 4px;
+	left: 18px;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: .06em;
+	line-height: 1;
+	opacity: .65;
+}
+.BasicUI .PagedSettingsDialog_PageListItem.Active { --lc-seg: var(--lc-gold); box-shadow: inset 10px 0 0 var(--lc-ink) !important; }
+.BasicUI .PagedSettingsDialog_PageListItem.gpfocus {
+	--lc-seg: var(--lc-ink);
+	outline: 4px solid var(--lc-gold) !important;
+	outline-offset: -4px;
+}
+.BasicUI .PagedSettingsDialog_PageListItem .ScaledChildren { justify-content: flex-end; padding-bottom: 4px; }
+.BasicUI .PagedSettingsDialog_PageListItem .PageListItem_Icon { display: none !important; }
+.BasicUI .PagedSettingsDialog_PageListItem .PageListItem_Title {
+	color: var(--lc-black) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	text-align: right;
+	line-height: 1 !important;
+}
+/* Separators become a wider black slice. */
+.BasicUI .PageListColumn .Separator { background: var(--lc-black) !important; height: 8px !important; margin: 0 !important; }
+/* The content well. */
+.BasicUI .DialogContentTransition, .BasicUI #DialogContentTransition,
+.BasicUI .GamepadPage.DialogBackground, .BasicUI .DialogContent { background: var(--lc-black) !important; }
+.BasicUI .Field.HighlightOnFocus { border-radius: 0 !important; }
+.BasicUI .Field.WithBottomSeparatorStandard::after,
+.BasicUI .Field.WithBottomSeparator::after { background: var(--lc-surface) !important; }
+.BasicUI .FieldLabel { color: var(--lc-ink) !important; font-size: 18px !important; }
+.BasicUI .FieldDescription { color: var(--lc-lavender) !important; font-size: 14px !important; }
+.BasicUI .LabelFieldValue { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; letter-spacing: .06em; font-size: 18px !important; }
+/* Properties dialogs: the game's name heads the bank as its top block. */
+.BasicUI .PagedSettingsDialog_Title {
+	min-height: 40px;
+	margin: 44px 6px var(--lc-slice) 0 !important; /* clear of the top rail, which is opaque here */
+	padding: 0 12px 4px !important;
+	box-sizing: border-box;
+	display: flex !important;
+	align-items: flex-end;
+	justify-content: flex-end;
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 20px !important;
+	font-weight: 600 !important;
+	letter-spacing: .08em !important;
+	text-transform: uppercase;
+	text-align: right;
+}
+/* Text fields: black wells in a lavender outline, gold outline under focus. */
+.BasicUI .DialogInput, .BasicUI .BasicTextInput {
+	background: var(--lc-black) !important;
+	color: var(--lc-ink) !important;
+	border: 2px solid var(--lc-lavender) !important;
+	border-radius: 0 !important;
+}
+.BasicUI :is(.DialogInput, .BasicTextInput):is(:focus, .gpfocus) { border-color: var(--lc-gold) !important; }
+.BasicUI :is(.DialogInput, .BasicTextInput)::placeholder { color: var(--lc-disabled) !important; }
+/* The web browser's address bar (store, community): a lavender rail with the address in a well. */
+.BasicUI .HeaderBrowser .URLBar { background: var(--lc-lavender) !important; border-radius: 16px 0 0 16px; height: 32px; margin-left: 12px; }
+.BasicUI .HeaderBrowser .URLBar .URL {
+	background: var(--lc-black) !important;
+	color: var(--lc-lavender) !important;
+	font-family: var(--lc-font) !important;
+	letter-spacing: .06em;
+	margin: 4px 0;
+	padding: 0 10px;
+}
+.BasicUI .HeaderBrowser svg { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+
+/* Buttons and drop-downs are caps: lavender with black labels, gold under focus. */
+.BasicUI .DialogButton {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 16px 16px 0 !important;
+	border: 0 !important;
+}
+.BasicUI .DialogButton :is(div, span, svg) { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+.BasicUI .DialogButton.gpfocus, .BasicUI .DialogButton:hover { background: var(--lc-gold) !important; outline: 3px solid var(--lc-ink); outline-offset: 2px; }
+.BasicUI .DialogButton:disabled, .BasicUI .DialogButton.Disabled { background: var(--lc-surface) !important; color: var(--lc-disabled) !important; }
+/* Toggles: a black track outlined in lavender with an ink block; on = gold track, black block. */
+.BasicUI .ToggleRail { background: var(--lc-black) !important; border: 2px solid var(--lc-lavender) !important; border-radius: 0 !important; box-sizing: border-box; }
+.BasicUI .Toggle.On .ToggleRail { background: var(--lc-gold) !important; border-color: var(--lc-gold) !important; }
+.BasicUI .ToggleSwitch { background: var(--lc-ink) !important; border-radius: 0 !important; }
+.BasicUI .Toggle.On .ToggleSwitch { background: var(--lc-black) !important; }
+.BasicUI .Toggle:is(.gpfocus, :hover) { box-shadow: none !important; }
+.BasicUI .Toggle:is(.gpfocus, :hover) .ToggleRail { outline: 3px solid var(--lc-gold) !important; outline-offset: 3px; }
+/* Sliders: gold fill on a surface track, an ink block for the knob, a gold ring under focus. */
+.BasicUI .SliderTrack { border-radius: 0 !important; }
+.BasicUI .SliderHandle { border-radius: 0 !important; background: var(--lc-ink) !important; }
+.BasicUI .gpfocus .SliderHandle, .BasicUI .SliderControl.gpfocus .SliderHandle { outline: 3px solid var(--lc-gold) !important; outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ context menus (Power, Options)
+ * A black panel on a lavender spine with a top arm; the title a gold label; rows LCARS type,
+ * gold fill under focus; destructive rows coral; separators black slices. */
+.BasicUIContextMenu .BasicContextMenuContainer,
+.BasicUIContextMenu .contextMenuContents {
+	background: var(--lc-black) !important;
+	border-radius: 0 !important;
+}
+.BasicUIContextMenu .BasicContextMenuContainer {
+	box-shadow: inset 12px 0 0 var(--lc-lavender), inset 0 6px 0 var(--lc-lavender) !important;
+	border-radius: 24px 0 0 0 !important;
+	padding: 12px 0 8px 18px !important;
+}
+.BasicUIContextMenu .BasicContextMenuHeader {
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 26px !important;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	text-align: left !important;
+	padding: 0 0 4px 30px !important;
+}
+.BasicUIContextMenu .contextMenuItem {
+	background: var(--lc-black) !important;
+	color: var(--lc-ink) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 20px !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	border-radius: 0 !important;
+	animation: none !important;
+}
+.BasicUIContextMenu .contextMenuItem.Destructive { color: var(--lc-coral) !important; }
+.BasicUIContextMenu .contextMenuItem:is(.gpfocus, .Focused, :hover) {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+	box-shadow: inset 8px 0 0 var(--lc-ink) !important;
+}
+.BasicUIContextMenu .contextMenuContents > :not(.contextMenuItem) { background: var(--lc-black) !important; border: 0 !important; height: 6px; }
+
+/* ------------------------------------------------------------------ Steam menu (side menu window)
+ * A full-height department bank: a lavender head block named STEAM, the entries as coloured
+ * segments with real ordinal codes, a peach foot block; focus gold with an ink bar. */
+.BasicUI.Container.Open > .Menu {
+	background: var(--lc-black) !important;
+	display: flex !important;
+	flex-direction: column;
+	gap: var(--lc-slice);
+	counter-reset: lc-menu;
+	padding: 0 6px 0 0 !important;
+	box-sizing: border-box;
+}
+.BasicUI.Container.Open > .Menu::before,
+.BasicUI.Container.Open > .Menu::after { content: ''; flex: 1 1 0; min-height: 20px; }
+.BasicUI.Container.Open > .Menu::before {
+	content: 'STEAM';
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	padding: 0 14px 6px;
+	background: var(--lc-lavender);
+	border-radius: 0 0 0 0;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: .1em;
+}
+.BasicUI.Container.Open > .Menu::after { background: var(--lc-peach); }
+.BasicUI.Container.Open > .Menu > .ItemOuter { counter-increment: lc-menu; flex: 0 0 auto; width: auto !important; max-width: 100%; overflow: hidden; }
+.BasicUI.Container.Open > .Menu > .ItemOuter > .Item { width: 100% !important; margin: 0 !important; }
+.BasicUI.Container.Open > .Menu .Item {
+	--lc-seg: var(--lc-peach);
+	position: relative;
+	min-height: 48px;
+	background: var(--lc-seg) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	animation: none !important;
+	justify-content: flex-end;
+	padding: 0 16px !important;
+}
+.BasicUI.Container.Open > .Menu > .ItemOuter:nth-child(5n+2) .Item { --lc-seg: var(--lc-lavender); }
+.BasicUI.Container.Open > .Menu > .ItemOuter:nth-child(5n+3) .Item { --lc-seg: var(--lc-lilac); }
+.BasicUI.Container.Open > .Menu > .ItemOuter:nth-child(5n+4) .Item { --lc-seg: var(--lc-steel); }
+.BasicUI.Container.Open > .Menu > .ItemOuter:nth-child(5n+5) .Item { --lc-seg: var(--lc-coral); }
+.BasicUI.Container.Open > .Menu .Item::before {
+	content: counter(lc-menu, decimal-leading-zero);
+	position: absolute;
+	top: 5px;
+	left: 22px;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 13px;
+	opacity: .65;
+}
+.BasicUI.Container.Open > .Menu .Item:is(.gpfocus, :hover) { --lc-seg: var(--lc-gold) !important; box-shadow: inset 10px 0 0 var(--lc-ink) !important; }
+.BasicUI.Container.Open > .Menu .ItemIcon { display: none !important; }
+.BasicUI.Container.Open > .Menu .Item { display: flex !important; align-items: flex-end; padding: 0 20px 6px 16px !important; box-sizing: border-box; }
+.BasicUI.Container.Open > .Menu .ItemLabel { margin: 0 0 0 auto !important; padding: 0 !important; min-width: 0; max-width: 100%; }
+.BasicUI.Container.Open > .Menu .ItemLabel :is(.Container, .Content) {
+	color: var(--lc-black) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 22px !important;
+	font-weight: 600;
+	letter-spacing: .06em !important;
+	text-transform: uppercase;
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ Quick Access (side menu window)
+ * The tab icons are a bank column (coloured blocks, selected gold); the content is a black well
+ * under a title rail. */
+.BasicUI .QuickAccessMenu { background: var(--lc-black) !important; }
+.BasicUI .QuickAccessMenu .TabList { background: var(--lc-black) !important; gap: var(--lc-slice); display: flex; flex-direction: column; }
+.BasicUI .QuickAccessMenu .TabList .Tab {
+	--lc-seg: var(--lc-lavender);
+	background: var(--lc-seg) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	margin: 0 !important;
+	animation: none !important;
+}
+.BasicUI .QuickAccessMenu .TabList .Tab:nth-child(4n+2) { --lc-seg: var(--lc-lilac); }
+.BasicUI .QuickAccessMenu .TabList .Tab:nth-child(4n+3) { --lc-seg: var(--lc-steel); }
+.BasicUI .QuickAccessMenu .TabList .Tab:nth-child(4n+4) { --lc-seg: var(--lc-peach); }
+.BasicUI .QuickAccessMenu .TabList .Tab.Selected { --lc-seg: var(--lc-gold); }
+.BasicUI .QuickAccessMenu .TabList .Tab.gpfocus { --lc-seg: var(--lc-ink); outline: 4px solid var(--lc-gold); outline-offset: -4px; }
+.BasicUI .QuickAccessMenu .TabList .Tab svg,
+.BasicUI .QuickAccessMenu .TabList .Tab :is(path, circle, rect):not([fill="none"]) { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+.BasicUI .QuickAccessMenu .ContentTransition > .Title {
+	background: var(--lc-black) !important;
+	color: var(--lc-gold) !important;
+	font-size: 26px !important;
+	letter-spacing: .1em;
+	box-shadow: inset 0 -5px 0 var(--lc-lavender) !important;
+}
+.BasicUI .QuickAccessMenu .ContentTransition > .Title { line-height: 1.25 !important; padding-top: 8px !important; padding-bottom: 8px !important; overflow: visible !important; }
+.BasicUI .QuickAccessMenu .TabGroupPanel { background: var(--lc-black) !important; }
+/* Section labels inside the panel and the friends list: peach LCARS labels. */
+.BasicUI .QuickAccessMenu .PanelSectionTitle,
+.BasicUI .QuickAccessMenu .PanelSectionTitle .Text,
+.BasicUI .friendlist .TabPanelHeader {
+	color: var(--lc-peach) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 18px !important;
+	font-weight: 500 !important;
+	letter-spacing: .1em !important;
+	text-transform: uppercase !important;
+}
+/* Friends: rows are flat (no lift shadow); focus is the gold fill Steam's keyframes now give. */
+.BasicUI :is(.friend, .ChatRoomListGroupItem) { box-shadow: none !important; }

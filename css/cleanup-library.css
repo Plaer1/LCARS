@@ -97,3 +97,11 @@
 
 /* The filter button's holder turns Steam grey while the pane is open. */
 .vCCmYvn9yQ_V8CpKupllU { background: transparent !important; }
+
+/* Steam Deck compatibility marks on capsules, dossiers and download rows (round 10 hovermap):
+ * Steam green / yellow / grey and a white Deck logo. The category stays readable by role:
+ * verified gold, playable peach, unknown and unsupported dim. The icons fill with currentColor. */
+.SteamDeckCompatLogo path { fill: var(--lc-ink) !important; }
+.kEODDe6M5cuHWuPlcQexX { color: var(--lc-gold) !important; }        /* SteamDeckCompatVerified */
+.mPD42Bwx3VAs0qw9wubf2 { color: var(--lc-peach) !important; }       /* SteamDeckCompatPlayable */
+.xBqU_GerRwzHIs8N9ratU, ._2LAaxz6RtHXrJJj9NzCNL4 { color: var(--lc-disabled) !important; } /* Unknown, Unsupported */

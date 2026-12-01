@@ -10,7 +10,6 @@ import { host } from './data.js';
 const KEY = '__lcarsV2UrlBarV1';
 const BAR = '.UkR3sY319PuaUNuUWks2K';
 
-const hash = s => { let h = 5381; for (const ch of s) h = (Math.imul(h, 33) ^ ch.charCodeAt(0)) >>> 0; return h; };
 
 function frameText(title, url) {
 	let u = null;
@@ -24,7 +23,9 @@ function frameText(title, url) {
 		.trim();
 	if (!name) name = /steamcommunity/.test(u?.host || '') ? 'Community' : app ? 'Store' : 'Store front';
 	if (name.length > 26) name = name.slice(0, 25).trimEnd() + '…';
-	return { name, id: app ? app[1] : String(hash(u?.pathname || '/') % 10000).padStart(4, '0') };
+	// Real numbers only (user rule): the page's own Steam ID from the address, else none.
+	const real = app || /\/(?:sub|bundle|profiles|gid)\/(\d+)/.exec(u?.pathname || '') || /[?&]id=(\d+)/.exec(u?.search || '');
+	return { name, id: real ? real[1] : '' };
 }
 
 export function install() {

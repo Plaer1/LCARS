@@ -1,17 +1,19 @@
-/* LCARSv2 palette preset: LCARS alternate.
- * Source hexes: trekcolors R package (leonawicz), lcars palettes; slot
- * mapping and contrast lifts are LCARSv2's (black text on fills stays
- * legible). Only slots change; geometry and fonts stay the design doc's. */
+/* LCARSv2 palette preset: TNG lore (2369).
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): TNG (165 screen panels), the lore-sampled set: #ff9900 titles, #ffcc99, #9999ff, #cc6666, #cc99cc, #6688cc, dim mauve.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
 
 /* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
 :root:root {
 	--lc-palette-jingle: "local:2"; /* the cover of this era (js/boot.js) */
-	--lc-gold: #ff9c00;
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
+	--lc-gold: #ff9900;
 	--lc-peach: #ffcc99;
-	--lc-lavender: #9c9cff;
-	--lc-coral: #cd6363;
+	--lc-lavender: #9999ff;
+	--lc-coral: #cc6666;
 	--lc-lilac: #cc99cc;
-	--lc-steel: #646dcc;
-	--lc-surface: #1c1a2a;
-	--lc-disabled: #706c85;
+	--lc-steel: #6688cc;
+	--lc-surface: #221c2e;
+	--lc-disabled: #88728c;
 }

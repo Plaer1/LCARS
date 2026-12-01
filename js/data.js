@@ -1,6 +1,7 @@
 // LCARSv2 data access: thin, defensive readers over Steam's own stores
 // (they live on the SharedJSContext window, i.e. window.opener) plus the
 // formatters the console uses. Everything shown is real library data.
+import { reduced } from './a11y.js';
 
 export const host = () => window.opener || window;
 
@@ -207,7 +208,7 @@ export function clockParts(now = new Date()) {
 // Count a number up into an element (once), for readouts.
 export function countUp(el, to, { decimals = 0, ms = 650, suffix = '' } = {}) {
 	if (!el) return;
-	const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+	const reduce = reduced();
 	const fmt = v => (decimals ? v.toFixed(decimals) : Math.round(v).toLocaleString()) + suffix;
 	if (reduce || !Number.isFinite(to)) { el.textContent = Number.isFinite(to) ? fmt(to) : String(to); return; }
 	const t0 = performance.now();

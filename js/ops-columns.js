@@ -3,6 +3,7 @@
 // Everything goes through ops-api.js (registry, prefs, hooks) and the
 // register's own markup; ops.js is never edited.
 
+import { reduced } from './a11y.js';
 import { dateCode, hours, tagName, year } from './data.js';
 import { esc } from './ops.js';
 import { columnTemplate, columnTrack, on, prefs, registry, visibleColumns } from './ops-api.js';
@@ -25,7 +26,7 @@ let cancelDrag = null;  // ends an active header or chooser drag
 let lastEnd = 0;        // performance.now() when the last drag or resize ended
 let iconsOn = true;
 
-const reduce = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const reduce = reduced;
 const ops = () => window[OPS]?.api || null;
 const rootOf = () => ops()?.root || null;
 const dirNow = () => ops()?.state?.dir || -1;
@@ -398,6 +399,13 @@ function onHeadDbl(e) {
 }
 
 // Alt+Left/Right moves the focused header one place; focus follows the column.
+// Full Ops has no register menu (its ☰ mounts only in the sidebar layout), so the column
+// chooser opens from the header row: right-click, or the Menu key / Shift+F10 on a header.
+function onHeadMenu(e) {
+	e.preventDefault();
+	openColumnChooser(e.target.closest('[data-col]') || bound);
+}
+
 function onHeadKey(e) {
 	if (!e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
 	const btn = e.target.closest('[data-col]');
@@ -431,6 +439,8 @@ function bindHead(head) {
 	head.addEventListener('click', onHeadClick, true);
 	head.addEventListener('dblclick', onHeadDbl);
 	head.addEventListener('keydown', onHeadKey);
+	head.addEventListener('contextmenu', onHeadMenu);
+	head.title = 'Right-click for columns';
 	boundRoot?.addEventListener('error', onImgError, true);
 	boundScroll?.addEventListener('scroll', syncHeadScroll, { passive: true });
 	syncHeadScroll();
@@ -446,6 +456,8 @@ function unbindHead() {
 	bound.removeEventListener('click', onHeadClick, true);
 	bound.removeEventListener('dblclick', onHeadDbl);
 	bound.removeEventListener('keydown', onHeadKey);
+	bound.removeEventListener('contextmenu', onHeadMenu);
+	bound.removeAttribute('title');
 	boundRoot?.removeEventListener('error', onImgError, true);
 	boundScroll?.removeEventListener('scroll', syncHeadScroll);
 	bound = null;

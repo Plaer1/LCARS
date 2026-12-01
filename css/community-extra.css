@@ -1,0 +1,1122 @@
+/* LCARSv2 round 7: community pages that had no sheet of their own (friend activity,
+ * badges, the user media pages) and the pieces every community page shares: Steam's
+ * legacy buttons and the online status colour. Page sheets that style a button in
+ * their own place (discussions, workshop, reviews) are more specific and still win. */
+
+/* ------------------------------------------------------------ buttons */
+
+/* Steam's gradient buttons as flat command caps. Green (a page's main command) is gold,
+ * blue is lavender, grey is a surface block with ink. Hover lights every one gold. */
+:is(.btn_green_white_innerfade, .btn_darkblue_white_innerfade, .btn_blue_white_innerfade, .btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black_white_innerfade, .btnv6_blue_hoverfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui),
+:is(.btn_green_white_innerfade, .btn_darkblue_white_innerfade, .btn_blue_white_innerfade, .btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black_white_innerfade, .btnv6_blue_hoverfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui) > span {
+	background: var(--lc-surface) !important;
+	background-image: none !important;
+	color: var(--lc-ink) !important;
+	border: 0 !important;
+	border-radius: 999px !important; /* free-standing commands are full pills */
+	box-shadow: none !important;
+	text-shadow: none !important;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+:is(.btn_green_white_innerfade, .btn_green_steamui), :is(.btn_green_white_innerfade, .btn_green_steamui) > span { background: var(--lc-gold) !important; color: var(--lc-black) !important; font-weight: 600; }
+:is(.btn_darkblue_white_innerfade, .btn_blue_white_innerfade, .btnv6_blue_hoverfade, .btn_blue_steamui), :is(.btn_darkblue_white_innerfade, .btn_blue_white_innerfade, .btnv6_blue_hoverfade, .btn_blue_steamui) > span { background: var(--lc-lavender) !important; color: var(--lc-black) !important; font-weight: 600; }
+:is(.btn_green_white_innerfade, .btn_darkblue_white_innerfade, .btn_blue_white_innerfade, .btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black_white_innerfade, .btnv6_blue_hoverfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui):not(.btn_disabled):hover,
+:is(.btn_green_white_innerfade, .btn_darkblue_white_innerfade, .btn_blue_white_innerfade, .btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black_white_innerfade, .btnv6_blue_hoverfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui):not(.btn_disabled):hover > span {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+}
+.btn_disabled, .btn_disabled > span { opacity: .5; }
+
+/* Keyboard focus rings are gold on every community page (round 11: Steam's React controls
+ * draw a 2 px white ring). Colour only; each control keeps its own ring width and offset. */
+:focus-visible { outline-color: var(--lc-gold) !important; }
+
+/* ------------------------------------------------------- tab banks */
+
+/* Every community tab row (hub sections, a user's media, groups, the discussions index) is
+ * one bank: joined segments with 5 px black slices, a small panel code top left, the label
+ * black and low right, half-pill ends. Segments cycle lavender, lilac, steel; the current
+ * one is gold with a gold bar under a black slice, pointing into the panel below. */
+:is(.apphub_sectionTabs, .sharedfiles_tabs_ctn .sectionTabs, .group_tabs, .discussions_header) {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: var(--lc-slice);
+	align-items: stretch;
+	padding-bottom: 10px !important;
+	background: none !important;
+	border: 0 !important;
+	counter-reset: lc-tab;
+}
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab) {
+	--tab: var(--lc-lavender);
+	counter-increment: lc-tab;
+	position: relative;
+	box-sizing: border-box;
+	display: flex !important;
+	align-items: flex-end;
+	justify-content: flex-end;
+	gap: .4em;
+	float: none !important;
+	height: auto !important;
+	flex: 1 1 auto;
+	min-height: 40px;
+	margin: 0 !important;
+	padding: 15px 10px 4px 14px !important;
+	background: var(--tab) !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	color: var(--lc-black) !important;
+	font: 600 15px/1 var(--lc-font) !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase;
+	text-decoration: none !important;
+	white-space: nowrap;
+}
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab) :is(span, *) {
+	color: var(--lc-black) !important;
+	background: none !important;
+	font: inherit !important;
+	letter-spacing: inherit !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab)::before {
+	content: counter(lc-tab, decimal-leading-zero);
+	position: absolute;
+	top: 3px;
+	left: 10px;
+	font: 600 9px/1 var(--lc-font);
+	letter-spacing: .1em;
+	opacity: .75;
+}
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab):nth-child(3n+2) { --tab: var(--lc-lilac); }
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab):nth-child(3n) { --tab: var(--lc-steel); }
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab):first-child { border-radius: 20px 0 0 20px !important; padding-left: 24px !important; }
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab):first-child::before { left: 20px; }
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab):last-child { border-radius: 0 20px 20px 0 !important; padding-right: 22px !important; }
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab):hover { --tab: var(--lc-ink); }
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab).active { --tab: var(--lc-gold); }
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab).active::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -9px;
+	height: 4px;
+	background: var(--lc-gold);
+	border-radius: inherit;
+}
+.group_tabs .group_tab.active { border-bottom: 0 !important; }
+/* A count inside a tab label (Comments 29) keeps a space from its word. */
+:is(.apphub_sectionTab, .sharedfiles_tabs_ctn .sectionTab, .group_tabs .group_tab, .discussions_header .group_tab) span span { margin-left: .4em !important; }
+
+/* ---------------------------------------------------------- paging */
+
+/* Page steps: previous is a left half-pill, next a right one, numbers small blocks. */
+:is(.profile_paging, .workshopBrowsePaging, .forum_paging, .commentthread_paging, .workshop_apps_paging_controls, .pagecontrols) .pagebtn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 22px !important;
+	min-width: 34px;
+	border-radius: 0 !important;
+}
+:is(.profile_paging, .workshopBrowsePaging) .pagebtn:not(.disabled) { background: var(--lc-lavender) !important; color: var(--lc-black) !important; }
+:is(.profile_paging, .workshopBrowsePaging) .pagebtn.disabled { color: var(--lc-disabled) !important; }
+:is(.profile_paging, .workshopBrowsePaging) :is(.pageLinks, .workshopBrowsePagingControls) { display: flex !important; align-items: center; gap: var(--lc-slice); white-space: nowrap; }
+:is(.profile_paging, .workshopBrowsePaging, .forum_paging, .commentthread_paging, .workshop_apps_paging_controls, .pagecontrols) .pagebtn:first-child { border-radius: 999px 0 0 999px !important; }
+:is(.profile_paging, .workshopBrowsePaging, .forum_paging, .commentthread_paging, .workshop_apps_paging_controls, .pagecontrols) .pagebtn:last-child { border-radius: 0 999px 999px 0 !important; }
+
+/* Comment paging outside the discussion pages (an announcement's comments in Friend Activity,
+ * group announcements): Steam's slate band and slate words. The current page is gold. */
+.forum_paging { background: var(--lc-black) !important; box-shadow: inset 0 -2px 0 var(--lc-surface); color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .06em; }
+.forum_paging_summary { color: var(--lc-lavender) !important; }
+.forum_paging .commentthread_pagelink { color: var(--lc-lavender) !important; }
+.forum_paging .commentthread_pagelink:hover { color: var(--lc-gold) !important; }
+.forum_paging .commentthread_pagelink.active { color: var(--lc-gold) !important; text-decoration: none !important; }
+
+/* ------------------------------------------------------- online state */
+
+/* Online is peach, as in the Friends list and the profile header; in-game keeps Steam's colour. */
+.persona.online:not(.playerAvatar),
+.friendBlock.online .friendBlockContent,
+.friendBlock.online .friendBlockContent * { color: var(--lc-peach) !important; }
+.playerAvatar.online { background: var(--lc-peach) !important; }
+/* Friends page (round 11): an online friend's avatar edge was Steam's cyan. */
+:is(.player_avatar, .friend_block_link_overlay).online { border-color: var(--lc-peach) !important; }
+
+/* ---------------------------------------------------- friend activity */
+
+/* The page title interrupts a lavender rail that runs to the settings links. */
+#blotter_page .blotter_page_title { display: flex !important; align-items: center; gap: 14px; }
+#blotter_page .blotter_page_title > * { order: 2; float: none !important; }
+#blotter_page .blotter_page_title > h1 { order: 0; flex: none; margin: 0 !important; color: var(--lc-gold) !important; font-size: 28px !important; text-transform: uppercase; letter-spacing: .06em; }
+#blotter_page .blotter_page_title::after { content: ''; order: 1; flex: 1 1 30px; height: 14px; background: var(--lc-lavender); border-radius: 0 7px 7px 0; }
+/* Each day of activity is a log: its first entry carries a peach stamp bar on top. */
+#blotter_page .blotter_day { padding-top: 6px; box-shadow: inset 0 4px 0 var(--lc-peach); margin-bottom: 18px; }
+#blotter_page .blotter_page_title a { color: var(--lc-lavender) !important; text-transform: uppercase; }
+
+/* Each event is a log entry: a black plate with a lilac lead, its author row on a rule. */
+#blotter_page .blotter_block {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 6px 0 0 var(--lc-lilac) !important;
+	padding-left: 6px;
+}
+#blotter_page .blotter_author_block { background: none !important; box-shadow: inset 0 -2px 0 var(--lc-surface); }
+#blotter_page .blotter_screenshot_image, #blotter_page .blotter_comment_thread { background: none !important; border-color: var(--lc-surface) !important; }
+#blotter_page .blotter_screenshot_title, #blotter_page .blotter_screenshot_title a { color: var(--lc-lavender) !important; }
+#blotter_page .blotter_gamepurchase_details, #blotter_page .blotter_rollup_avatars { color: var(--lc-peach) !important; }
+#blotter_page .blotter_appselect {
+	background: var(--lc-surface) !important;
+	background-image: none !important;
+	color: var(--lc-ink) !important;
+	border-radius: 0 !important;
+	text-transform: uppercase;
+}
+
+/* Right column: a bank of blocks with lavender leads. */
+#friendactivity_right_column .friends_link_block,
+#friendactivity_right_column .friends_add_block,
+#friendactivity_right_column .profile_link_block,
+#friendactivity_right_column .blotter_eventsblock {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 6px 0 0 var(--lc-lavender);
+}
+#friendactivity_right_column .profile_link_block_text_friends { color: var(--lc-peach) !important; }
+/* Round 11 (hovermap): the View Friends List block's words turned white under the pointer;
+ * comment numbers (#1 ...) outside the discussion pages were slate. */
+#friendactivity_right_column .friends_link_block:hover .profile_button_text { color: var(--lc-gold) !important; }
+.blotter_playerAvatarSmall.online { background: var(--lc-peach) !important; } /* its hover was light Steam blue */
+.blotter_appselect_activeoption:hover { color: var(--lc-gold) !important; }
+.forum_comment_permlink a { color: var(--lc-peach) !important; }
+/* Hub news cards: the title white, a link's [domain] note grey. Discussion lists: the award
+ * count grey-blue, and in a topic's hover card the rows grey and the award chips a 5 % white wash. */
+.apphub_CardContentNewsTitle { color: var(--lc-ink) !important; }
+.bb_link_host { color: var(--lc-disabled) !important; }
+.forum_topic_award_count { color: var(--lc-lavender) !important; }
+.topic_hover_row { color: var(--lc-lavender) !important; }
+.community_award_ctn_hover .community_award { background-color: var(--lc-surface) !important; }
+.badge_info_title { color: var(--lc-ink) !important; }
+#friendactivity_right_column .profile_options_divider { background: var(--lc-surface) !important; }
+#friendactivity_right_column .profile_add_friends_title,
+#friendactivity_right_column .profile_friends_ingame,
+#friendactivity_right_column .blotter_eventsblock_title { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .06em; }
+.profileFriendSearchBox, #headerSearch.friend_activity_header_search {
+	background: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+}
+
+/* ------------------------------------------------------------- badges */
+
+.profile_xp_block {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	background-image: none !important;
+	border: 0 !important;
+	box-shadow: inset 8px 0 0 var(--lc-peach);
+}
+.profile_xp_block_xp, .profile_xp_block_remaining { color: var(--lc-peach) !important; text-transform: uppercase; }
+/* The XP bar is a segmented gauge: 10 px cells with 3 px black slices, lit gold from the left. */
+.profile_xp_block_remaining_bar {
+	height: 14px !important;
+	background: var(--lc-surface) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	-webkit-mask: repeating-linear-gradient(to right, black 0 10px, transparent 10px 13px);
+	mask: repeating-linear-gradient(to right, black 0 10px, transparent 10px 13px);
+}
+.profile_xp_block_remaining_bar_progress { height: 100% !important; }
+/* The level is a big gold numeral, not Steam's ring. */
+.profile_xp_block_level { display: flex !important; align-items: center; gap: 12px; color: var(--lc-peach) !important; font-size: 16px !important; letter-spacing: .14em; text-transform: uppercase; }
+.profile_xp_block_level .friendPlayerLevel { width: auto !important; height: auto !important; margin: 0 !important; border: 0 !important; background: none !important; }
+.profile_xp_block_level .friendPlayerLevelNum { position: static !important; color: var(--lc-gold) !important; font: 500 44px/1 var(--lc-font) !important; }
+.profile_xp_block_remaining_bar_progress { background: var(--lc-gold) !important; background-image: none !important; border-radius: 0 !important; }
+.profile_badges_header_title { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .06em; }
+:is(.profile_paging, .workshopBrowsePaging) { background: none !important; color: var(--lc-lavender) !important; }
+:is(.profile_paging, .workshopBrowsePaging) :is(.pagebtn, .pagelink) { background: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 0 !important; }
+:is(.profile_paging, .workshopBrowsePaging) :is(.pagebtn, .pagelink):not(.disabled):hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+:is(.profile_paging, .workshopBrowsePaging) .page_current { color: var(--lc-gold) !important; }
+
+/* A badge row is a plate with a lavender lead; the gold lead marks the hovered row. */
+.badge_row, .badge_row_inner {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+}
+.badge_row { box-shadow: inset 6px 0 0 var(--lc-lavender); }
+.badge_row.is_link:hover { box-shadow: inset 6px 0 0 var(--lc-gold); }
+.badge_title { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.badge_title_rule { background: var(--lc-surface) !important; border: 0 !important; }
+.badge_title_stats, .badge_title_stats * { color: var(--lc-lavender) !important; }
+.badge_view_details, .progress_info_bold { color: var(--lc-peach) !important; }
+.badge_empty, .badge_current .badge_empty { border-color: var(--lc-surface) !important; border-radius: 0 !important; }
+.badge_progress_info { color: var(--lc-ink) !important; }
+.badge_detail_tasks { background-image: none !important; }
+
+/* ---------------------------------------------- user media (screenshots, artwork, videos) */
+
+.sharedfiles_usercontrols_label, .ScreenshotManagementLabel { color: var(--lc-peach) !important; text-transform: uppercase; }
+.sharedfiles_filterselect, .sharedfiles_filterselect_activeoption { color: var(--lc-lavender) !important; text-transform: uppercase; }
+q.ellipsis { color: var(--lc-lavender) !important; }
+/* Manage / Upload: Steam's light grey picture buttons. */
+.AdditionalSharedFilesControls { display: flex !important; gap: var(--lc-slice); align-items: center; }
+.AdditionalSharedFilesControls :is(a, button), .AdditionalSharedFilesControls a#ScreenshotManagementToggle, .AdditionalSharedFilesControls a#ScreenshotUploadLink {
+	display: inline-flex !important;
+	align-items: flex-end;
+	height: 28px !important;
+	box-sizing: border-box;
+	margin: 0 !important;
+	padding: 0 16px 4px !important;
+	background: var(--lc-lavender) !important;
+	background-image: none !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 999px 0 0 999px !important;
+	font: 600 14px/1 var(--lc-font) !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	text-decoration: none !important;
+}
+.AdditionalSharedFilesControls > :last-child :is(a, a#ScreenshotUploadLink), .AdditionalSharedFilesControls > :is(a, button):last-child { border-radius: 0 999px 999px 0 !important; background: var(--lc-peach) !important; }
+.AdditionalSharedFilesControls :is(a, button, a#ScreenshotManagementToggle, a#ScreenshotUploadLink):hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+#screenshot_upload_button { margin: 0 !important; }
+/* Empty states. Screenshots: Steam's grey how-to panel becomes a plate with a lavender lead.
+ * Artwork, videos, workshop items: the "no items" note sat 220 px down a 40 % black box; it
+ * is now a compact state message under the tabs. */
+#instructions_main_container { background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; box-shadow: inset 8px 0 0 var(--lc-lavender); }
+#instructions_main h2 { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; }
+#NoItemsContainer, #no_items.inventory_msg_ctn .inventory_msg_content {
+	padding: 28px 24px 28px 32px !important;
+	height: auto !important;
+	min-height: 0 !important;
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	box-shadow: inset 8px 0 0 var(--lc-peach);
+	color: var(--lc-lavender) !important;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+	text-align: left !important;
+}
+/* Its Upload Artwork command (a span; Steam's light grey) and the Manage button as caps. */
+#NoItemsContainer #ScreenshotUploadLink {
+	display: inline-flex;
+	align-items: flex-end;
+	height: 28px;
+	box-sizing: border-box;
+	margin-top: 10px;
+	padding: 0 16px 4px !important;
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	font: 600 14px/1 var(--lc-font) !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+/* Guides and workshop items: the same note (Steam's inventory message box, 200 px down). */
+#no_items.inventory_msg_ctn { height: auto !important; min-height: 0 !important; padding: 0 !important; }
+#no_items.inventory_msg_ctn .inventory_msg_content { font-size: 18px !important; }
+#NoItemsContainer #ScreenshotUploadLink:hover { background: var(--lc-peach) !important; }
+#ScreenshotManagementToggle { text-transform: uppercase; letter-spacing: .06em; }
+/* Narrow windows: Steam swaps the tab row for a select in a blue box; the tab bank already
+ * wraps, so the select is a second copy of the same tabs. */
+.responsive_tab_ctn, .responsive_tab_baseline { display: none !important; }
+
+/* Right column panels (Your Workshop, Browse): plates with a lavender lead. */
+.primary_panel_border, .primary_panel {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+}
+.primary_panel_border { box-shadow: inset 6px 0 0 var(--lc-lavender); }
+.rightSectionHolder { background: none !important; }
+.rightSectionTopTitle { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.rightbox_list_selection_background { background: var(--lc-surface) !important; box-shadow: inset 6px 0 0 var(--lc-gold); }
+.followStat_sm, .followStatName_sm { color: var(--lc-peach) !important; }
+
+/* ------------------------------------------------------ review list */
+
+/* A user's reviews: each review a plate with a lilac lead; PC specs a quiet well. */
+.review_box {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 6px 0 0 var(--lc-lilac) !important;
+}
+.review_box .header { color: var(--lc-lavender) !important; }
+.review_box .vote_header { background: none !important; }
+.review_box .vote_header .title, .review_box .vote_header .title a { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.review_box .hours, .review_box .posted { color: var(--lc-peach) !important; }
+.review_box .hr { background: var(--lc-surface) !important; }
+.reviewer_hardware_container {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	border: 0 !important;
+	box-shadow: inset 0 0 0 2px var(--lc-surface);
+}
+:is(.reviewer_hardware, .reviewer_hardware_container), :is(.reviewer_hardware, .reviewer_hardware_container) * { color: var(--lc-lavender) !important; }
+.early_access_review { background: none !important; color: var(--lc-peach) !important; border-color: var(--lc-peach) !important; border-radius: 0 !important; text-transform: uppercase; }
+.review_award_count { color: var(--lc-lavender) !important; }
+
+/* ------------------------------------------------ friends and groups (v6 pages) */
+
+.friends_nav { box-shadow: inset 8px 0 0 var(--lc-lavender); padding-left: 8px !important; border-radius: 0 0 0 0; }
+.friends_nav h4 { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .08em; }
+.friends_nav .icon_item.active { background: var(--lc-surface) !important; box-shadow: inset 6px 0 0 var(--lc-gold); }
+.friends_nav .icon_item:hover { background: var(--lc-surface) !important; }
+.friends_nav .count { color: var(--lc-peach) !important; }
+
+/* Title bar: gold caps on black, a lavender base rail, as the profile's section titles. */
+.title_bar {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	box-shadow: inset 0 -4px 0 var(--lc-lavender);
+	color: var(--lc-gold) !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+.title_bar :is(.title, .friends_count, .friends_limit) { color: var(--lc-gold) !important; }
+.manage_friends_panel { background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; background-image: none !important; box-shadow: inset 6px 0 0 var(--lc-lavender); }
+.state_block { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .08em; }
+.friends_search_text_box, .search_your_groups, .groups_search_text_box {
+	background-color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	color: var(--lc-ink) !important;
+}
+.friend_block_v2, .group_block {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	border-radius: 0 !important;
+}
+.friend_block_v2.online .friend_block_content, .friend_block_v2.online .friend_block_content > :not(.friend_small_text) { color: var(--lc-peach) !important; }
+.friend_block_v2:hover, .group_block:hover { background: var(--lc-surface) !important; }
+
+/* ------------------------------------------------------------ group page */
+
+/* Group header: the group name in gold caps on a black plate, STEAM GROUP a peach half-pill
+ * label above it, Steam's blue rules under the tabs and section heads become rails. */
+.grouppage_header_label { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 999px 0 0 999px; font-weight: 600 !important; letter-spacing: .12em; text-transform: uppercase; }
+.grouppage_header_name { background: var(--lc-black) !important; color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; box-shadow: inset 6px 0 0 var(--lc-peach); }
+.grouppage_header_name .grouppage_header_abbrev { color: var(--lc-lavender) !important; }
+.grouppage_header :is(.responsive_hidden, .group_tabs) { border-bottom: 0 !important; }
+.group_tabs ~ .responsive_hidden, .grouppage_header .responsive_hidden { border-bottom-color: transparent !important; }
+.group_content_rule { background: var(--lc-lavender) !important; height: 4px !important; border-radius: 2px; }
+/* Round 10: the header's member-avatar collage under Steam's blue-slate tint (a faded art
+ * layer) goes, so the header is black; the sections' slate fade pictures and the right
+ * boxes' grey wash go too. */
+.grouppage_member_tiles :is(.member_tile_row, .grouppage_membertiles_overlay) { display: none !important; }
+.group_content { background-image: none !important; background-color: transparent !important; }
+.rightbox { background-image: none !important; }
+.group_overview_announcement_readmore { border-color: var(--lc-surface) !important; }
+.readmore_link, .group_overview_announcement_readmore a { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .06em; }
+.group_summary h1, .group_summary .formatted_group_summary h1 { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.commentthread_subscribe_checkbox { border-color: var(--lc-lavender) !important; }
+.group_content_header, .group_content_header * { color: var(--lc-peach) !important; text-transform: uppercase; }
+.group_content_header_viewmore a { color: var(--lc-lavender) !important; }
+.forum_topic_name { color: var(--lc-lavender) !important; }
+.forum_topic_op, .forum_topic_lastpost { color: var(--lc-peach) !important; }
+/* Member counts: online peach (as everywhere), in-game keeps Steam's colour. */
+.membercount.online :is(.count, .label) { color: var(--lc-peach) !important; }
+.membercount.members :is(.count, .label) { color: var(--lc-lavender) !important; }
+.rightbox .rule { background: var(--lc-surface) !important; }
+.joinchat_bg {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	background-image: none !important;
+	border-radius: 0 !important;
+	box-shadow: inset 6px 0 0 var(--lc-lavender);
+}
+.joinchat_membercount, .joinchat_membercount * { color: var(--lc-peach) !important; background: none !important; }
+.joinchat_button { background: var(--lc-lavender) !important; color: var(--lc-black) !important; text-transform: uppercase; font-weight: 600; }
+.joinchat_button:hover { background: var(--lc-gold) !important; }
+
+/* --------------------------------------------------- workshop item page */
+
+.workshop_item_header { background: none !important; background-image: none !important; }
+/* Workshop hub header: Steam's piston artwork goes; the hub title rail carries the header. */
+.apphub_HeaderTop.workshop, .apphub_WorkshopPiston { background-image: none !important; }
+/* Item commands (rate, award, favourite, share, collect, report): one row of pills. */
+.general_btn {
+	background-color: var(--lc-surface) !important; /* the rate and report glyphs are its background pictures */
+	color: var(--lc-ink) !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	box-shadow: none !important;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+.general_btn > span { background: none !important; border-radius: inherit !important; }
+.general_btn:hover, .general_btn.toggled { background-color: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.general_btn:hover img, .general_btn.toggled img { filter: brightness(0); }
+/* Subscribe box: a record plate with a peach lead. */
+.game_area_purchase_game { background: var(--lc-black) !important; border: 0 !important; box-shadow: inset 8px 0 0 var(--lc-peach), inset 0 0 0 2px var(--lc-surface) !important; border-radius: 0 !important; }
+.game_area_purchase_game h1, .game_area_purchase_game h1 * { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .04em; }
+.game_area_purchase_game .subscribeText > :not(.btn_green_white_innerfade, .subscribeOption) { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .08em; }
+.game_area_purchase_game .btn_green_white_innerfade, .game_area_purchase_game .btn_green_white_innerfade * { color: var(--lc-black) !important; }
+/* Stats table: counts as gold numerals, labels lavender. */
+.stats_table td:first-child, .detailsStatNumChangeNotes { color: var(--lc-gold) !important; font-variant-numeric: tabular-nums; }
+.stats_table td:last-child { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .06em; }
+.detailsStatNumChangeNotes a, .detailsStatNumChangeNotes { color: var(--lc-lavender) !important; }
+.dotted_hr_uri { background-image: none !important; border-top: 2px solid var(--lc-surface); height: 0 !important; }
+/* Steam's green rating stars (pictures): five blocks lit gold from the left, as on guide cards. */
+img[src*="-star_large"], img[src*="-star.png"], img[src*="not-yet_large"] {
+	--pips: 0;
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='16'/%3E");
+	width: 88px !important;
+	height: 16px !important;
+	background: linear-gradient(to right, var(--lc-gold) 0 calc(var(--pips) * 18px), var(--lc-surface) 0);
+	-webkit-mask: repeating-linear-gradient(to right, black 0 15px, transparent 15px 18px);
+	mask: repeating-linear-gradient(to right, black 0 15px, transparent 15px 18px);
+}
+img[src*="1-star"] { --pips: 1; }
+img[src*="2-star"] { --pips: 2; }
+img[src*="3-star"] { --pips: 3; }
+img[src*="4-star"] { --pips: 4; }
+img[src*="5-star"] { --pips: 5; }
+.workshop_item_header .vertical_divider { background: var(--lc-surface) !important; }
+.workshopTagsTitle, .detailsStatLeft { color: var(--lc-peach) !important; text-transform: uppercase; }
+.detailsStatRight { color: var(--lc-ink) !important; }
+.detailBox.altFooter { background-image: none !important; }
+.detailBox { background-image: none !important; } /* round 10: Steam's slate top fade picture behind an item's comments */
+/* Guide pages (round 11): the title block was a 20 % Steam-blue plate, the command row below
+ * it (which also sticks to the top while scrolling) slate, the side panels a grey wash. */
+.guideTop { background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; box-shadow: inset 8px 0 0 var(--lc-lilac); }
+#ItemControls.workshopItemControls { background: var(--lc-black) !important; box-shadow: inset 0 -2px 0 var(--lc-surface); }
+#rightContents .panel { background-image: none !important; }
+/* Broadcast watch page (round 11, React): chat lines on Steam's grey and the other-events
+ * cards on a grey radial wash. Steam's named classes, not hashed ones. */
+.ChatEntry { background-color: var(--lc-surface) !important; }
+.OtherEvents_EventCtn { background-image: none !important; background-color: var(--lc-black) !important; box-shadow: inset 6px 0 0 var(--lc-lavender); }
+.workshopItemDescriptionTitle { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .06em; }
+.friendBlock { background-color: transparent !important; }
+.game_area_purchase_game { border-color: var(--lc-surface) !important; }
+.commentsTab {
+	background: var(--lc-surface) !important;
+	background-image: none !important;
+	color: var(--lc-ink) !important;
+	border-radius: 0 !important;
+	text-transform: uppercase;
+}
+.commentsTab.active { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+/* Forum topic lists (discussions, group overview): PINNED was Steam green. */
+.forum_topic_label.sticky_label { color: var(--lc-gold) !important; }
+/* Hub: the (?) beside Most Popular, and bold or underlined words in news cards, were Steam blue. */
+.apphub_MostPopularLink { color: var(--lc-lavender) !important; }
+.apphub_CardContentNewsDesc :is(b, u, strong) { color: var(--lc-gold) !important; }
+/* Thread search: Steam's blue picture button becomes a black glyph on a lavender block. */
+.discussionSearchTextSubmitImg {
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'/%3E");
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='black' stroke-width='2.5'%3E%3Ccircle cx='10' cy='10' r='5'/%3E%3Cpath d='M14 14l5 5'/%3E%3C/svg%3E") center / 70% no-repeat !important;
+	border-radius: 0 !important;
+}
+/* Steam draws the button square as the field's ::before: lavender, gold under the pointer. */
+.discussionSearchTextContainer::before { background: var(--lc-lavender) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.discussionSearchTextContainer:has(.discussionSearchTextSubmitImg:hover)::before { background: var(--lc-gold) !important; }
+
+/* The marked answer in a thread: a plate with a gold lead, the quote a quiet well. */
+.forumtopic_answer.answer_ctn {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 6px 0 0 var(--lc-gold);
+}
+/* No plate of their own: one would cover the gold lead. */
+.forumtopic_answer:is(.answer_header, .answer_body) { background: none !important; border: 0 !important; border-radius: 0 !important; }
+.forumtopic_answer.answer_header { color: var(--lc-gold) !important; box-shadow: inset 0 -2px 0 var(--lc-surface); }
+.forumtopic_answer.answer_quote { background: var(--lc-black) !important; border-color: var(--lc-surface) !important; color: var(--lc-ink) !important; }
+.forumtopic_answer a { color: var(--lc-lavender) !important; }
+.community_award_count { color: var(--lc-lavender) !important; }
+
+/* ------------------------------------------- React dialogs (Give an Award and others) */
+
+/* Steam's slate dialog becomes a black panel in a lavender elbow; its blue top bar goes. The
+ * inner parts carry hashed class names, so their text takes the panel's colours. */
+.FullModalOverlay .ModalPosition_TopBar { display: none !important; }
+.FullModalOverlay .DialogContent._DialogLayout {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	border: solid var(--lc-lavender) !important;
+	border-width: 10px 0 0 16px !important;
+	border-radius: 32px 0 0 0 !important;
+	box-shadow: none !important;
+	color: var(--lc-ink) !important;
+}
+.FullModalOverlay .DialogContent_InnerWidth :not(.DialogButton, .DialogButton *, svg, svg *) { color: inherit !important; }
+.FullModalOverlay .DialogHeader { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.FullModalOverlay .DialogButton {
+	background: var(--lc-surface) !important;
+	background-image: none !important;
+	color: var(--lc-ink) !important;
+	border-radius: 0 !important;
+	text-transform: uppercase;
+}
+.FullModalOverlay .DialogButton.Primary { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.FullModalOverlay .DialogButton:not(:disabled, .Disabled):hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.FullModalOverlay .DialogButton:is(:disabled, .Disabled) { background: var(--lc-surface) !important; color: var(--lc-disabled) !important; }
+
+/* Edit Profile (React, round 10): the section list's current entry was a slate block, the
+ * title white, the field labels grey, the Points Shop link Steam blue, the buttons grey.
+ * Stable hooks: the page's body class, the entries' /edit/ links and Steam's Dialog classes. */
+body.profile_edit_page a.active[href*="/edit/"] { background: var(--lc-surface) !important; box-shadow: inset 6px 0 0 var(--lc-gold); color: var(--lc-gold) !important; }
+body.profile_edit_page a.active[href*="/edit/"] * { color: var(--lc-gold) !important; }
+body.profile_edit_page a[href*="/edit/"]:not(.active):hover, body.profile_edit_page a[href*="/edit/"]:not(.active):hover * { color: var(--lc-gold) !important; }
+body.profile_edit_page .DialogHeader { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+body.profile_edit_page .DialogLabel { color: var(--lc-peach) !important; letter-spacing: .06em; }
+body.profile_edit_page .DialogLabelExplainer, body.profile_edit_page .DialogBodyText { color: var(--lc-lavender) !important; }
+body.profile_edit_page .DialogDropDown { background: var(--lc-black) !important; box-shadow: inset 0 0 0 2px var(--lc-lavender) !important; border-radius: 0 !important; color: var(--lc-ink) !important; }
+body.profile_edit_page .DialogButton { background: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 999px !important; text-transform: uppercase; letter-spacing: .05em; }
+body.profile_edit_page .DialogButton.Primary { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+body.profile_edit_page .DialogButton:not(:disabled):hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+body.profile_edit_page a[href*="/points"] { border-color: var(--lc-lavender) !important; color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .05em; }
+/* Round 11 (hovermap): drop-down arrows were Steam blue, the (?) helper glyph white under
+ * the pointer, and a small marker in the section list Steam's pure yellow on a 20 % wash. */
+.DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu { fill: var(--lc-lavender) !important; }
+.HelperTooltip:hover svg, .HelperTooltip:hover svg * { fill: var(--lc-gold) !important; }
+.EYdF9T-t7r0- { background-image: none !important; background-color: color-mix(in srgb, var(--lc-gold) 20%, transparent) !important; }
+.EYdF9T-t7r0- .GlOJIpYSKE4- { background-color: var(--lc-gold) !important; }
+body.profile_edit_page a[href*="/points"]:hover { background: var(--lc-gold) !important; border-color: var(--lc-gold) !important; color: var(--lc-black) !important; }
+
+/* ------------------------------------------ React pages: games list, workshop browse, market */
+
+/* Stable hooks first: Steam's React buttons carry data-accent-color, and rules are role=separator. */
+:is(button, a)[data-accent-color] {
+	background: var(--lc-surface) !important;
+	background-image: none !important;
+	color: var(--lc-ink) !important;
+	border-radius: 999px !important;
+	box-shadow: none !important;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+:is(button, a)[data-accent-color="green"] { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+:is(button, a)[data-accent-color="blue"] { background: var(--lc-lavender) !important; color: var(--lc-black) !important; }
+:is(button, a)[data-accent-color]:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+[role="separator"][aria-orientation="horizontal"] { background: var(--lc-surface) !important; }
+/* Games list rows (a clickable Panel holding the game capsule), their menu buttons (My Game Stats / Content: they carry
+ * aria-expanded) and the React text fields. */
+.Panel[role="button"]:has(img) {
+	background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important;
+	border-radius: 0 !important;
+	box-shadow: inset 6px 0 0 var(--lc-lavender);
+}
+.Panel[role="button"]:has(img):hover { box-shadow: inset 6px 0 0 var(--lc-gold); }
+button.Focusable[aria-expanded] { background: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 0 !important; text-transform: uppercase; }
+button.Focusable[aria-expanded]:hover, button.Focusable[aria-expanded="true"] { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+input.Focusable:is([type="text"], [type="search"], :not([type])) { background: var(--lc-black) !important; border-radius: 0 !important; box-shadow: inset 0 0 0 2px var(--lc-lavender) !important; color: var(--lc-ink) !important; }
+/* Workshop browse: the current hub tab's underline (its wrapper holds the tab's /app/ link) and
+ * the rating stars were Steam blue. */
+div:has(> a[href*="/app/"]) { border-bottom-color: var(--lc-gold) !important; }
+.SVGIcon_Star_Filled { color: var(--lc-gold) !important; }
+/* Games list tabs (Recently Played, All Games, ...): the same bank as every other community
+ * tab row, by their links (the row itself is hashed): segments cycling lavender, lilac,
+ * steel with black labels, half-pill ends, the current one gold. */
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable) {
+	--tab: var(--lc-lavender);
+	display: inline-flex !important;
+	align-items: flex-end;
+	min-height: 34px;
+	box-sizing: border-box;
+	margin: 0 var(--lc-slice) 0 0 !important;
+	padding: 12px 14px 4px !important;
+	background: var(--tab) !important;
+	border: 0 !important;
+	color: var(--lc-black) !important;
+	font: 600 15px/1 var(--lc-font) !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	text-decoration: none !important;
+}
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable) * { color: inherit !important; }
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable):nth-child(3n+2) { --tab: var(--lc-lilac); }
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable):nth-child(3n) { --tab: var(--lc-steel); }
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable):first-child { border-radius: 17px 0 0 17px !important; padding-left: 20px !important; }
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable):last-child { border-radius: 0 17px 17px 0 !important; padding-right: 20px !important; }
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable):hover { --tab: var(--lc-ink); }
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable)[aria-current="page"],
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable):is([aria-selected="true"], .active) { --tab: var(--lc-gold); }
+:is(a.Focusable[href*="/games/?tab="], a.Focusable[href*="/games/?tab="] ~ a.Focusable)::after { display: none !important; }
+/* Market: game filter tiles and item cards had no hover state; a gold ring marks the pointer. */
+a[href*="/market/search?appid"]:hover, a[href*="/market/listings/"]:hover > * { outline: 2px solid var(--lc-gold); outline-offset: -2px; }
+/* The current tab or page link: Steam blue text with a blue underline. */
+a[aria-current="page"] { color: var(--lc-gold) !important; }
+a[aria-current="page"]::after { background-color: var(--lc-gold) !important; }
+
+/* Steam's React design tokens (round 10). The React pages (games list, workshop browse, market)
+ * paint from colour scales Steam declares on :root (Radix-style steps: 1-2 page ground, 3-5
+ * element grounds, 6-8 borders, 9-10 solid fills, 11-12 text), picked per element through
+ * data-accent-color / data-dull-color. Remapping the scales once themes every part that uses
+ * them, hashed or not. Blue (Steam's accent) becomes lavender with gold for the hovered fill;
+ * greyneutral and slate (the dull default) become black, surface and the quiet roles;
+ * storegreen (buy and positive fills) becomes gold. Text on an accent fill is black. */
+:root {
+	--color-blue-1: var(--lc-black) !important;
+	--color-blue-2: var(--lc-black) !important;
+	--color-blue-3: var(--lc-surface) !important;
+	--color-blue-4: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-lavender)) !important;
+	--color-blue-5: color-mix(in srgb, var(--lc-surface) 65%, var(--lc-lavender)) !important;
+	--color-blue-6: color-mix(in srgb, var(--lc-surface) 50%, var(--lc-lavender)) !important;
+	--color-blue-7: color-mix(in srgb, var(--lc-surface) 30%, var(--lc-lavender)) !important;
+	--color-blue-8: var(--lc-lavender) !important;
+	--color-blue-9: var(--lc-lavender) !important;
+	--color-blue-10: var(--lc-gold) !important;
+	--color-blue-11: var(--lc-lavender) !important;
+	--color-blue-12: var(--lc-ink) !important;
+	--color-greyneutral-1: var(--lc-black) !important;
+	--color-greyneutral-2: var(--lc-black) !important;
+	--color-greyneutral-3: color-mix(in srgb, var(--lc-black) 50%, var(--lc-surface)) !important;
+	--color-greyneutral-4: var(--lc-surface) !important;
+	--color-greyneutral-5: var(--lc-surface) !important;
+	--color-greyneutral-6: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-disabled)) !important;
+	--color-greyneutral-7: color-mix(in srgb, var(--lc-surface) 60%, var(--lc-disabled)) !important;
+	--color-greyneutral-8: color-mix(in srgb, var(--lc-surface) 40%, var(--lc-disabled)) !important;
+	--color-greyneutral-9: var(--lc-disabled) !important;
+	--color-greyneutral-10: var(--lc-disabled) !important;
+	--color-greyneutral-11: var(--lc-lavender) !important;
+	--color-greyneutral-12: var(--lc-ink) !important;
+	--color-slate-1: var(--lc-black) !important;
+	--color-slate-2: var(--lc-black) !important;
+	--color-slate-3: color-mix(in srgb, var(--lc-black) 50%, var(--lc-surface)) !important;
+	--color-slate-4: var(--lc-surface) !important;
+	--color-slate-5: var(--lc-surface) !important;
+	--color-slate-6: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-disabled)) !important;
+	--color-slate-7: color-mix(in srgb, var(--lc-surface) 60%, var(--lc-disabled)) !important;
+	--color-slate-8: color-mix(in srgb, var(--lc-surface) 40%, var(--lc-disabled)) !important;
+	--color-slate-9: var(--lc-disabled) !important;
+	--color-slate-10: var(--lc-disabled) !important;
+	--color-slate-11: var(--lc-lavender) !important;
+	--color-slate-12: var(--lc-ink) !important;
+	--color-storegreen-1: var(--lc-black) !important;
+	--color-storegreen-2: var(--lc-black) !important;
+	--color-storegreen-3: var(--lc-surface) !important;
+	--color-storegreen-4: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-gold)) !important;
+	--color-storegreen-5: color-mix(in srgb, var(--lc-surface) 65%, var(--lc-gold)) !important;
+	--color-storegreen-6: color-mix(in srgb, var(--lc-surface) 50%, var(--lc-gold)) !important;
+	--color-storegreen-7: color-mix(in srgb, var(--lc-surface) 30%, var(--lc-gold)) !important;
+	--color-storegreen-8: var(--lc-gold) !important;
+	--color-storegreen-9: var(--lc-gold) !important;
+	--color-storegreen-10: var(--lc-peach) !important;
+	--color-storegreen-11: var(--lc-gold) !important;
+	--color-storegreen-12: var(--lc-ink) !important;
+	/* Steam's green scale (market prices, success marks): the gold family, as storegreen. */
+	--color-green-1: var(--lc-black) !important;
+	--color-green-2: var(--lc-black) !important;
+	--color-green-3: var(--lc-surface) !important;
+	--color-green-4: color-mix(in srgb, var(--lc-surface) 80%, var(--lc-gold)) !important;
+	--color-green-5: color-mix(in srgb, var(--lc-surface) 65%, var(--lc-gold)) !important;
+	--color-green-6: color-mix(in srgb, var(--lc-surface) 50%, var(--lc-gold)) !important;
+	--color-green-7: var(--lc-gold) !important;
+	--color-green-8: var(--lc-gold) !important;
+	--color-green-9: var(--lc-gold) !important;
+	--color-green-10: var(--lc-peach) !important;
+	--color-green-11: var(--lc-gold) !important;
+	--color-green-12: var(--lc-ink) !important;
+	--color-accent-contrast: var(--lc-black) !important;
+	/* The default ("light") text set: titles and body ink, descriptions lavender, notes (counts,
+	 * small meta) peach. Steam's green, red and yellow text sets are status and stay. */
+	--color-text-light-title: var(--lc-ink) !important;
+	--color-text-light-subtitle: var(--lc-ink) !important;
+	--color-text-light-body: var(--lc-ink) !important;
+	--color-text-light-description: var(--lc-lavender) !important;
+	--color-text-light-note: var(--lc-peach) !important;
+}
+
+/* HASHED CLASSES (Steam build of 2026-11-25). These React pages have no other hooks for the
+ * parts below; when Steam renames them the rules stop matching and the pages fall back to
+ * Steam's look. Re-probe with .clanker scratch scans (Steam blue/slate/green colours). */
+
+/* All three: the 6px slate strip at the top of the page. */
+.t-LlQicBZjE- { background: transparent !important; } /* the page ground (backdrop) shows through */
+
+/* Games list (/games): header gradient and progress bars (no attribute, role or inline style to hook). */
+._1WHxiF6PoO0- { background-image: none !important; }
+._8nvwc5hEUQ8-.aw6Om0V9rvM- { background: var(--lc-surface) !important; border-radius: 0 !important; }
+/* The fill is the child Steam marks .Ipalm5ENV44-; its sibling is the unlit rest of the track
+ * (round 10: the old rule lit both, so every bar read full). */
+._8nvwc5hEUQ8-.aw6Om0V9rvM- > ._6ogph74EeuE-.Ipalm5ENV44- { background: var(--lc-gold) !important; background-image: none !important; border-radius: 0 !important; }
+/* Games list: its own colour variables (the sort links, info marks, labels). */
+.ErLZ35-FvjE- {
+	--color-highlight: var(--lc-lavender) !important;
+	--color-info: var(--lc-lavender) !important;
+	--typography-color-primary: var(--lc-ink) !important;
+	--typography-color-neutral: var(--lc-peach) !important;
+	--color-backdrop: var(--lc-surface) !important;
+}
+/* Sort links: the current one gold, no underline; the others lavender caps. */
+.e1OlraMtN2w- .GabvDY6z77M- { text-transform: uppercase; letter-spacing: .06em; }
+.e1OlraMtN2w- .GabvDY6z77M-.unlHdc1q06Q- { color: var(--lc-gold) !important; text-decoration: none !important; box-shadow: inset 0 -2px 0 var(--lc-gold); }
+.e1OlraMtN2w- .GabvDY6z77M-:hover { color: var(--lc-gold) !important; }
+/* ... cut into a segmented gauge (8 px cells, 3 px slices), like the badges XP bar. */
+._8nvwc5hEUQ8-.aw6Om0V9rvM- { height: 10px !important; -webkit-mask: repeating-linear-gradient(to right, black 0 8px, transparent 8px 11px); mask: repeating-linear-gradient(to right, black 0 8px, transparent 8px 11px); }
+/* Games list: the current tab (Steam marks it only with this class). */
+.aMOYGh7hnLQ-.xm0ps8RlGjM- { --tab: var(--lc-gold) !important; }
+/* Market: Steam's grey corner glow on the top band, the white sheen line above it and the
+ * blue glows go; the blue badge disc and bar take lavender and steel. */
+.iWbDyHn7DNA-::before, .t-LlQicBZjE-::after { background-image: none !important; }
+.z9Y6RPEMreQ- { background-image: none !important; }
+/* Round 10: the watchlist hero's faint dot pattern and gradient wash (10 % layers) go, as
+ * every faded layer does; so do each game section's blurred copies of the game's art (one
+ * greyscale at 8 %, one coloured blur(100px) at 55 %, which read as a coloured fog), and
+ * the drop shadows on game tiles and item icons. */
+.e9eHQqbgdvE-::before, .e9eHQqbgdvE-::after { display: none !important; }
+img.BQjnZNox0Ec-, img.Pmnq1rOzOUE-.h9uqqpXMees- { display: none !important; }
+.wndUV--fKkc-, .YW-vWKmNdos- { filter: none !important; }
+/* Market listing: the item art blurred behind the header and the item (blur(40px) at 30 %),
+ * and the glow under the chart lines. */
+.roMraLJYHfY-, img.pTPA1n0Spzo- { display: none !important; } /* the second: the game's page background, blur(10px) at 8 % */
+:is(.tlU416mnmok-, .X4Zvy5DqoVY-) .recharts-area-curve, .q6rBosz0vXk- .recharts-line-curve { filter: none !important; }
+/* Market (all market pages): Steam's "Give Feedback" button (a link to the market feedback
+ * forum) is hidden (user: "it eats space and doesn't make sense"; feedback about this skin is
+ * not for Steam). The link itself by its address; its row, whose only content it is, by the
+ * hashed row classes, so the 48 px band it took collapses. */
+a.inqz7Zdx9Xg-[href*="/groups/community_market/discussions"] { display: none !important; }
+.Cq7FQuRHhs0-:has(> .KHOD4K-lWWs- > ._4BshMU0n9Pg- > a[href*="/groups/community_market/discussions"]) { display: none !important; }
+/* Market: the page title in gold caps. */
+.oezn6J72GJQ- h1 { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+
+/* Workshop browse: the slate grid pattern and the radial glows on the side panel and item tiles. */
+.AMZQjRYGsXQ- { background-image: none !important; }
+:is(.gFSdAS--WPM-, .UNowfeldbNg-).Panel { background-image: none !important; background-color: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; }
+.gFSdAS--WPM-.Panel { box-shadow: inset 6px 0 0 var(--lc-lavender); }
+
+/* Market: the slate page, the slate-green watchlist bands (radial glow boxes) and the green hero
+ * become black, cards are plates, green words peach. */
+.ehjQMAdlrkI-, .P5l1h4VfEfg-._6ogph74EeuE-.mMHE23-XFxU-,
+._6ogph74EeuE-.mMHE23-XFxU-:is(.FNhAUA3fabk-, .vPhrHDFfH0U-) { background-color: transparent !important; background-image: none !important; } /* the backdrop shows through */
+.BPTxiJF58z0- { background: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; border-radius: 0 !important; box-shadow: inset 6px 0 0 var(--lc-lilac); }
+/* Inventory (React item pane, round 10): the grey radial well behind the item picture. */
+.ZHwuNyPjFYY- { background: transparent !important; background-image: none !important; }
+.BPTxiJF58z0- .BPTxiJF58z0- { background: transparent !important; box-shadow: none !important; } /* a card inside a card (the listing's item panel) drew a second lead */
+.AShqAv8lMaM- { background: var(--lc-surface) !important; border-radius: 0 !important; }
+.yLiBlmqdKqY- { background-image: none !important; border-color: var(--lc-surface) !important; border-radius: 0 !important; }
+.ycVqcJP-LMc- { color: var(--lc-peach) !important; }
+.oezn6J72GJQ-::before { background: transparent !important; } /* the hero's green wash */
+.oezn6J72GJQ-::after { display: none !important; } /* its pattern overlay */
+/* Workshop browse: the blue Store Page button (no accent attribute) and the current-tab marker. */
+.ob-nIzzquk8-:not([data-accent-color]) { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 999px !important; }
+.M2t5cVjg3t0- { background: var(--lc-lavender) !important; }
+/* Workshop browse: the details card Steam shows beside a hovered item tile (slate). */
+.oQJ4ZJN3E6g- { background: var(--lc-black) !important; border-radius: 0 !important; box-shadow: inset 6px 0 0 var(--lc-gold) !important; }
+
+/* ---------------------------------------------- media brackets */
+
+/* Pictures on the media walls and workshop grids sit flat; the pointer or keyboard focus
+ * closes four gold corner brackets on the one it is on (scan-lock marks, no glow). */
+:is(.imageWallRow a, .profile_media_item, .workshopItem a, .workshopItemPreviewHolder, .sharedfile_preview, .screenshot_holder a) { position: relative; }
+:is(.imageWallRow a, .profile_media_item, .workshopItem a.ugc, .screenshot_holder a)::after {
+	--b: var(--lc-gold);
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	opacity: 0;
+	background:
+		linear-gradient(var(--b), var(--b)) left top / 18px 3px,
+		linear-gradient(var(--b), var(--b)) left top / 3px 18px,
+		linear-gradient(var(--b), var(--b)) right top / 18px 3px,
+		linear-gradient(var(--b), var(--b)) right top / 3px 18px,
+		linear-gradient(var(--b), var(--b)) left bottom / 18px 3px,
+		linear-gradient(var(--b), var(--b)) left bottom / 3px 18px,
+		linear-gradient(var(--b), var(--b)) right bottom / 18px 3px,
+		linear-gradient(var(--b), var(--b)) right bottom / 3px 18px;
+	background-repeat: no-repeat;
+}
+:is(.imageWallRow a, .profile_media_item, .workshopItem a.ugc, .screenshot_holder a):is(:hover, :focus-visible)::after { opacity: 1; }
+:is(.imageWallRow a, .profile_media_item, .workshopItem a.ugc, .screenshot_holder a):focus-visible { outline: 0; }
+
+/* HASHED CLASSES, continued (workshop browse and the React hub header, Steam build of
+ * 2026-11-25). The hub section links on React pages: each sits in its own wrapper, the
+ * current one marked only by a hashed class; they become the shared tab bank. */
+.UzmBdjUEGaQ- {
+	--tab: var(--lc-lavender);
+	counter-increment: lc-tab;
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	min-height: 38px;
+	box-sizing: border-box;
+	margin: 0 var(--lc-slice) 0 0 !important; /* spacing on the wrappers: their row's class is a shared utility class used on other React pages */
+	padding: 14px 10px 4px 14px !important;
+	background: var(--tab) !important;
+	border: 0 !important;
+}
+.UzmBdjUEGaQ-:first-child { counter-reset: lc-tab; }
+.UzmBdjUEGaQ-:last-child { margin-right: 0 !important; }
+.UzmBdjUEGaQ-:nth-child(3n+2) { --tab: var(--lc-lilac); }
+.UzmBdjUEGaQ-:nth-child(3n) { --tab: var(--lc-steel); }
+.UzmBdjUEGaQ-:first-child { border-radius: 19px 0 0 19px; padding-left: 22px !important; }
+.UzmBdjUEGaQ-:last-child { border-radius: 0 19px 19px 0; }
+.UzmBdjUEGaQ-:hover { --tab: var(--lc-ink); }
+.UzmBdjUEGaQ-.Ldik1p0iuKE- { --tab: var(--lc-gold); }
+.UzmBdjUEGaQ-::before { content: counter(lc-tab, decimal-leading-zero); position: absolute; top: 3px; left: 10px; color: var(--lc-black); font: 600 9px/1 var(--lc-font); letter-spacing: .1em; opacity: .75; }
+.UzmBdjUEGaQ-:first-child::before { left: 18px; }
+.UzmBdjUEGaQ- > a { color: var(--lc-black) !important; font: 600 15px/1 var(--lc-font) !important; letter-spacing: .06em; text-transform: uppercase; text-decoration: none !important; }
+
+/* React pages: headings were Steam blue. */
+.noOpinionatedGlobalStyles :is(h1, h2) { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+/* Workshop navigation (Home, Browse, Your Items, ...): lavender words, the current one gold. */
+.bt37JYoalu8-.Panel :is(a, button, [role="button"], [role="button"] *) { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .06em; }
+.bt37JYoalu8-.Panel :is(a, button, [role="button"]):hover, .bt37JYoalu8-.Panel [role="button"]:hover * { color: var(--lc-gold) !important; }
+/* Round 10: the current section's white underline is gold, and so are its words. */
+.bt37JYoalu8- .WXrKel0QHX8-.PaiSGO8eD8Y- { box-shadow: inset 0 -3px 0 var(--lc-gold) !important; color: var(--lc-gold) !important; }
+/* Workshop home: section titles (white) and the Developer's Choice title (Steam's own brass)
+ * as gold caps; the event cards' hover label was Steam blue. */
+._0ohcyeFEL5c- { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.mf7w3VKqQl0- ._605I-iKhcVE- { color: var(--lc-gold) !important; }
+.-AoWgUXFzRc-, .nT7WkazIMag-:hover .u-tGgqKkh-Q- .IZh1d29J464- { color: var(--lc-lavender) !important; }
+/* Round 11, workshop hub hover leftovers: the item details card's white title and 9 % white
+ * tag chips, the white-washed search and filter glyph squares, the white ring on a hovered
+ * game tile and the white-bordered View All in section heads. */
+.oANGzvAVSAs- .aP4Gy0iCXGk- { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; }
+.oANGzvAVSAs- .o-1nl4PVk5c- { background-color: var(--lc-surface) !important; color: var(--lc-lavender) !important; }
+.JsnqHsmDlfQ- svg { background: var(--lc-surface) !important; }
+.JsnqHsmDlfQ-:hover { color: var(--lc-gold) !important; }
+:is(.tYCWuqm2E-A-, .UNowfeldbNg-):hover { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
+:is(.tYCWuqm2E-A-, .UNowfeldbNg-) .MF-NOtRcYFc- :is(.Sw3NXcvOA4Y-, .o14JIlvi52E-) a { color: var(--lc-lavender) !important; }
+.dvQrDvwi5Tc- ._5FiLUFLwyys- { color: var(--lc-disabled) !important; }
+.JWYUOpxwqs0- h2 .eEcts-k-paY- { border-color: var(--lc-lavender) !important; color: var(--lc-lavender) !important; border-radius: 999px !important; }
+.JWYUOpxwqs0- h2 .eEcts-k-paY-:hover { border-color: var(--lc-gold) !important; background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+/* Steam's toggle highlight ring on keyboard focus (white). */
+.Ct5z95Ec-fU-:focus-visible .EVNlC9c2y-U- { outline-color: var(--lc-gold) !important; }
+/* Outlined blue buttons (View All) and the blue section underline. */
+.inqz7Zdx9Xg- { border-color: var(--lc-lavender) !important; color: var(--lc-lavender) !important; border-radius: 999px !important; text-transform: uppercase; }
+.inqz7Zdx9Xg-:hover { background: var(--lc-gold) !important; border-color: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.xGjiYBznm-U- { border-bottom-color: var(--lc-gold) !important; }
+/* Slate tiles and plates. */
+.tYCWuqm2E-A-.Panel, .Bo5an3G1SQw-.Panel { background-image: none !important; background-color: var(--lc-black) !important; }
+._7-YnTYBrWGM- { background: var(--lc-black) !important; }
+:is(.PwGZnF9BFA8-, .zsG6BJvEtlU-.Panel, .TjfxYFRbvW0-, .aXrOhtp-f6M-) { background-color: var(--lc-surface) !important; }
+
+/* ------------------------------------------------ small leftovers */
+
+/* Captions on the media walls, the Your Workshop title, the reviews page heading and its
+ * count plate, radio dots and Steam's light grey selects (Manage videos). */
+.responsive_page_template_content span.ellipsis { color: var(--lc-lavender) !important; }
+.current_player_workshop_title { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--lc-gold); }
+.review_list > div > h1 { color: var(--lc-gold) !important; border-bottom-color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .05em; }
+.review_list > div > .box { background: var(--lc-black) !important; box-shadow: inset 8px 0 0 var(--lc-gold); }
+.responsive_page_template_content select {
+	background-color: var(--lc-black) !important;
+	color: var(--lc-lavender) !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender);
+	padding: 2px 12px !important;
+	text-transform: uppercase;
+	font-family: var(--lc-font) !important;
+}
+
+/* ------------------------------------------- round 10: Steam's own blues, by sheet */
+
+/* Found offline in Steam's cached community sheets (profile_friendactivity, groupv2, discussions,
+ * forums, badges, economy_inventory, profilev2, apphub, apphub_home, globalv2, shared_global,
+ * workshop_itemdetails, sharedfiles_imagewall): Steam blue or slate colours on named parts that
+ * no rule above reached. Colour only; layout stays Steam's. */
+
+/* Legacy dialogs (confirm, share, report, inventory and market prompts): Steam's grey-slate box
+ * becomes a black panel in a lavender elbow, as the React dialogs above. */
+.newmodal {
+	background: var(--lc-black) !important;
+	border: solid var(--lc-lavender) !important;
+	border-width: 10px 0 0 16px !important;
+	border-radius: 32px 0 0 0 !important;
+	box-shadow: none !important;
+	font-family: var(--lc-font) !important;
+}
+.newmodal_header, .newmodal_header .title_text { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+.newmodal_content, .newmodal_content p { color: var(--lc-ink) !important; }
+.newmodal_content_innerbg { background-color: var(--lc-surface) !important; color: var(--lc-ink) !important; }
+.newmodal_prompt_input input[type="text"], .newmodal_prompt_textarea {
+	background: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	color: var(--lc-ink) !important;
+}
+.modal_box { background: var(--lc-lavender) !important; }
+.modal_box .modal_box_ctn, .modal_top_band { background-color: var(--lc-black) !important; }
+.modal_box h2 { color: var(--lc-gold) !important; }
+
+/* Shared links and counts: Steam lights white links blue under the pointer; vote and comment
+ * counts were light blue. */
+:is(a.whiteLink, .whiteLink, a.linkTitle, a.underlinedLink, span.underlinedLink):hover { color: var(--lc-gold) !important; }
+:is(.rateUpCount, .blotter_vote_count, .blotter_comment_count, .modalCommentCount, .apphub_CardRating.rateUp) { color: var(--lc-peach) !important; }
+.commentthread_prepopulate_prompt { color: var(--lc-lavender) !important; }
+.comment_hidden_content { color: var(--lc-disabled) !important; }
+.comment_hidden_border { border-color: var(--lc-surface) !important; }
+
+/* Friend activity: day headers, announcement and item text, the game filter box. */
+.blotter_day_header_date { color: var(--lc-peach) !important; }
+.blotter_day_header_divider { background-color: var(--lc-surface) !important; }
+.friend_activity_header h1, .blotter_group_announcement_headline, .blotter_group_announcement_headline a { color: var(--lc-gold) !important; }
+:is(.blotter_group_announcement_header, .blotter_group_announcement_header_ogg) { border-bottom-color: var(--lc-surface) !important; }
+:is(.blotter_group_announcement_content, .blotter_recommendation_content, .blotter_userstatus_content, .blotter_workshopitem_description) { color: var(--lc-ink) !important; }
+:is(.blotter_workshopitem_preview, .blotter_workshopitem_collection_preview) img:hover, .blotter_screenshot_gallery_image_selected { border-color: var(--lc-gold) !important; }
+:is(#blotter_appselect_app_filter, #sharedfiles_filterselect_app_filter) { background-color: var(--lc-black) !important; border-color: var(--lc-lavender) !important; color: var(--lc-ink) !important; }
+:is(.blotter_appselect_options, div.sharedfiles_filterselect_options, #blotter_appselect_app_filterable, div#sharedfiles_filterselect_app_filterable) { background-color: var(--lc-black) !important; border-color: var(--lc-lavender) !important; }
+:is(#blotter_appselect_app_filterable, div#sharedfiles_filterselect_app_filterable) div.option:hover { background-color: var(--lc-surface) !important; }
+
+/* Group page: section heads, links, member blocks, the curator box. */
+:is(.grouppage_content_area h2, h2.large_title, a.large_title, .curation_tagline_edit_title) { color: var(--lc-gold) !important; }
+.group_body_links a, .group_breadcrumbs a, .announcement_byline, .announcement_byline a.whiteLink, a.subtle, .clan_image .full { color: var(--lc-lavender) !important; }
+.group_body_links a:hover, .group_breadcrumbs a:hover { color: var(--lc-gold) !important; }
+.member_block, .group_associated_game { background-color: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; color: var(--lc-ink) !important; }
+.member_block .rank_icon { background-color: var(--lc-surface) !important; }
+.group_curator_more_box { background: var(--lc-lavender) !important; color: var(--lc-black) !important; }
+.group_curator_more_box:hover { background: var(--lc-gold) !important; }
+.grouppage_resp_header { background: var(--lc-black) !important; }
+
+/* Discussions index and threads: blue-tinted rows, view-more links, the answer bar, a linked or
+ * new comment, deleted comments, the topic tooltip and the in-post headings. */
+:is(.discussions_forum_row, a.recent_game_discussion) { background-color: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; }
+:is(.discussions_forum_row, a.recent_game_discussion):hover { background-color: var(--lc-surface) !important; }
+.discussions_view_more_link a, .searchresult_forum_link, .subforum_radio_name, select.subforum_select_control { color: var(--lc-lavender) !important; }
+.discussions_view_more_link a:hover { color: var(--lc-gold) !important; }
+.discussion_tab_content_rule { border-top-color: var(--lc-surface) !important; }
+:is(.forum_op, .forumtopic_comments) div.bb_h1 { color: var(--lc-gold) !important; }
+.forumtopic_comments .commentthread_answer_bar { background: var(--lc-gold) !important; }
+.forumtopic_comments .commentthread_answer_bar span { color: var(--lc-black) !important; }
+.forumtopic_comments .commentthread_comment.commentthread_answer_comment { border-color: var(--lc-gold) !important; }
+.forumtopic_comments .commentthread_comment.permlinked { border-color: var(--lc-peach) !important; }
+.forumtopic_comments .commentthread_comment.commentthread_newcomment { background-color: var(--lc-surface) !important; }
+.forumtopic_comments .commentthread_comment:is(.commentthread_deleted_comment, .commentthread_deleted_expanded) { background-color: var(--lc-black) !important; border-color: var(--lc-surface) !important; }
+.forum_topic_tooltip { background-color: var(--lc-black) !important; border-color: var(--lc-lavender) !important; color: var(--lc-ink) !important; }
+.forum_comment_action_menu { background-color: var(--lc-black) !important; }
+.forum_topic.selected_for_bulk { border-color: var(--lc-gold) !important; }
+:is(.forum_topic.deleted, .forum_topic.needs_content_check) { background-color: var(--lc-black) !important; }
+.commentsearch_options :is(input[type="text"], select) { background: var(--lc-black) !important; box-shadow: inset 0 0 0 2px var(--lc-lavender); color: var(--lc-ink) !important; }
+
+/* Badges and card crafting: the craft button, craftable rings, card drop info, booster creator. */
+.badge_craft_button { background-color: var(--lc-gold) !important; background-image: none !important; border: 0 !important; border-radius: 999px !important; color: var(--lc-black) !important; text-shadow: none !important; text-transform: uppercase; letter-spacing: .05em; }
+.badge_craft_button:hover { background-color: var(--lc-peach) !important; }
+:is(.badge_active_craftable, .badge_empty_craftable) { border-color: var(--lc-gold) !important; }
+.badge_craft_block { background-color: var(--lc-gold) !important; }
+.badge_card_set_section { border-top-color: var(--lc-surface) !important; }
+:is(.badge_progress_right_collected, .gamecard_badge_progress_label.bold, .card_drop_info_header, .card_drop_info_progress, .salespend_card_drop_info .card_drop_info_totalspending) { color: var(--lc-peach) !important; }
+:is(.card_drop_info_subarea, .salespend_card_drop_info .card_drop_info_subarea) { border-color: var(--lc-surface) !important; }
+/* The bar is the fill (its width is the progress); its _ctn is the track. */
+.card_drop_info_progress_bar_ctn { background-color: var(--lc-surface) !important; border-radius: 0 !important; box-shadow: none !important; }
+.card_drop_info_progress_bar { background: var(--lc-gold) !important; border: 0 !important; border-radius: 0 !important; }
+.badge_task_tooltip { background: var(--lc-black) !important; }
+:is(.booster_creator_page h3.goo_display, .booster_goo_cost, .goo_untradable_note strong) { color: var(--lc-gold) !important; }
+.goo_untradable_note, .booster_creator_goostatus { border-color: var(--lc-surface) !important; }
+
+/* Inventory: Steam's drop-down lists, the game list separators, gifts and gem values. */
+.dselect_container .dropcontainer ul { background: var(--lc-black) !important; box-shadow: inset 0 0 0 2px var(--lc-lavender); }
+html:not(.GamepadMode) .dselect_container .dropcontainer ul li a.highlighted_selection,
+html.touch:not(.GamepadMode) .dselect_container .dropcontainer ul li a:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.games_list_separator { background: var(--lc-surface) !important; }
+.games_list_separator.actionable:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.item_scrap_value { color: var(--lc-peach) !important; }
+:is(.item_scrap_actions, .pending_gift) { background-color: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; }
+.pending_gifts_header span { background-color: var(--lc-black) !important; }
+/* Market (legacy listing rows and item actions): the slate hover plates. */
+:is(.market_listing_row_action:hover > a, .item_market_action_button_edit:hover > span, .game_button:hover > span) { background-color: var(--lc-gold) !important; color: var(--lc-black) !important; }
+:is(#filter_control.filtered, #inventories.filtered, .filter_tag_options.filtered) { border-color: var(--lc-gold) !important; }
+.escrow_explanation_q { color: var(--lc-lavender) !important; }
+
+/* Profile and edit profile: completion ribbon, guide showcase, group list, saved note, privacy menus. */
+.showcase_completion_ribbon_group { color: var(--lc-gold) !important; }
+.myguide_showcase_item:hover { border-color: var(--lc-gold) !important; }
+.group_list_option:hover { background-color: var(--lc-surface) !important; }
+.saved_changes_msg { border-color: var(--lc-peach) !important; color: var(--lc-peach) !important; }
+.profile_private_info_dropdowns select option { background-color: var(--lc-black) !important; }
+.friends_limit_details strong { color: var(--lc-peach) !important; }
+.profile_fatalerror h3 { color: var(--lc-gold) !important; }
+.manage_actions_ctn { border-color: var(--lc-surface) !important; }
+
+/* Hubs: the filter label and drop-down, the follow tooltip, early-access text, card hover ring. */
+.apphub_SectionFilterLabel, .apphub_FollowGameTooltip { color: var(--lc-lavender) !important; }
+:is(.apphub_SectionFilter .learnMore, .apphub_SectionFilter .learnMore a, .apphub_EarlyAccess_Desc, .apphub_HeaderBottomText, .apphub_HeaderBottomText span a) { color: var(--lc-ink) !important; }
+div.filterselect { background: var(--lc-lavender) !important; color: var(--lc-black) !important; }
+div.filterselect:hover { background: var(--lc-gold) !important; }
+div.filterselect_options { background-color: var(--lc-black) !important; box-shadow: inset 0 0 0 2px var(--lc-lavender); }
+.apphub_Card.interactable:hover { border-color: var(--lc-gold) !important; }
+.UserReviewCardContent_Footer .developer_response, .review_developer_response_exists_date { color: var(--lc-lavender) !important; }
+.apphub_sectionTab.new > span { border-bottom-color: var(--lc-gold) !important; }
+
+/* Workshop items and collections: section titles, captions, collection rows, required items. */
+:is(.subSectionTitle, h2.stats, .childrenTitle) { color: var(--lc-gold) !important; }
+:is(.mediaDescription, .screenshotDescription, .imgWallHoverDescription, .collectionItemAuthor) { color: var(--lc-lavender) !important; }
+.collectionItemAuthor a { background-color: var(--lc-surface) !important; color: var(--lc-ink) !important; }
+.collectionItemAuthor:hover a { background-color: var(--lc-gold) !important; color: var(--lc-black) !important; }
+:is(.collectionItem, .parentCollection, .requiredItem, .panel .requiredDLCItem) { background-color: color-mix(in srgb, var(--lc-black) 84%, transparent) !important; }
+.parentCollection:hover { background-color: var(--lc-surface) !important; }
+:is(.imgWallItem:hover, .imgWallItemChecked) { border-color: var(--lc-gold) !important; }
+.just_added_to_list { background-color: var(--lc-surface) !important; color: var(--lc-gold) !important; }
+.tooltipPopupMenu > a:hover { background-color: var(--lc-surface) !important; }
+:is(#rated_blurb, .stat_total_ctn tr.table_header, .stat_total_ctn .stat_totals tr td) { color: var(--lc-ink) !important; }
+
+/* Legacy pop-up menus (a profile's More, inventory More, search suggestions, item options):
+ * Steam's grey or slate box with picture drop shadows becomes a black panel with a lavender
+ * lead and ring; items lavender caps, gold under the pointer. Report and block stay coral. */
+.popup_block :is(.shadow_ul, .shadow_top, .shadow_ur, .shadow_left, .shadow_right, .shadow_bl, .shadow_bottom, .shadow_br) { display: none !important; }
+:is(.popup_block_new, .popup_block) { box-shadow: none !important; }
+:is(.popup_block_new, .popup_block) .popup_body {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 0 0 0 16px !important;
+	box-shadow: inset 6px 0 0 var(--lc-lavender), inset 0 0 0 2px var(--lc-lavender) !important;
+}
+.popup_menu .popup_menu_item { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .05em; }
+.popup_menu .popup_menu_item:is(:hover, .focus) { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.popup_menu .profile_actions_support a.popup_menu_item { color: var(--lc-coral) !important; }
+.popup_menu .profile_actions_support a.popup_menu_item:hover { background: var(--lc-coral) !important; color: var(--lc-black) !important; }
+.popup_menu_subheader, .popup_menu_subarea { color: var(--lc-peach) !important; background-color: transparent !important; text-transform: uppercase; }
+.popup_menu .hr { background-color: var(--lc-surface) !important; }
+/* Steam's blue magnifier picture on search fields: a black glyph on a lavender block. */
+input[type="image"][src*="searchbox_workshop_submit"] {
+	box-sizing: border-box !important;
+	width: 24px !important;
+	height: 24px !important;
+	padding: 24px 0 0 24px !important; /* an input's picture ignores content:, so its content box shrinks to nothing */
+	background: var(--lc-lavender) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='black' stroke-width='2.5'%3E%3Ccircle cx='10' cy='10' r='5'/%3E%3Cpath d='M14 14l5 5'/%3E%3C/svg%3E") center / 70% no-repeat !important;
+	border: 0 !important;
+	border-radius: 0 12px 12px 0 !important;
+	box-shadow: none !important;
+}
+input[type="image"][src*="searchbox_workshop_submit"]:hover { background-color: var(--lc-gold) !important; }
+
+/* Shared web parts as community pages use them (shared_global, buttons): headings inside posts,
+ * guides and descriptions, link preview boxes, Read More, item option tabs, avatar online rims,
+ * and the blue button kinds the button set at the top does not list. */
+:is(div.bb_h1, div.bb_h2, div.bb_h3, .bb_wysiwyg :is(h1, h2, h3)) { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; }
+.bb_wysiwyg blockquote { border-color: var(--lc-surface) !important; }
+.dynamiclink_box { background: var(--lc-black) !important; border-color: var(--lc-surface) !important; }
+.dynamiclink_box:hover { border-color: var(--lc-gold) !important; }
+.dynamiclink_name { color: var(--lc-lavender) !important; border-bottom-color: var(--lc-surface) !important; }
+:is(.dynamiclink_type, .dynamiclink_type a, .dynamiclink_name .dynamiclink_type, .dynamiclink_app a, .dynamiclink_author a) { color: var(--lc-ink) !important; }
+:is(.dynamiclink_app span, .dynamiclink_author span) { color: var(--lc-peach) !important; }
+.dynamiclink_url a:hover { color: var(--lc-gold) !important; }
+.shared_autocollapse_fade { background: linear-gradient(transparent, var(--lc-black)) !important; }
+.shared_autocollapse_readmore { background: var(--lc-lavender) !important; color: var(--lc-black) !important; text-transform: uppercase; letter-spacing: .06em; }
+.shared_autocollapse_readmore:hover { background: var(--lc-gold) !important; }
+.ugc_options > div { background-color: var(--lc-lavender) !important; }
+.ugc_options:hover > div { background-color: var(--lc-gold) !important; }
+.ugc.has_adult_content .ugc_warning .ugc_inline_option:hover { color: var(--lc-gold) !important; }
+.community_tooltip:is(.community_award_tooltip, .review_reward_tooltip) { background: var(--lc-black) !important; color: var(--lc-ink) !important; }
+/* Online avatar rims: peach, as online is everywhere in the theme. */
+:is(.avatar_block_status_online, .friend_status_online .friend_block_avatar) { background: var(--lc-peach) !important; }
+:is(.avatar_block_status_online, .friend_status_online .friend_block_avatar) img { background: var(--lc-black) !important; }
+:is(.btnv6_blue_blue_innerfade, .btnv6_lightblue_blue), :is(.btnv6_blue_blue_innerfade, .btnv6_lightblue_blue) > span { background: var(--lc-lavender) !important; background-image: none !important; color: var(--lc-black) !important; border-radius: 999px !important; box-shadow: none !important; text-shadow: none !important; }
+.btnv6_grey_black, .btnv6_grey_black > span { background: var(--lc-surface) !important; background-image: none !important; color: var(--lc-ink) !important; border-radius: 999px !important; text-shadow: none !important; }
+:is(.btnv6_blue_blue_innerfade, .btnv6_lightblue_blue, .btnv6_grey_black):hover, :is(.btnv6_blue_blue_innerfade, .btnv6_lightblue_blue, .btnv6_grey_black):hover > span { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+:is(.btnv6_blue_hoverfade, .btn_grey_black, .btnv6_grey_black).btn_active, :is(.btnv6_blue_hoverfade, .btn_grey_black, .btnv6_grey_black).btn_active > span { background: var(--lc-gold) !important; color: var(--lc-black) !important; }

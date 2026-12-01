@@ -17,11 +17,30 @@
 html body a.itad_ico.btnv6_blue_hoverfade, html body a.itad_ico, html body a.es_community_btn { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-color: var(--lc-black) !important; }
 html body a.itad_ico.btnv6_blue_hoverfade:hover, html body a.itad_ico:hover, html body a.es_community_btn:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
 html body a.itad_ico > span, html body a.es_community_btn > span { color: var(--lc-black) !important; }
+/* Round 9: the site glyphs on these caps (ITAD blue tag, Twitch, YouTube, Google, PCGW) are brand
+ * colours; on a cap the label is black, so the glyph is too. */
+html body .es_app_btn .ico16, html body a.itad_ico .ico16, html body a.es_community_btn .ico16 { filter: brightness(0) !important; }
+/* The card-exchange link on badge rows is a blue glyph on black: neutral grey. */
+.es_steamcardexchange_link img { filter: grayscale(1) brightness(1.4); }
+/* The publisher row's (Homepage) link fell into the label column of Steam's two-column grid. */
+.dev_row > .as-homepage { grid-column: 2; }
 
 /* ITAD price box. */
 .itad-pricing { background: var(--lc-black); color: var(--lc-lilac) !important; font-family: var(--lc-font); }
+/* Overhaul O2: the price history is a small record (element:record): a steel bracket at the left,
+ * label-value rows, the cut gold. Its blue tag glyph is greyed into the frame. */
+.itad-pricing { box-shadow: inset 6px 0 0 var(--lc-steel); padding-left: 14px !important; border-radius: 10px 0 0 10px; text-transform: uppercase; letter-spacing: .06em; }
+.itad-pricing img, .itad-pricing svg, .itad-pricing__main::before { filter: grayscale(1) brightness(1.5); }
 .itad-pricing__main, .itad-pricing__bundled { color: var(--lc-lilac) !important; }
+/* Its rows are links (wishlist and app pages); AS turns the hovered one white. */
+.itad-pricing a:hover, .itad-pricing a:hover * { color: var(--lc-gold) !important; }
 .itad-pricing__price { color: var(--lc-ink) !important; }
+/* Round 9: AS paints its blue ITAD tag as the box's background image at 9px, which sat on the
+ * labels once the steel bracket took the padding; the bracket marks the box, the tag goes. */
+html body .itad-pricing { background-image: none !important; }
+/* The purchase box below hangs its IN LIBRARY / COMPLETE YOUR COLLECTION flags 14 px above its top
+ * edge; with no gap they sat on the box's last row. */
+html body .itad-pricing { margin-bottom: 18px !important; }
 .itad-pricing__cut { color: var(--lc-gold) !important; }
 a.itad-pricing__main { color: var(--lc-lavender) !important; }
 a.itad-pricing__main:hover { color: var(--lc-gold) !important; }
@@ -63,6 +82,21 @@ div.es_highlight_checked { color: var(--lc-gold) !important; }
 a.es_external_icon { background: var(--lc-black); color: var(--lc-ink); }
 a.es_external_icon:hover { color: var(--lc-lavender); }
 
+/* Downloadable content details (DLC pages): AS's rows sit on a dark teal plate. */
+.es_dlc_info .game_area_details_specs,
+.es_dlc_info .game_area_details_specs * { background-color: transparent !important; }
+.es_dlc_info .game_area_details_specs { box-shadow: inset 0 -2px 0 var(--lc-surface); }
+
+/* OpenCritic block: the score readout was plain white. */
+/* (Steam's own Metacritic block, #game_area_metascore, has its rule in store-app.css and outranks these.) */
+.responsive_apppage_reviewblock :is(.score, .metacritic) { color: var(--lc-gold) !important; }
+/* Tier fills of the AS score blocks (OpenCritic, Metacritic user score: red, green, blue): palette fills, black numerals. */
+.responsive_apppage_reviewblock .score:is(.mighty, .strong, .high, .fair, .medium, .weak, .low) { color: var(--lc-black) !important; border-radius: 0 !important; }
+.responsive_apppage_reviewblock .score.mighty { background: var(--lc-gold) !important; }
+.responsive_apppage_reviewblock .score:is(.strong, .high) { background: var(--lc-peach) !important; }
+.responsive_apppage_reviewblock .score:is(.fair, .medium) { background: var(--lc-lavender) !important; }
+.responsive_apppage_reviewblock .score:is(.weak, .low) { background: var(--lc-coral) !important; }
+
 /* Current players. */
 .as_players { color: var(--lc-lilac); }
 .as_stat { color: var(--lc-ink) !important; }
@@ -72,10 +106,16 @@ a.es_external_icon:hover { color: var(--lc-lavender); }
 .as-double-slider { color: var(--lc-ink); }
 .as-double-slider__input { accent-color: var(--lc-lavender); }
 .as-double-slider__input--upper, .as-double-slider__input--lower { accent-color: var(--lc-gold); }
+/* Overhaul O2: AS draws the track and thumbs itself (Steam blue and white): a lavender track and
+ * gold marker blocks, as on Steam's own price slider. */
+.as-double-slider__input::-webkit-slider-runnable-track { background: var(--lc-lavender) !important; background-image: none !important; }
+.as-double-slider__input::-webkit-slider-thumb { background: var(--lc-gold) !important; border: 2px solid var(--lc-black) !important; border-radius: 0 !important; box-shadow: none !important; }
 .as-range-display { color: var(--lc-lilac); }
 .as-reviews-count-filter__header, .as-discount-percent-filter__header { color: var(--lc-lilac); font-family: var(--lc-font); text-transform: uppercase; letter-spacing: 0.08em; }
 .as-reviews-count-filter__content, .as-discount-percent-filter__content { color: var(--lc-ink); }
 .as-reviews-count-filter__input, .as-discount-percent-filter__input { background: var(--lc-black); color: var(--lc-ink); border: 1px solid var(--lc-lilac); border-radius: 0; font-family: var(--lc-font); }
+/* Round 9: Steam's input rule adds a white 1 px drop shadow to these and to the inventory page box. */
+html body .as-reviews-count-filter__input, html body .as-discount-percent-filter__input, html body #es_pagenumber { box-shadow: none !important; }
 .as-reviews-count-filter__input:hover, .as-discount-percent-filter__input:hover { border-color: var(--lc-gold); }
 .as-reviews-count-filter__input:focus-visible, .as-discount-percent-filter__input:focus-visible { outline: 2px solid var(--lc-gold); outline-offset: 0; }
 
@@ -89,3 +129,24 @@ i.asi-steamdbcalc:hover, i.asi-steamgifts:hover, i.asi-steamtrades:hover, i.asi-
 .es_gotopage_btn { background: var(--lc-peach); color: var(--lc-black); border: 0; font-family: var(--lc-font); text-transform: uppercase; }
 .es_gotopage_btn:hover { background: var(--lc-gold); }
 .as_stat span { color: var(--lc-peach) !important; }
+
+/* Augmented Steam's sort and view drop-downs (badges view, group sort): LCARS caps, not Steam blue. */
+#es_badgeview_active, .tab.flyout_tab, .as-sortbox__trigger {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 14px 14px 0 !important;
+}
+#es_badgeview_active *, .tab.flyout_tab *, .as-sortbox__trigger * { color: var(--lc-black) !important; }
+:is(#es_badgeview_active, .tab.flyout_tab, .as-sortbox__trigger):hover { background: var(--lc-gold) !important; }
+/* Steam's pull-down arrow there is a blue image: a black triangle instead. */
+.tab.flyout_tab .pulldown > span {
+	background: none !important;
+	display: inline-block !important;
+	width: 0 !important; height: 0 !important;
+	margin-left: 6px !important;
+	border: 5px solid transparent !important;
+	border-bottom: 0 !important;
+	border-top-color: var(--lc-black) !important;
+	vertical-align: middle;
+}

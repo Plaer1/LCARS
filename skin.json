@@ -33,6 +33,11 @@
 			"TargetCss": "css/signin.css"
 		},
 		{
+			"MatchRegexString": "^(?:Steam Big Picture Mode|MainMenu_uid\\d+|QuickAccess_uid\\d+)$",
+			"TargetCss": "css/bigpicture.css",
+			"TargetJs": "js/bigpicture.js"
+		},
+		{
 			"MatchRegexString": "(?:Menu|Supernav)$",
 			"TargetCss": "css/popup-menus.css"
 		},
@@ -46,6 +51,10 @@
 			"TargetJs": "js/web/transitions.js"
 		},
 		{
+			"MatchRegexString": "^https://checkout\\.steampowered\\.com/.*$",
+			"TargetCss": "css/store-pages.css"
+		},
+		{
 			"MatchRegexString": "^https://steamcommunity\\.com/.*$",
 			"TargetCss": "css/community-pages.css",
 			"TargetJs": "js/web/transitions.js"
@@ -55,7 +64,7 @@
 		"Palette": {
 			"tab": "General",
 			"default": "Operations (design doc)",
-			"description": "LCARS color era. Hex values from the trekcolors palettes (stardate years are the conventional TNG / DS9 / Voyager / Nemesis readings); fills are lifted where needed so black text stays readable.",
+			"description": "LCARS color era. Every palette except the TNG late / DS9 early set is sampled from the screens of its era or culture (lcars.org.uk reference panels); fills are lifted at the same hue where needed so black text stays readable. TNG late / DS9 early is the brighter trekcolors set.",
 			"values": {
 				"Operations (design doc)": {},
 				"TNG late / DS9 early (2369)": {
@@ -66,6 +75,14 @@
 						"src": "css/palettes/tng-2369.css"
 					}
 				},
+				"TNG lore (2369)": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "css/palettes/alternate.css"
+					}
+				},
 				"Classic (2357)": {
 					"TargetCss": {
 						"affects": [
@@ -74,12 +91,20 @@
 						"src": "css/palettes/classic-2357.css"
 					}
 				},
-				"DS9 / Voyager (2375)": {
+				"DS9 (2375)": {
 					"TargetCss": {
 						"affects": [
 							".*"
 						],
-						"src": "css/palettes/ds9-voyager-2375.css"
+						"src": "css/palettes/ds9-2375.css"
+					}
+				},
+				"Voyager (2375)": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "css/palettes/voyager-2375.css"
 					}
 				},
 				"Nemesis (2379)": {
@@ -106,12 +131,44 @@
 						"src": "css/palettes/cardassian.css"
 					}
 				},
-				"29th century": {
+				"Klingon": {
 					"TargetCss": {
 						"affects": [
 							".*"
 						],
-						"src": "css/palettes/twenty-ninth-century.css"
+						"src": "css/palettes/klingon.css"
+					}
+				},
+				"Romulan": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "css/palettes/romulan.css"
+					}
+				},
+				"Bajoran": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "css/palettes/bajoran.css"
+					}
+				},
+				"Borg": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "css/palettes/borg.css"
+					}
+				},
+				"Kelvin timeline (2258)": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "css/palettes/kelvin-2258.css"
 					}
 				},
 				"NX-01 (Enterprise)": {
@@ -130,20 +187,20 @@
 						"src": "css/palettes/twenty-third-century.css"
 					}
 				},
+				"29th century": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "css/palettes/twenty-ninth-century.css"
+					}
+				},
 				"Red alert": {
 					"TargetCss": {
 						"affects": [
 							".*"
 						],
 						"src": "css/palettes/red-alert.css"
-					}
-				},
-				"LCARS alternate": {
-					"TargetCss": {
-						"affects": [
-							".*"
-						],
-						"src": "css/palettes/alternate.css"
 					}
 				}
 			}
@@ -205,7 +262,7 @@
 		"Boot jingle": {
 			"tab": "General",
 			"default": "Match color skin",
-			"description": "Played once when the Steam UI loads (needs UI sounds). By default it matches the Palette setting's era; or pick a cover or Random. The covers are your own files in jingles/local/ (git-ignored, never shipped); without them it stays silent.",
+			"description": "Played once when the Steam UI loads (needs UI sounds). By default it matches the Palette setting's era; or pick a cover or Random. Auto and Random play the short jingles; the Long Way cuts play the whole file and must be picked here. The covers are your own files in jingles/local/ (git-ignored, never shipped); without them it stays silent.",
 			"values": {
 				"Match color skin": {
 					"TargetCss": {
@@ -247,12 +304,68 @@
 						"src": "css/jingle/local-2.css"
 					}
 				},
-				"DS9": {
+				"First Contact": {
 					"TargetCss": {
 						"affects": [
 							"^Steam$"
 						],
 						"src": "css/jingle/local-3.css"
+					}
+				},
+				"Voyager": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "css/jingle/local-4.css"
+					}
+				},
+				"Original series (Long Way)": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "css/jingle/local-5.css"
+					}
+				},
+				"TNG (Long Way)": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "css/jingle/local-6.css"
+					}
+				},
+				"First Contact (Long Way)": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "css/jingle/local-7.css"
+					}
+				},
+				"Voyager (Long Way)": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "css/jingle/local-8.css"
+					}
+				}
+			}
+		},
+		"Disable startup intro": {
+			"tab": "General",
+			"default": "no",
+			"description": "Skips the boot animation when Steam starts. Steam's Reduce Motion setting leaves it alone, so this is the switch for it. The Boot jingle still plays unless that is set to None.",
+			"values": {
+				"no": {},
+				"yes": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "css/intro/off.css"
 					}
 				}
 			}

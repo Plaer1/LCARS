@@ -1,80 +1,135 @@
 /* LCARSv2 popup-window menus (root menus, SuperNav hover menus, account and
- * notification menus). Bank menus fly out beside their button (js/flyouts.js)
- * and are drawn as a bracket in that button's color, open to the right, so
- * each reads as its bank segment extending sideways into a panel. */
+ * notification menus). Bank menus fly out beside their button (js/flyouts.js);
+ * the panel shape, rows and states come from css/menus.css. Here: each menu's
+ * colour, the larger popup rows, and the account and notification menus. */
 @import url('tokens.css');
 @import url('menus.css');
 @import url('bank-motion.css');
 @import url('extendium-popup.css');
 @import url('window-corners.css');
 @import url('scrollbars.css');
+@import url('contrast.css');
 
 * { transition-duration: 0s !important; }
 
 html.MillenniumWindow_ContextMenu { --lc-ext: var(--lc-lavender); }
 
-/* Same colors as the bank segments that open them. */
+/* Menu windows are opaque unless Change Window Params creates them (its "Include menus" option,
+ * off by default): Steam gives them TransparentParentWindow but not browserType 4, so the
+ * desktop never shows through. A rounded bracket left black wedges at its two outer corners
+ * (round 10, desktop capture of the Steam menu). The bracket squares off into the window's
+ * corners unless js/popups.js has marked the window see-through (html.lc-transparent). */
+html.MillenniumWindow_ContextMenu:not(.lc-transparent) .PP7LM0Ow1K5qkR8WElLpt { border-radius: 0 !important; }
+
+/* Same colors as the bank segments that open them, so each bank menu reads as its
+ * segment's column carried on sideways into a panel. */
 html.Store_Supernav, html.Steam_Root_Menu { --lc-ext: var(--lc-peach); }
 html.Library_Supernav { --lc-ext: var(--lc-lavender); }
 html.Community_Supernav, html.View_Root_Menu, html.Help_Root_Menu { --lc-ext: var(--lc-lilac); }
-html.Profile_Supernav { --lc-ext: var(--lc-coral); }
+html.Profile_Supernav, html.Account_Menu { --lc-ext: var(--lc-coral); }
 html.Friends_Root_Menu, html.Games_Root_Menu { --lc-ext: var(--lc-steel); }
 
-/* The bracket: a thick left rail, thin top and base arms, curved outer
- * corners. The top arm meets the button edge-on. */
-html.MillenniumWindow_ContextMenu .PP7LM0Ow1K5qkR8WElLpt {
-	border-radius: 0 0 0 22px !important;
-	box-shadow:
-		inset 14px 0 0 var(--lc-ext),
-		inset 0 6px 0 var(--lc-ext),
-		inset 0 -6px 0 var(--lc-ext) !important;
+/* Title rail (overhaul O4): the top arm thickens into a rail that the menu's name interrupts at
+ * its right end, followed by a detached cap, as on the TNG access panels (LCARS COMPUTER
+ * ACCESS 54 • ONLINE). Menus without a name of their own keep the cap alone. */
+html.MillenniumWindow_ContextMenu { --lc-marm: 16px; --lc-menu-title: ''; }
+html.Steam_Root_Menu { --lc-menu-title: 'Steam'; }
+html.View_Root_Menu { --lc-menu-title: 'View'; }
+html.Friends_Root_Menu { --lc-menu-title: 'Friends'; }
+html.Games_Root_Menu { --lc-menu-title: 'Games'; }
+html.Help_Root_Menu { --lc-menu-title: 'Help'; }
+html.Store_Supernav { --lc-menu-title: 'Store'; }
+html.Library_Supernav { --lc-menu-title: 'Library'; }
+html.Community_Supernav { --lc-menu-title: 'Community'; }
+html.Profile_Supernav { --lc-menu-title: 'Personnel'; }
+html.Account_Menu { --lc-menu-title: 'Account access'; }
+html.Notifications_Menu { --lc-menu-title: 'Subspace log'; }
+html.MillenniumWindow_ContextMenu ._2EstNjFIIZm_WUSKm5Wt7n { padding-top: 22px !important; }
+html.MillenniumWindow_ContextMenu ._2EstNjFIIZm_WUSKm5Wt7n::before {
+	content: var(--lc-menu-title);
+	display: block;
+	width: fit-content;
+	min-width: 0;
+	height: 16px;
+	box-sizing: border-box;
+	margin: -22px -8px 6px auto; /* up over the arm, out to the frame's right edge */
+	padding: 0 26px 0 8px;
+	/* Black over the arm from the title to the frame's edge, holding the cap: a 6 px block and a
+	 * half disc. (A rounded border would show the arm behind its corners, not black.) */
+	background:
+		linear-gradient(var(--lc-mc, var(--lc-lavender)), var(--lc-mc, var(--lc-lavender))) right 8px top 0 / 6px 100% no-repeat,
+		radial-gradient(circle at 0 50%, var(--lc-mc, var(--lc-lavender)) 7.5px, transparent 8px) right 0 top 0 / 8px 16px no-repeat,
+		var(--lc-black);
+	color: var(--lc-mc, var(--lc-lavender));
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 16px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	white-space: nowrap;
 }
 
-html.MillenniumWindow_ContextMenu ._2EstNjFIIZm_WUSKm5Wt7n,
-html.MillenniumWindow_ContextMenu ._3pofGqV0buiKAfMPEs3_82 {
-	padding: 10px 6px 12px 14px !important;
-}
-
-/* Menus the bank opens: the frame is on the right and open toward the bank, so each
- * slides out from behind the bank (css/bank-motion.css) instead of sitting beside it. */
-:is(html.Store_Supernav, html.Library_Supernav, html.Community_Supernav, html.Profile_Supernav, html.Steam_Root_Menu, html.View_Root_Menu, html.Friends_Root_Menu, html.Games_Root_Menu, html.Help_Root_Menu) .PP7LM0Ow1K5qkR8WElLpt {
-	border-radius: 0 0 22px 0 !important;
-	box-shadow:
-		inset -14px 0 0 var(--lc-ext),
-		inset 0 6px 0 var(--lc-ext),
-		inset 0 -6px 0 var(--lc-ext) !important;
-}
-:is(html.Store_Supernav, html.Library_Supernav, html.Community_Supernav, html.Profile_Supernav, html.Steam_Root_Menu, html.View_Root_Menu, html.Friends_Root_Menu, html.Games_Root_Menu, html.Help_Root_Menu) :is(._2EstNjFIIZm_WUSKm5Wt7n, ._3pofGqV0buiKAfMPEs3_82) {
-	padding: 10px 14px 12px 6px !important;
-}
-
-/* Rows: roomy targets, label low-left, gold fill under the pointer. */
+/* Rows: roomy targets, label low-left like the bank's labels. */
 html.MillenniumWindow_ContextMenu ._1n7Wloe5jZ6fSuvV18NNWI {
-	min-height: 34px !important;
-	padding: 0 22px 5px 14px !important;
+	min-height: 32px !important;
+	padding-top: 0 !important;
+	padding-right: 22px !important;
+	padding-bottom: 5px !important;
 	display: flex !important;
 	align-items: flex-end !important;
 	font-size: 17px !important;
 	letter-spacing: .07em !important;
-	box-shadow: none !important;
-	border-bottom: 2px solid var(--lc-surface) !important;
 	box-sizing: border-box;
 }
 
-html.MillenniumWindow_ContextMenu ._1n7Wloe5jZ6fSuvV18NNWI:hover,
-html.MillenniumWindow_ContextMenu ._1n7Wloe5jZ6fSuvV18NNWI.gpfocus {
-	background: var(--lc-gold) !important;
-	color: var(--lc-black) !important;
-	border-bottom-color: var(--lc-gold) !important;
-	box-shadow: inset 8px 0 0 var(--lc-ink) !important;
+html.MillenniumWindow_ContextMenu ._1n7Wloe5jZ6fSuvV18NNWI._2RlEO6dx1vo3OB7EFJnzDi { padding-right: 34px !important; }
+
+/* Account menu: the account name in gold, not Steam blue. */
+html.MillenniumWindow_ContextMenu .AccountName { color: var(--lc-gold) !important; }
+html.MillenniumWindow_ContextMenu ._1n7Wloe5jZ6fSuvV18NNWI:is(:hover, .gpfocus) .AccountName { color: var(--lc-black) !important; }
+
+/* Notifications menu: no rows, so the contents clear the column themselves. The header is a
+ * gold title with a peach command cap; each notification is a black plate in the register. */
+html.Notifications_Menu ._2EstNjFIIZm_WUSKm5Wt7n { padding-left: calc(var(--lc-mcol, 34px) + 8px) !important; }
+
+html.Notifications_Menu .NotificationHeader { padding: 0 0 6px !important; background: transparent !important; }
+html.Notifications_Menu .AllNotificationsTitle {
+	color: var(--lc-gold) !important;
+	font-size: 20px !important;
+	font-weight: 500 !important;
+	letter-spacing: .1em !important;
+	text-transform: uppercase;
 }
 
-/* Separators: a 10px black slice with a short tick in the menu's color. */
-html.MillenniumWindow_ContextMenu ._1n7Wloe5jZ6fSuvV18NNWI.Separator,
-html.MillenniumWindow_ContextMenu hr {
-	height: 10px !important;
-	min-height: 0 !important;
-	padding: 0 !important;
+html.Notifications_Menu .AllNotificationsButton {
+	background: var(--lc-peach) !important;
+	color: var(--lc-black) !important;
 	border: 0 !important;
-	background: linear-gradient(90deg, var(--lc-ext) 0 30px, transparent 30px) 0 50% / 100% 3px no-repeat var(--lc-black) !important;
+	border-radius: 0 13px 13px 0 !important;
+	box-shadow: none !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: .08em !important;
+	text-transform: uppercase;
+	padding: 4px 14px 3px 10px !important;
+}
+html.Notifications_Menu .AllNotificationsButton:is(:hover, :focus-visible, .gpfocus) { background: var(--lc-gold) !important; }
+
+html.Notifications_Menu .NotificationsMenuScrollable :is(.Panel, [class*="Template"]) {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 0 -2px 0 var(--lc-surface) !important;
+	color: var(--lc-ink) !important;
+	font-size: 15px !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+html.Notifications_Menu .NotificationsMenuScrollable :is(.Panel, [class*="Template"]) * { color: inherit !important; fill: currentColor !important; }
+html.Notifications_Menu .PinnedBody { font-size: 15px !important; }
+html.Notifications_Menu .NotificationsMenuScrollable :is(.Panel, [class*="Template"]):is(:hover, :focus-visible, .gpfocus) {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+	box-shadow: none !important;
 }

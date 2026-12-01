@@ -30,6 +30,32 @@ html.MillenniumWindow_MainSteamWindow:not(.lc-shell) body::before, html:has(#lc-
 	z-index: -1;
 	background: var(--lc-black);
 }
+/* Before the intro (round 11): until js/boot.js has put up the overlay (at a cold start the
+ * window showed a plain black outline for 1.2 s, then the shell's half-built bank for 2 s), a
+ * standby well covers the window: black, clipped to the console outline, with the intro's
+ * lavender scan line already sweeping. Gated on html.lc-boot-cover, which only js/boot.js sets
+ * when its module loads, so a window still running an older boot.js never shows it on a CSS hot
+ * reload (parent, round 11). The cover therefore starts when boot.js loads, not at first paint;
+ * the 1.2 s black outline before that stays (it is the intro's own black well, clipped).
+ * js/boot.js swaps lc-boot-cover for lc-boot-done once the overlay is up, or at once when the
+ * intro is off or this is not the window that boots. If the overlay never comes, the cover hides
+ * itself after 12 s. */
+html.MillenniumWindow_MainSteamWindow.lc-boot-cover:not(.lc-boot-done) body { clip-path: var(--lc-window-clip, inset(0 0 0 0)); }
+html.MillenniumWindow_MainSteamWindow.lc-boot-cover:not(.lc-boot-done) body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 2147482999; /* under #lc-boot */
+	pointer-events: none;
+	background: linear-gradient(var(--lc-lavender), var(--lc-lavender)) 0 0 / 100% 2px no-repeat, var(--lc-black);
+	animation: lc-boot-standby .9s linear infinite, lc-boot-cover-off 0s 12s forwards;
+}
+@keyframes lc-boot-standby { to { background-position: 0 100vh, 0 0; } }
+@keyframes lc-boot-cover-off { to { visibility: hidden; } }
+@container style(--lc-intro: "off") {
+	html.MillenniumWindow_MainSteamWindow.lc-boot-cover:not(.lc-boot-done) body::after { display: none; }
+}
+
 ._2YwTwqFtU04JgwfzXSAcSV, ._3pXasCUulX4jjqO79s4q_F, ._3sa1NXudhvcc1U7HrlLdNQ { background: var(--lc-black) !important; }
 ._39-WTtOSEPJqAEjOcNGE3j { display: none !important; }
 
@@ -53,12 +79,12 @@ html:has(#lc-boot) #lc-debug-host { visibility: hidden !important; }
 /* Handover (js/boot.js HANDOVER): only the centre swipes off. The frame stays: its blocks
  * match the real ones under them, so fading them out reads as the labels fading in. */
 #lc-boot.out { pointer-events: none; }
-#lc-boot.out:not(.still) .b-center { animation: lc-boot-wipe-off .36s steps(14, end) both; }
-#lc-boot.out:not(.still) .b-top,
-#lc-boot.out:not(.still) .b-elbow,
-#lc-boot.out:not(.still) .b-bank,
-#lc-boot.out:not(.still) .b-rail,
-#lc-boot.out:not(.still) .b-frame { animation: lc-boot-labels .4s .32s ease both; }
+#lc-boot.out .b-center { animation: lc-boot-wipe-off .36s steps(14, end) both; }
+#lc-boot.out .b-top,
+#lc-boot.out .b-elbow,
+#lc-boot.out .b-bank,
+#lc-boot.out .b-rail,
+#lc-boot.out .b-frame { animation: lc-boot-labels .4s .32s ease both; }
 
 @keyframes lc-boot-wipe-off { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
 @keyframes lc-boot-labels { to { opacity: 0; } }
@@ -132,7 +158,7 @@ html:has(#lc-boot) #lc-debug-host { visibility: hidden !important; }
 
 .b-top span { letter-spacing: inherit; animation: lc-boot-appear .4s 1.05s both; }
 
-.b-bar { left: 0; right: 533px; background: var(--lc-dept, var(--lc-lavender)); }
+.b-bar { left: 0; right: 516px; background: var(--lc-dept, var(--lc-lavender)); }
 
 .b-top .b-title {
 	left: var(--title-at);
@@ -165,14 +191,22 @@ html:has(#lc-boot) #lc-debug-host { visibility: hidden !important; }
 .b-ops, .b-shelves { padding: 0 14px 5px; font-size: 17px; letter-spacing: .1em; }
 .b-ops { left: 319px; width: 56px; background: var(--lc-gold); }
 .b-shelves { left: 380px; width: 88px; background: var(--lc-steel); }
+#lc-boot[data-mode="shelves"] .b-ops { background: var(--lc-steel); } /* the current view is lit from the start, as on the real toggle */
+#lc-boot[data-mode="shelves"] .b-shelves { background: var(--lc-gold); }
 .b-news, .b-alerts, .b-big { padding: 0 12px 4px; font-size: 15px; letter-spacing: .08em; }
-.b-news { right: 456px; width: 72px; background: var(--lc-lilac); }
-.b-alerts { right: 370px; width: 81px; background: var(--lc-peach); }
-.b-account { right: 235px; width: 130px; padding: 0 12px 4px; font-size: 14px; background: var(--lc-lilac); }
-.b-big { right: 116px; width: 114px; background: var(--lc-steel); }
-.b-controls { right: 0; width: 111px; background: var(--lc-coral); border-radius: 0 calc(var(--lc-rail) / 2) calc(var(--lc-rail) / 2) 0; }
+.b-news { right: 439px; width: 72px; background: var(--lc-lilac); }
+.b-alerts { right: 353px; width: 81px; background: var(--lc-peach); }
+.b-account { right: 218px; width: 130px; padding: 0 12px 4px; font-size: 14px; background: var(--lc-lilac); }
+.b-big { right: 99px; width: 114px; background: var(--lc-steel); }
+/* the shell's window-control cap is peach (css/frame.css): no coral-to-peach switch at the handover */
+.b-min { right: 66px; width: 28px; background: var(--lc-peach); }
+.b-max { right: 33px; width: 28px; background: var(--lc-lilac); }
+.b-close { right: 0; width: 28px; background: var(--lc-coral); border-radius: 0 calc(var(--lc-rail) / 2) calc(var(--lc-rail) / 2) 0; }
+html.lc-mac .b-min { background: var(--lc-mac-min); }
+html.lc-mac .b-max { background: var(--lc-mac-max); }
+html.lc-mac .b-close { background: var(--lc-mac-close); }
+html.lc-shell:not(.lc-transparent) .b-close { border-top-right-radius: 0; }
 
-#lc-boot.still .b-beam { transform: scaleX(var(--sliver)); }
 
 @keyframes lc-boot-wipe-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes lc-boot-wipe-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
@@ -419,11 +453,3 @@ html:has(#lc-boot) #lc-debug-host { visibility: hidden !important; }
 @media (max-width: 1180px) { .b-stream { display: none; } }
 @media (max-width: 960px), (max-height: 520px) { .b-widgets { display: none; } }
 
-/* Reduced motion: a static card for a moment, then gone. */
-#lc-boot.still *, #lc-boot.still { animation: none !important; }
-#lc-boot.still .b-bank i:nth-child(n) { background: var(--seg); }
-#lc-boot.still.out { opacity: 0; }
-
-@media (prefers-reduced-motion: reduce) {
-	#lc-boot * { animation: none !important; }
-}

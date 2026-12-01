@@ -1,0 +1,19 @@
+/* LCARSv2 palette preset: Romulan.
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Romulan screens (11 panels): tan keys, salmon blocks, cyan-teal frames, pink inner frame, mint and green keys, deep green plate.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
+
+/* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
+:root:root {
+	--lc-palette-jingle: "local:2"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #dff5f4;
+	--lc-gold: #d1a064;
+	--lc-peach: #fdcfc2;
+	--lc-lavender: #18d7d2;
+	--lc-coral: #dc5380;
+	--lc-lilac: #7ccea2;
+	--lc-steel: #4b886c;
+	--lc-surface: #04311e;
+	--lc-disabled: #6f8c80;
+}

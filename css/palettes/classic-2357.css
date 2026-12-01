@@ -6,12 +6,14 @@
 /* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
 :root:root {
 	--lc-palette-jingle: "local:2"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #fff3db;
 	--lc-gold: #ff9933;
 	--lc-peach: #ffcc99;
 	--lc-lavender: #99ccff;
 	--lc-coral: #cc99cc;
-	--lc-lilac: #b5a3e8;
+	--lc-lilac: #b1a4ed;
 	--lc-steel: #4b78d2;
 	--lc-surface: #1f1a24;
-	--lc-disabled: #806480;
+	--lc-disabled: #866c86;
 }

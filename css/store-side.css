@@ -1,469 +1,145 @@
-/* LCARSv2 S12 store side pages: cart, wishlist, search, app reviews.
- * Cart and wishlist share body.r0DFA3TwTH8- (and their React header), so the
- * header rules sit on that body class and the page content rules use hashed
- * classes that exist on one page only. Search and reviews scope by body.search_page
- * and body.app. Tokens only; Steam's own motion is zeroed by store.css. */
 
-/* ------------------------------------------------ header (cart, wishlist)
- * These pages build their own React header, so store.css's segment rules
- * miss it and it stays Steam blue. Same segments as the front page. */
 
-body.r0DFA3TwTH8-,
-body.r0DFA3TwTH8- #StoreTemplate,
-body.r0DFA3TwTH8- ._68SYvTNlZNs-,
-body.r0DFA3TwTH8- .otLXAz3VIiY-,
-body.r0DFA3TwTH8- section.jGMVnjZbmZM-,
-body.r0DFA3TwTH8- .v3B63V0zBTo-,
-body.r0DFA3TwTH8- .WCG-2-OYepA-,
-body.r0DFA3TwTH8- ._1T0orHOy3Sc-,
-body.r0DFA3TwTH8- .rGuH1gD4ryg-,
-body.r0DFA3TwTH8- .t-LlQicBZjE- {
-	background: var(--lc-black) !important;
-	background-image: none !important;
-}
 
-body.r0DFA3TwTH8- .WCG-2-OYepA-,
-body.r0DFA3TwTH8- ._1T0orHOy3Sc- { box-shadow: none !important; }
 
-/* Departments: four segments then More, each a fill with black ink. */
-body.r0DFA3TwTH8- .Arq9lUyXVpM- { gap: var(--lc-slice) !important; }
-body.r0DFA3TwTH8- .Arq9lUyXVpM- > button,
-body.r0DFA3TwTH8- .fqnYTxNXL9w- > button {
-	--lc-seg: var(--lc-lavender);
-	align-self: flex-start !important;
-	margin: 6px 0 0 0 !important;
-	height: 40px !important;
-	padding: 0 10px 4px 16px !important;
-	background: var(--lc-seg) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
-	box-shadow: none !important;
-	font-size: 16px !important;
-	font-weight: 600 !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	white-space: nowrap;
-	align-items: flex-end !important;
-}
 
-body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(1) { --lc-seg: var(--lc-peach); border-radius: 20px 0 0 20px !important; padding-left: 24px !important; }
-body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(2) { --lc-seg: var(--lc-lilac); }
-body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(3) { --lc-seg: var(--lc-steel); }
-body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(4) { --lc-seg: var(--lc-lavender); }
-body.r0DFA3TwTH8- .fqnYTxNXL9w- > button { --lc-seg: var(--lc-coral); }
 
-body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:hover,
-body.r0DFA3TwTH8- .fqnYTxNXL9w- > button:hover { --lc-seg: var(--lc-gold); }
 
-body.r0DFA3TwTH8- .Arq9lUyXVpM- button *,
-body.r0DFA3TwTH8- .fqnYTxNXL9w- > button * { color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- .Arq9lUyXVpM- button svg *,
-body.r0DFA3TwTH8- .fqnYTxNXL9w- > button svg * { fill: var(--lc-black) !important; }
 
-/* Search field: a well with a lavender frame, gold when focused. */
-body.r0DFA3TwTH8- form._5fxF1NcznNc- { background: var(--lc-black) !important; border-radius: 0 !important; }
-body.r0DFA3TwTH8- ._5fxF1NcznNc- .-hkvZFcHSmg- {
-	background: var(--lc-black) !important;
-	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
-	border-radius: 0 !important;
-}
-body.r0DFA3TwTH8- ._5fxF1NcznNc- .-hkvZFcHSmg-:focus-within { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
-body.r0DFA3TwTH8- input.S-0LcpbLAf8- {
-	color: var(--lc-ink) !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	font-size: 15px !important;
-}
-body.r0DFA3TwTH8- input.S-0LcpbLAf8-::placeholder { color: var(--lc-disabled) !important; }
-body.r0DFA3TwTH8- button.et-RRc3JMu8- { background: var(--lc-lavender) !important; border-radius: 0 !important; }
-body.r0DFA3TwTH8- button.et-RRc3JMu8-:hover { background: var(--lc-gold) !important; }
-body.r0DFA3TwTH8- button.et-RRc3JMu8- svg *, body.r0DFA3TwTH8- button.et-RRc3JMu8- path { fill: var(--lc-black) !important; }
 
-/* Suggestions drop: a black plate under a lavender rail, commands in peach. */
-body.r0DFA3TwTH8- [id^="searchSuggestions_"] {
-	background: var(--lc-black) !important;
-	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
-	border-radius: 0 !important;
-}
-body.r0DFA3TwTH8- [id^="searchSuggestions_"] a { background: var(--lc-peach) !important; border-radius: 0 !important; }
-body.r0DFA3TwTH8- [id^="searchSuggestions_"] a { color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- [id^="searchSuggestions_"] a:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- [id^="searchSuggestions_"] a * { color: var(--lc-black) !important; text-transform: uppercase; letter-spacing: .06em; }
-body.r0DFA3TwTH8- [id^="searchSuggestions_"] * { color: var(--lc-black) !important; }
 
-/* The supernav sits under the rail; keep its text off Steam blue anyway. */
-body.r0DFA3TwTH8- nav._3xhf62uevQo- a { color: var(--lc-lavender) !important; }
 
-/* Wishlist and cart caps: peach then gold, the rail's outward ends. */
-body.r0DFA3TwTH8- ._5LVptMyFAZw- > a {
-	align-self: flex-start !important;
-	height: 40px !important;
-	margin: 6px 0 0 0 !important;
-	display: flex !important;
-	align-items: flex-end !important;
-	padding: 0 14px 4px !important;
-	border-radius: 0 !important;
-	box-shadow: none !important;
-	color: var(--lc-black) !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	font-size: 16px !important;
-	font-weight: 600 !important;
-}
-body.r0DFA3TwTH8- ._5LVptMyFAZw- > a:first-child { background: var(--lc-peach) !important; border-radius: 20px 0 0 20px !important; }
-body.r0DFA3TwTH8- ._5LVptMyFAZw- > a:last-child { background: var(--lc-gold) !important; border-radius: 0 20px 20px 0 !important; padding-right: 20px !important; }
-body.r0DFA3TwTH8- ._5LVptMyFAZw- > a:hover { background: var(--lc-ink) !important; }
-body.r0DFA3TwTH8- ._5LVptMyFAZw- > a * { color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- ._5LVptMyFAZw- > a svg * { fill: var(--lc-black) !important; }
 
-/* ------------------------------------------------------------- cart
- * Line items are register rows; the total is a gold readout; "Continue to
- * payment" is a gold cap. Only looked at, never clicked. */
 
-body.r0DFA3TwTH8- .OgjhAXUXuQw-,
-body.r0DFA3TwTH8- .OgjhAXUXuQw- * {
-	color: var(--lc-lilac) !important;
-	font-size: 12px !important;
-	letter-spacing: .12em !important;
-	text-transform: uppercase !important;
-}
-body.r0DFA3TwTH8- .OgjhAXUXuQw- a { color: var(--lc-lavender) !important; }
 
-body.r0DFA3TwTH8- .X7xBVzjXbzw- {
-	display: flex !important;
-	align-items: center;
-	gap: 12px;
-	color: var(--lc-lavender) !important;
-	font-size: 30px !important;
-	font-weight: 500 !important;
-	line-height: 1.1 !important;
-	letter-spacing: .06em !important;
-	text-transform: uppercase !important;
-}
-body.r0DFA3TwTH8- .X7xBVzjXbzw-::before {
-	content: '';
-	flex: 0 0 38px;
-	height: 18px;
-	background: var(--lc-lavender);
-	border-radius: 9px 0 0 9px;
-}
 
-/* Warning: gold bar, black caps. */
-body.r0DFA3TwTH8- .Px5OaOH5lTc- {
-	background: var(--lc-gold) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 20px 20px 0 !important;
-	box-shadow: inset 12px 0 0 var(--lc-black);
-	padding-left: 24px !important;
-	font-size: 15px !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-}
-body.r0DFA3TwTH8- .Px5OaOH5lTc- * { color: var(--lc-black) !important; }
 
-/* Line items: register rows with a lavender rail. */
-body.r0DFA3TwTH8- .i-xXuvHLioU-.Panel {
-	background: var(--lc-black) !important;
-	background-image: none !important;
-	box-shadow: inset 10px 0 0 var(--lc-lavender), inset 0 -2px 0 var(--lc-surface) !important;
-}
-body.r0DFA3TwTH8- .fDgifICDL4M- {
-	color: var(--lc-ink) !important;
-	font-size: 18px !important;
-	text-transform: uppercase;
-	letter-spacing: .04em;
-}
-body.r0DFA3TwTH8- .i-xXuvHLioU- a { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .04em; }
-body.r0DFA3TwTH8- .i-xXuvHLioU- sup { color: var(--lc-peach) !important; }
-body.r0DFA3TwTH8- .-nS4ZC0Bruo- { color: var(--lc-ink) !important; font-size: 18px !important; }
 
-body.r0DFA3TwTH8- .PwGZnF9BFA8- {
-	background: var(--lc-surface) !important;
-	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
-	border-radius: 0 14px 14px 0 !important;
-}
-body.r0DFA3TwTH8- .PwGZnF9BFA8- span { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .06em; }
 
-body.r0DFA3TwTH8- ._8IaR06zcRE4-,
-body.r0DFA3TwTH8- .BFDdk5e7x8k- {
-	color: var(--lc-lilac) !important;
-	text-transform: uppercase;
-	letter-spacing: .08em;
-}
-body.r0DFA3TwTH8- ._8IaR06zcRE4-:hover,
-body.r0DFA3TwTH8- .BFDdk5e7x8k-:hover { color: var(--lc-gold) !important; }
 
-/* Overlap warning: caps head in peach, body in readable prose. */
-body.r0DFA3TwTH8- .A5KVCw7vUiI- {
-	color: var(--lc-peach) !important;
-	font-size: 15px !important;
-	text-transform: uppercase;
-	letter-spacing: .08em;
-}
-body.r0DFA3TwTH8- ._2SE2pmscwUI-,
-body.r0DFA3TwTH8- ._2SE2pmscwUI- * {
-	color: var(--lc-ink) !important;
-	font-family: var(--lc-prose) !important;
-	font-size: 14px !important;
-	line-height: 1.45 !important;
-	letter-spacing: 0 !important;
-}
 
-/* Payment commands: secondary lilac cap, primary gold cap. */
-body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8- {
-	height: 36px;
-	border-radius: 0 18px 18px 0 !important;
-	box-shadow: none !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	font-weight: 600 !important;
-}
-body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8-.fkz-MePtKwI- { background: var(--lc-lilac) !important; color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8-.WPxeXV5lR1E- { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8- * { color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8-:hover { background: var(--lc-ink) !important; }
 
-body.r0DFA3TwTH8- .VVwUDw-BQqg- {
-	color: var(--lc-lilac) !important;
-	text-transform: uppercase;
-	letter-spacing: .08em;
-}
-body.r0DFA3TwTH8- .VVwUDw-BQqg-:hover { color: var(--lc-coral) !important; }
 
-/* Estimated total: gold readout block. */
-body.r0DFA3TwTH8- .i1XZFikuzME- {
-	background: var(--lc-black) !important;
-	background-image: none !important;
-	box-shadow: inset 12px 0 0 var(--lc-gold) !important;
-	padding-left: 24px !important;
-}
-body.r0DFA3TwTH8- .fWNjRJXvRgI- {
-	color: var(--lc-lilac) !important;
-	font-size: 14px !important;
-	text-transform: uppercase;
-	letter-spacing: .12em;
-}
-body.r0DFA3TwTH8- .n9HLAjXXhvI- {
-	color: var(--lc-gold) !important;
-	font-size: 26px !important;
-	line-height: 1 !important;
-	letter-spacing: .04em;
-}
-body.r0DFA3TwTH8- .bi47TlP7SSw- {
-	color: var(--lc-lilac) !important;
-	font-family: var(--lc-prose) !important;
-	font-size: 14px !important;
-	letter-spacing: 0 !important;
-}
 
-body.r0DFA3TwTH8- .nfxC9n3FRVE- { background: var(--lc-black) !important; }
-body.r0DFA3TwTH8- .FN7MZpXIvZw-,
-body.r0DFA3TwTH8- .YrxkWXNtDMU- {
-	font-family: var(--lc-prose) !important;
-	font-size: 15px !important;
-	letter-spacing: 0 !important;
-	line-height: 1.45 !important;
-	color: var(--lc-ink) !important;
-}
-body.r0DFA3TwTH8- .YrxkWXNtDMU- { font-size: 14px !important; color: var(--lc-lilac) !important; }
-body.r0DFA3TwTH8- .YrxkWXNtDMU- a { color: var(--lc-lavender) !important; }
 
-/* Recommendations: lavender caps head, black capsule plates. */
-body.r0DFA3TwTH8- ._2fWfeYh526c- {
-	display: flex !important;
-	align-items: center;
-	gap: 12px;
-	color: var(--lc-lavender) !important;
-	font-size: 22px !important;
-	text-transform: uppercase;
-	letter-spacing: .08em;
-}
-body.r0DFA3TwTH8- ._2fWfeYh526c-::before {
-	content: '';
-	flex: 0 0 38px;
-	height: 18px;
-	background: var(--lc-lavender);
-	border-radius: 9px 0 0 9px;
-}
-body.r0DFA3TwTH8- .gXsTTmkhkp8- { color: var(--lc-peach) !important; }
-body.r0DFA3TwTH8- .Y9w82-bhx7g- { color: var(--lc-lilac) !important; }
 
-/* ----------------------------------------------------------- wishlist
- * Rows are register entries: capsule, name, tags, review band, price block,
- * date added. Sort and filter become joined segments. Look only: never click
- * the grips, sort, Empty, Export, remove or Add to Cart. */
 
-body.r0DFA3TwTH8- .KFyvA5BJClc- h2 {
-	color: var(--lc-lavender) !important;
-	font-size: 32px !important;
-	font-weight: 500 !important;
-	letter-spacing: .06em !important;
-	text-transform: uppercase !important;
-}
-body.r0DFA3TwTH8- .mpKocPQdcN4- { box-shadow: 0 0 0 2px var(--lc-black), 0 0 0 4px var(--lc-lavender); }
 
-body.r0DFA3TwTH8- button.svelte-1j74s6o {
-	background: var(--lc-lilac) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 16px 16px 0 !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	font-weight: 600;
-}
-body.r0DFA3TwTH8- button.svelte-1j74s6o.destructive {
-	background: var(--lc-coral) !important;
-	border-radius: 16px 0 0 16px !important;
-}
-body.r0DFA3TwTH8- button.svelte-1j74s6o:hover { background: var(--lc-gold) !important; }
-body.r0DFA3TwTH8- button.svelte-1j74s6o.destructive:hover { background: var(--lc-ink) !important; }
 
-body.r0DFA3TwTH8- .BKhk6CZ5ib0- {
-	color: var(--lc-lilac) !important;
-	font-size: 12px !important;
-	letter-spacing: .12em;
-	text-transform: uppercase;
-}
 
-/* Filter bar: a search well, then joined sort segments. */
-body.r0DFA3TwTH8- input.QoJP0e0vzFA- {
-	background: var(--lc-black) !important;
-	box-shadow: inset 0 -2px 0 var(--lc-lavender) !important;
-	color: var(--lc-ink) !important;
-	border-radius: 0 !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-}
-body.r0DFA3TwTH8- input.QoJP0e0vzFA-:focus { box-shadow: inset 0 -2px 0 var(--lc-gold) !important; }
 
-body.r0DFA3TwTH8- .smdxg72XyCE- { gap: var(--lc-slice) !important; }
-body.r0DFA3TwTH8- .smdxg72XyCE- > button {
-	height: 38px !important;
-	background: var(--lc-lilac) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
-	box-shadow: none !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-	font-size: 14px !important;
-	font-weight: 600 !important;
-}
-body.r0DFA3TwTH8- .smdxg72XyCE- > button:first-child { background: var(--lc-lavender) !important; border-radius: 19px 0 0 19px !important; }
-body.r0DFA3TwTH8- .smdxg72XyCE- > button:last-child { background: var(--lc-steel) !important; border-radius: 0 19px 19px 0 !important; }
-body.r0DFA3TwTH8- .smdxg72XyCE- > button:hover { background: var(--lc-gold) !important; }
-body.r0DFA3TwTH8- .smdxg72XyCE- > button * { color: var(--lc-black) !important; }
-body.r0DFA3TwTH8- .smdxg72XyCE- > button svg * { fill: var(--lc-black) !important; stroke: var(--lc-black) !important; }
 
-/* Rows. */
-body.r0DFA3TwTH8- .PE-3oq-yIvg- {
-	background: var(--lc-black) !important;
-	background-image: none !important;
-	box-shadow: inset 12px 0 0 var(--lc-lavender), inset 0 -2px 0 var(--lc-surface) !important;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg-:hover { box-shadow: inset 12px 0 0 var(--lc-gold), inset 0 -2px 0 var(--lc-gold) !important; }
 
-/* Drag grip: a lavender tab with a black mark. */
-body.r0DFA3TwTH8- .PE-3oq-yIvg- > img:first-child {
-	background: var(--lc-lavender) !important;
-	filter: brightness(0) !important;
-	padding: 4px 3px;
-	box-sizing: border-box;
-}
 
-body.r0DFA3TwTH8- .PE-3oq-yIvg- img.TaL3HQOZ35g- { border-radius: 0 !important; box-shadow: none !important; }
 
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .I8vuMMV-osE- {
-	color: var(--lc-ink) !important;
-	text-transform: uppercase;
-	letter-spacing: .04em;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .I8vuMMV-osE-:hover { color: var(--lc-gold) !important; }
 
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .JmLh4Njn6Xg-,
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .TU39sK7r2pU-,
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .lgaj8WbBqtc-,
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .ZdGB16lKY0I- {
-	color: var(--lc-lilac) !important;
-	font-size: 11px !important;
-	text-transform: uppercase;
-	letter-spacing: .1em;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .nqLMv8j-iBw- {
-	color: var(--lc-ink) !important;
-	font-size: 12px !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-}
 
-/* Category and tag chips: peach for the category, lavender for tags. */
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .Vy3rNuKLunU- {
-	background: var(--lc-peach) !important;
-	color: var(--lc-black) !important;
-	border: 0 !important;
-	border-radius: 0 !important;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .U3ndjc3qoW8- {
-	background: var(--lc-lavender) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
-	text-transform: uppercase;
-	letter-spacing: .04em;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .U3ndjc3qoW8-:hover { background: var(--lc-gold) !important; }
 
-/* Review band: a surface plate with a gold verdict. */
-body.r0DFA3TwTH8- .PE-3oq-yIvg- ._0uIJq8Pia8Q- {
-	background: var(--lc-surface) !important;
-	color: var(--lc-gold) !important;
-	padding: 2px 8px;
-	text-transform: uppercase;
-	letter-spacing: .08em;
-	font-size: 12px !important;
-}
 
-/* Demo badge: peach, not Steam green. */
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .kkZ9PsIE60o- {
-	background: var(--lc-peach) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-}
 
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ- {
-	background: var(--lc-surface) !important;
-	border-radius: 0 !important;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ- span { color: var(--lc-lilac) !important; text-transform: uppercase; letter-spacing: .08em; }
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ-:hover { background: var(--lc-coral) !important; }
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ-:hover span { color: var(--lc-black) !important; }
 
-/* Price block: gold rail, ink price, gold cap for Add to Cart. */
-body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- {
-	background: var(--lc-black) !important;
-	box-shadow: inset 8px 0 0 var(--lc-gold);
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- .-HQzBzl6lqI- {
-	color: var(--lc-ink) !important;
-	font-size: 18px !important;
-	letter-spacing: .04em;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- > :not(.-HQzBzl6lqI-) {
-	background: var(--lc-gold) !important;
-	background-image: none !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 16px 16px 0 !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- > :not(.-HQzBzl6lqI-) * {
-	color: var(--lc-black) !important;
-	background: transparent !important;
-	background-image: none !important;
-}
-body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- > :not(.-HQzBzl6lqI-):hover { background: var(--lc-ink) !important; }
 
-/* Unavailable items keep the red-alert colour. */
-body.r0DFA3TwTH8- .BJZT09Z-vCI- { color: var(--lc-coral) !important; text-transform: uppercase; letter-spacing: .04em; font-size: 13px !important; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ------------------------------------------------------------- search
  * Results are register rows; the right column is a bank of collapsible
@@ -552,6 +228,8 @@ body.search_page .ds_flag.ds_owned_flag {
 	border-radius: 0 !important;
 }
 
+/* Filter row counts (tag, Deck and feature rows): Steam's half-white, lavender like the visible ones. */
+.tab_filter_control_count { color: var(--lc-lavender) !important; }
 /* Filter column: block headers are segments, bodies are registers with a rail. */
 body.search_page #additional_search_options .block_header {
 	background: var(--lc-lavender) !important;
@@ -585,8 +263,19 @@ body.search_page #additional_search_options .tab_filter_control_label {
 }
 body.search_page #additional_search_options .tab_filter_control:hover,
 body.search_page #additional_search_options .tab_filter_control:hover .tab_filter_control_label { color: var(--lc-gold) !important; }
+/* Page title over the results ("Specials", "Search results"): gold caps like every store title. */
+h2.pageheader { color: var(--lc-gold) !important; font-weight: 500 !important; text-transform: uppercase; letter-spacing: .05em; }
+/* A checked filter row: Steam fills it with a blue gradient; a gold row with black ink. */
+body.search_page #additional_search_options .tab_filter_control_row.checked { background: var(--lc-gold) !important; background-image: none !important; }
+body.search_page #additional_search_options .tab_filter_control_row.checked,
+body.search_page #additional_search_options .tab_filter_control_row.checked * { color: var(--lc-black) !important; }
 /* Steam's price slider is a native range input: its track takes the accent. */
 body.search_page #additional_search_options .range_input:not([class*="as-"]) { accent-color: var(--lc-lavender); }
+/* Steam draws this slider itself (appearance: none) in its blue: a lavender track and a gold
+ * marker block, the scale's marker (element:scale). The thumb still shows the chosen price. */
+body.search_page #additional_search_options .range_input:not([class*="as-"]) { background: var(--lc-lavender) !important; background-image: none !important; }
+body.search_page #additional_search_options .range_input:not([class*="as-"])::-webkit-slider-runnable-track { background: transparent !important; background-image: none !important; }
+body.search_page #additional_search_options .range_input:not([class*="as-"])::-webkit-slider-thumb { background: var(--lc-gold) !important; border: 2px solid var(--lc-black) !important; border-radius: 0 !important; box-shadow: none !important; }
 body.search_page #additional_search_options .range_display:not([class*="as-"]) {
 	color: var(--lc-lilac) !important;
 	text-transform: uppercase;
@@ -602,11 +291,989 @@ body.search_page #additional_search_options input.search_filter_suggest {
 }
 body.search_page #additional_search_options input.search_filter_suggest:focus { box-shadow: inset 0 -2px 0 var(--lc-gold) !important; }
 
+/* ------------------------------------------------ overhaul 2026-11-25 (O2): search flow
+ * element:search: the query field is SEARCH PARAMETERS, a status line names the system over the
+ * results, rows are a register with the real item id as their code, review verdicts are lamps,
+ * and no results is a bracketed SEARCH NEGATIVE state message. */
+body.search_page .searchbar_left { position: relative; padding-top: 18px; }
+body.search_page .searchbar_left::before {
+	content: 'Search parameters:';
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: var(--lc-peach);
+	font-family: var(--lc-font);
+	font-size: 12px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+body.search_page .searchbar_left input.text { font-size: 18px !important; border-left: 12px solid var(--lc-lavender) !important; border-radius: 6px 0 0 6px !important; }
+body.search_page .searchbar_left input.text:focus { border-left-color: var(--lc-gold) !important; }
+body.search_page .searchbar_left button { border-radius: 0 14px 14px 0 !important; }
+
+body.search_page #search_result_container { position: relative; padding-top: 22px; }
+body.search_page #search_result_container::before {
+	content: 'Search mode enabled · library computer access and retrieval system';
+	position: absolute;
+	top: 2px;
+	right: 0;
+	color: var(--lc-lilac);
+	font-family: var(--lc-font);
+	font-size: 11px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+
+/* Rows: lavender row block, the item id as a small code under the price, a gold end block on hover. */
+body.search_page a.search_result_row { position: relative; }
+body.search_page a.search_result_row::after {
+	content: 'ID ' attr(data-ds-appid) attr(data-ds-packageid) attr(data-ds-bundleid);
+	position: absolute;
+	right: 14px;
+	bottom: 3px;
+	color: var(--lc-disabled);
+	font-family: var(--lc-font);
+	font-size: 10px;
+	line-height: 1;
+	letter-spacing: .14em;
+	pointer-events: none;
+}
+body.search_page a.search_result_row:hover::after { color: var(--lc-gold); }
+body.search_page a.search_result_row:nth-child(4n+2) { box-shadow: inset 10px 0 0 var(--lc-lilac), inset 0 -2px 0 var(--lc-surface) !important; }
+body.search_page a.search_result_row:nth-child(4n+3) { box-shadow: inset 10px 0 0 var(--lc-steel), inset 0 -2px 0 var(--lc-surface) !important; }
+body.search_page a.search_result_row:nth-child(4n) { box-shadow: inset 10px 0 0 var(--lc-peach), inset 0 -2px 0 var(--lc-surface) !important; }
+body.search_page a.search_result_row:hover { box-shadow: inset 14px 0 0 var(--lc-gold), inset -8px 0 0 var(--lc-gold), inset 0 -2px 0 var(--lc-gold) !important; }
+body.search_page .search_capsule img { border-radius: 0 !important; }
+
+/* Review verdict: a round lamp in the verdict's role (the tooltip keeps the words). */
+.search_review_summary {
+	display: inline-block !important;
+	width: 12px !important;
+	height: 12px !important;
+	margin-top: 4px;
+	background: var(--lc-lavender) !important;
+	background-image: none !important;
+	border-radius: 50% !important;
+	box-shadow: 0 0 0 2px var(--lc-black), 0 0 0 3px var(--lc-surface) !important;
+}
+.search_review_summary.positive { background: var(--lc-gold) !important; }
+.search_review_summary.mixed { background: var(--lc-peach) !important; }
+.search_review_summary.negative { background: var(--lc-coral) !important; }
+
+/* Pager: page numbers as small numbered blocks. */
+body.search_page .search_pagination { color: var(--lc-lilac) !important; text-transform: uppercase; letter-spacing: .1em; }
+body.search_page .search_pagination_right a {
+	display: inline-block;
+	min-width: 22px;
+	padding: 2px 6px;
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	text-align: center;
+	text-decoration: none;
+}
+body.search_page .search_pagination_right a:hover { background: var(--lc-gold) !important; }
+
+/* No results: the well holds a bracketed state message (element:state-message, Voyager tall
+ * square brackets). The real Steam sentence stays under the big words. */
+body.search_page .search_results:not(:has(.search_result_row)) .search_results_count {
+	position: relative;
+	margin: 30px 0 !important;
+	padding: 34px 40px 30px !important;
+	text-align: right;
+	color: var(--lc-lilac) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 16px !important;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	background:
+		linear-gradient(var(--lc-lavender), var(--lc-lavender)) left top / 12px 100% no-repeat,
+		linear-gradient(var(--lc-lavender), var(--lc-lavender)) left top / 46px 8px no-repeat,
+		linear-gradient(var(--lc-lavender), var(--lc-lavender)) left bottom / 46px 8px no-repeat,
+		linear-gradient(var(--lc-lavender), var(--lc-lavender)) right top / 12px 100% no-repeat,
+		linear-gradient(var(--lc-lavender), var(--lc-lavender)) right top / 46px 8px no-repeat,
+		linear-gradient(var(--lc-lavender), var(--lc-lavender)) right bottom / 46px 8px no-repeat,
+		var(--lc-black) !important;
+}
+body.search_page .search_results:not(:has(.search_result_row)) .search_results_count::before {
+	content: 'Search negative';
+	display: block;
+	color: var(--lc-gold);
+	font-size: 64px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: .05em;
+}
+body.search_page .search_results:not(:has(.search_result_row)) .search_results_count::after {
+	content: 'No matching files found';
+	display: block;
+	margin-top: 6px;
+	color: var(--lc-peach);
+	font-size: 20px;
+	letter-spacing: .12em;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* The summary block: a lavender bracket instead of Steam's two hairlines (note 31). */
+body.app #app_reviews_hash :is(div[data-featuretarget="appreviews"] > div:nth-child(1) > div:nth-child(2)) {
+	position: relative;
+	padding-left: 22px;
+	box-shadow: inset 12px 0 0 var(--lc-lavender);
+	border-radius: 0 0 0 22px;
+}
+
+
+body.app #app_reviews_hash :is(.page_content div[aria-label="Filter options"]) { background: transparent !important; }
+body.app #app_reviews_hash button:is(div[data-featuretarget="appreviews"] > div > div > button) { /* Filters */
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 13px 13px 0 !important;
+}
+body.app #app_reviews_hash button:is(div[data-featuretarget="appreviews"] > div > div > button) * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+body.app #app_reviews_hash button:is(div[data-featuretarget="appreviews"] > div > div > button):hover { background: var(--lc-gold) !important; }
+
+/* "In Steam Family library" (note 27): a flat lilac lamp, not Steam's blue gradient. */
+.package_in_library_flag {
+	background: var(--lc-lilac) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 9px 9px 0 !important;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	font-family: var(--lc-font) !important;
+}
+.package_in_library_flag.in_own_library { background: var(--lc-gold) !important; }
+.package_in_library_flag * { color: var(--lc-black) !important; }
+
+@keyframes lc-s12-entry {
+	from { opacity: 0; transform: translateX(12px); }
+	to { opacity: 1; transform: none; }
+}
+
+
+
+/* Steam's "ignored" flag on capsules (every store page): dim, like disabled records. */
+.ds_flag.ds_ignored_flag {
+	background-color: var(--lc-disabled) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+}
+
+/* ------------------------------------------------ round 7 store pass (S6-D)
+ * Points Shop (body.rewards), News Hub (body.events_hub) and Charts: React apps
+ * with only hashed classes; navy and slate grounds become black and surface,
+ * Steam blue commands become LCARS caps. */
+
+/* Points Shop (#points_shop_root): hooked by structure, Steam's padding utility classes, roles
+ * and inline styles, not hashed classes. */
+#points_shop_root > div > .Panel > .Panel > .Panel > div:first-child { background: var(--lc-black) !important; background-image: none !important; }
+#points_shop_root .padding-left-large.padding-top-large.padding-right-large.padding-bottom-large > div:nth-child(3) { background: var(--lc-black) !important; background-image: none !important; }
+/* Side menu: the first of the two panels in its column. */
+#points_shop_root .padding-bottom-xlarge > .Panel:first-child:nth-last-child(2) { background: var(--lc-black) !important; box-shadow: inset 8px 0 0 var(--lc-lavender); border-radius: 0 !important; }
+#points_shop_root .padding-bottom-none.Panel > div:first-child { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .06em; }
+/* Item plates are role=button panels; the gradient sheen is the plate's second child. */
+#points_shop_root div.Panel[role="button"] { background: var(--lc-surface) !important; border-radius: 0 !important; }
+#points_shop_root div.Panel[role="button"] > div:nth-child(2) { background-image: none !important; }
+/* Hero title and tagline lines (gradient-clipped text in Steam's styles). */
+#points_shop_root .padding-bottom-xlarge > div:only-child > div:nth-child(2) > div { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--lc-peach) !important; }
+#points_shop_root .padding-bottom-xlarge > div:only-child > div:nth-child(2) > div:first-child { color: var(--lc-gold) !important; }
+#points_shop_root a > button.Focusable { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border: 0 !important; border-radius: 0 14px 14px 0 !important; text-transform: uppercase; letter-spacing: .06em; }
+#points_shop_root a > button.Focusable:hover { background: var(--lc-gold) !important; }
+
+/* News Hub: css/store-news.css. */
+
+/* Cart "Follow the creators": the Followed toggle is Steam blue. */
+.FollowButton.Followed { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 12px 12px 0 !important; }
+.FollowButton.Followed * { color: var(--lc-black) !important; fill: currentColor; }
+
+/* Account pages (body.account): navy section heads, the active side item and the page header band. */
+body.account .account_header_line { background: var(--lc-lavender) !important; background-image: none !important; color: var(--lc-black) !important; border-radius: 0 14px 14px 0 !important; }
+body.account .account_header_line * { color: var(--lc-black) !important; }
+body.account .nav_item.active { background: var(--lc-gold) !important; background-image: none !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+body.account .page_header_ctn,
+body.account .page_content_ctn { background: var(--lc-black) !important; background-image: none !important; }
+body.account a { color: var(--lc-lavender); }
+
+/* Charts: the landing page's intro line and two card captions were plain white (round 10). */
+.SteamChartsShell :is(.gVg7T-9KFfY-, .UzY-DsdkE1I-, ._7zmpUGEGDTM-) { color: var(--lc-ink) !important; }
+/* Chart tables (Top Sellers, Most Played...): slate gradient rows, white cells and names, a cyan NEW
+ * badge, a blue mark on some names, green/orange rank-change arrows (the arrow glyph keeps the
+ * direction), and the #1 game's art faded and desaturated behind the head (no faded art layers). */
+.SteamChartsShell tr._6-rISlJoUe0- { background: var(--lc-surface) !important; background-image: none !important; }
+.SteamChartsShell :is(td.f43kwggd5Os-, .vGOJiIhBnNo-) { color: var(--lc-ink) !important; }
+.SteamChartsShell span.FXMJgCmo-ew- { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+.SteamChartsShell span.Orilt6rfaTI- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+.SteamChartsShell .PRt-CUL-YZk- { color: var(--lc-lavender) !important; }
+.SteamChartsShell img.EgLu-UHG0I8- { display: none !important; }
+/* Round 11 (hovermap and scan after): the intro line and RANK head white; the Pre-Purchase tag and
+ * the stacked first-time discount in Steam's green; the region drop-down's white chevron. */
+.SteamChartsShell .BRQQe76HnTs- { color: var(--lc-peach) !important; }
+.SteamChartsShell thead span, .SteamChartsShell th { color: var(--lc-lavender) !important; }
+.SteamChartsShell .KY4Cd9W1L6Q- { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.SteamChartsShell .KY4Cd9W1L6Q- * { color: var(--lc-black) !important; }
+.SteamChartsShell .PwGZnF9BFA8-._0Yp9qPJ4rvQ- svg path { fill: var(--lc-lavender) !important; }
+/* Charts (.SteamChartsShell; hooked by structure and hrefs, not hashed classes). */
+.SteamChartsShell .Panel:has(> .Panel > .Panel > a[href*="/charts/"]) { background: var(--lc-black) !important; background-image: none !important; }
+/* The current page's link is the only one with a class besides Focusable. */
+.SteamChartsShell a[href*="/charts/"]:not(.Focusable) { background: var(--lc-surface) !important; background-image: none !important; border-radius: 0 !important; }
+.SteamChartsShell a[href*="/charts/"]:not(.Focusable):hover { box-shadow: inset 0 -4px 0 var(--lc-gold); }
+/* Players-online chart (recharts, stable library classes): bars, peak line, grid, axis labels, and the two readouts beside it. */
+.SteamChartsShell .recharts-bar-rectangle path { fill: var(--lc-lavender) !important; }
+.SteamChartsShell .recharts-reference-line-line { stroke: var(--lc-gold) !important; }
+.SteamChartsShell .recharts-cartesian-grid line { stroke: var(--lc-surface) !important; }
+.SteamChartsShell .recharts-cartesian-axis-tick-line { stroke: var(--lc-disabled) !important; }
+.SteamChartsShell .recharts-cartesian-axis-tick-value { fill: var(--lc-ink) !important; }
+.SteamChartsShell div:has(> .recharts-wrapper) ~ div > div:nth-child(1) span { color: var(--lc-gold) !important; }
+.SteamChartsShell div:has(> .recharts-wrapper) ~ div > div:nth-child(2) span { color: var(--lc-lavender) !important; }
+
+/* ------------------------------------------------ Upcoming releases (/explore/upcoming, body.comingsoon) */
+body.comingsoon .store_capsule { background: var(--lc-surface) !important; background-image: none !important; }
+body.comingsoon .store_capsule:hover { background: var(--lc-black) !important; }
+body.comingsoon .tab_review_summary { background: var(--lc-surface) !important; color: var(--lc-ink) !important; }
+body.comingsoon .tab_title { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; text-transform: uppercase; letter-spacing: .04em; }
+body.comingsoon .home_rightcol,
+body.comingsoon .home_rightcol > div { background: var(--lc-black) !important; background-image: none !important; }
+body.comingsoon .comingsoon_headercap { background-image: none !important; background-color: var(--lc-black) !important; box-shadow: inset 0 -6px 0 var(--lc-steel); }
+body.comingsoon .comingsoon_headercap .info,
+body.comingsoon .comingsoon_headercap .info * { color: var(--lc-ink) !important; background: var(--lc-black) !important; }
+body.comingsoon .slider_ctn { background: var(--lc-black) !important; box-shadow: inset 0 0 0 2px var(--lc-surface); }
+body.comingsoon .slider_ctn .handle { background: var(--lc-steel) !important; border-radius: 0 !important; }
+body.comingsoon .slider_ctn .slider_left span,
+body.comingsoon .slider_ctn .slider_right span { filter: grayscale(1) brightness(1.6); }
+body.comingsoon .dq_item_overlay { background: color-mix(in srgb, var(--lc-black) 60%, transparent) !important; }
+body.comingsoon .breadcrumbs,
+body.comingsoon .breadcrumbs * { color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; text-transform: uppercase; letter-spacing: .12em; }
+body.comingsoon .release_date { color: var(--lc-lilac) !important; }
+body.comingsoon .prepurchase_tag { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+body.comingsoon .prepurchase_tag * { color: var(--lc-black) !important; }
+body.comingsoon .info a,
+body.comingsoon a[href*="upcomingreleases"] { color: var(--lc-lavender) !important; }
+
+/* ------------------------------------------------ Personal calendar page (/personalcalendar)
+ * React design-system page; hooked by its data-dull-color container and structure. */
+[data-dull-color="greyneutral"] > div > .Panel { background: var(--lc-black) !important; }
+[data-dull-color="greyneutral"] > div > .Panel > .Panel > .Panel:first-child > .Panel:first-child { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; font-weight: 500 !important; letter-spacing: .05em; text-transform: uppercase; }
+[data-dull-color="greyneutral"] > div > .Panel > .Panel > .Panel:nth-child(2) .Panel > .Panel:first-child:not(:has(*)) { color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; letter-spacing: .14em; text-transform: uppercase; }
+[data-dull-color="greyneutral"] [role="checkbox"] > div:first-child { background: var(--lc-surface) !important; border-radius: 0 !important; color: var(--lc-gold) !important; }
+[data-dull-color="greyneutral"] [role="checkbox"][aria-checked="true"] > div:first-child { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+/* Sections (Released in the last month, Upcoming...): black wells framed by a bank, the title gold. */
+[data-dull-color="greyneutral"] > div > .Panel > .Panel > .Panel:nth-child(n+3) { background: var(--lc-black) !important; border: solid var(--lc-steel); border-width: 10px 0 4px 18px; border-radius: 28px 0 0 18px; }
+[data-dull-color="greyneutral"] > div > .Panel > .Panel > .Panel:nth-child(n+3) > .Panel:first-child { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; letter-spacing: .05em; text-transform: uppercase; }
+[data-dull-color="greyneutral"] > div > .Panel > .Panel > .Panel:nth-child(n+3) > .Panel:not(:first-child) > .Panel { background-color: var(--lc-surface) !important; border-radius: 0 !important; }
+/* Upcoming grid: each day's date bar. */
+[data-dull-color="greyneutral"] > div > .Panel > .Panel > .Panel:nth-child(n+3) > .Panel:not(:first-child) > .Panel > .Panel:first-child:not(:has(img)) { background-image: none !important; background-color: var(--lc-black) !important; color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; letter-spacing: .12em; }
+
+[data-dull-color="greyneutral"] .StoreSaleDiscountBox,
+[data-dull-color="greyneutral"] .StoreSaleDiscountBox * { background-color: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+/* Personal calendar page: today's cell and the selected Game Count segment (Steam marks both only
+ * with hashed classes). */
+.NCPaSb4YV1I-.JYobaVyh158- { background-color: var(--lc-surface) !important; box-shadow: inset 0 0 0 3px var(--lc-gold) !important; }
+.JYobaVyh158- > .TUgCewSfXl0- { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+.EVNlC9c2y-U- { background: var(--lc-gold) !important; }
+/* Overhaul O2: Steam shows a disabled control (Wishlisted Games) by halving saturation and brightness,
+ * which left its label near 2.6:1 on black. Greyed instead, at full brightness, so it reads as
+ * inactive and stays legible. */
+[data-dull-color="greyneutral"] .okCRYeP1-ck- { filter: grayscale(1) !important; }
+
+/* ================================================ overhaul 2026-11-25 (O2): points, account, charts */
+
+/* Points Shop side menu: a bank. Each group head is an elbowed header bar (black caps, right-aligned),
+ * each link a coloured segment with black slices between; the page shown (aria-current) is gold. */
+#points_shop_root a[role="button"][href*="/points/"],
+#points_shop_root a[role="button"][href*="/my/awards"] {
+	--lc-seg: var(--lc-lavender);
+	display: flex !important;
+	align-items: flex-end;
+	min-height: 30px;
+	box-sizing: border-box;
+	margin: 0 0 var(--lc-slice) !important;
+	padding: 0 10px 4px 14px !important;
+	background: var(--lc-seg) !important;
+	border-radius: 0 !important;
+}
+#points_shop_root a[role="button"][href*="/points/"]:nth-of-type(3n+2) { --lc-seg: var(--lc-steel); }
+#points_shop_root a[role="button"][href*="/points/"]:nth-of-type(3n+3) { --lc-seg: var(--lc-lilac); }
+#points_shop_root a[role="button"][href*="/points/"]:hover { --lc-seg: var(--lc-ink); }
+#points_shop_root a[role="button"][aria-current="page"] { --lc-seg: var(--lc-gold); }
+#points_shop_root a[role="button"]:is([href*="/points/"], [href*="/my/awards"]) * {
+	color: var(--lc-black) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+#points_shop_root .padding-bottom-xlarge > .Panel:first-child .Panel > div:first-child:not(:has(*)):not(:empty) {
+	margin: 12px 0 var(--lc-slice) !important;
+	padding: 3px 12px 3px 22px !important;
+	height: auto !important;
+	background: var(--lc-peach);
+	color: var(--lc-black) !important;
+	border-radius: 20px 0 0 0;
+	font-family: var(--lc-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: .14em;
+	text-align: right;
+	text-transform: uppercase;
+}
+/* The Steam Points coin (balance and every price): Steam's grey-blue coin in gold, its mark black. */
+#points_shop_root :is(svg.PztiFOQSNkg-, svg:has(> circle ~ circle)) circle { fill: var(--lc-gold) !important; }
+#points_shop_root :is(svg.PztiFOQSNkg-, svg:has(> circle ~ circle)) path { fill: var(--lc-black) !important; }
+/* Item cards: the item-type mark is Steam green, the game icon sits on a white square; the
+ * sparkle by the page title is Steam's cyan. */
+#points_shop_root svg.xrjlAEljqvo- path { fill: var(--lc-gold) !important; }
+#points_shop_root img.N3SC-q5zo8w- { background: var(--lc-black) !important; }
+#points_shop_root svg.MdNYC8c7zH0- path { fill: var(--lc-gold) !important; }
+/* Balance: a count pair, the label small, the points a big gold numeral. */
+#points_shop_root a[href*="pointssummary"] { color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; font-size: 12px !important; letter-spacing: .16em; text-transform: uppercase; }
+#points_shop_root a[href*="pointssummary"] + div { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; font-size: 26px !important; line-height: 1.1 !important; letter-spacing: .04em; }
+/* Item cards: the hovered or focused one is marked by corner brackets. */
+#points_shop_root div.Panel[role="button"] { position: relative; }
+#points_shop_root div.Panel[role="button"]:is(:hover, :focus-visible, .gpfocus)::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 6;
+	box-sizing: border-box;
+	border: 4px solid var(--lc-gold);
+	-webkit-mask: conic-gradient(at 22px 22px, transparent 75%, var(--lc-black) 0) 0 0 / calc(100% - 22px) calc(100% - 22px);
+	mask: conic-gradient(at 22px 22px, transparent 75%, var(--lc-black) 0) 0 0 / calc(100% - 22px) calc(100% - 22px);
+	pointer-events: none;
+}
+
+/* Account pages: the side list is a bank of coded segments, section heads are filled title rails
+ * ending in a coral cap, setting blocks are inset records, the wallet is a gold readout. */
+body.account .two_column.left { counter-reset: lc-acct; }
+body.account .nav_item {
+	position: relative;
+	counter-increment: lc-acct;
+	margin-bottom: var(--lc-slice) !important;
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+body.account .nav_item:nth-child(3n+2) { background: var(--lc-steel) !important; }
+body.account .nav_item:nth-child(3n+3) { background: var(--lc-lilac) !important; }
+body.account .nav_item:first-child { border-radius: 24px 0 0 0 !important; }
+body.account .nav_item:hover { background: var(--lc-ink) !important; }
+body.account .nav_item.active { background: var(--lc-gold) !important; border-left: 0 !important; }
+body.account .nav_item::before { display: none !important; }
+body.account .nav_item * { color: var(--lc-black) !important; }
+body.account .nav_item::after,
+body.account .nav_item.active::after {
+	content: counter(lc-acct, decimal-leading-zero) !important;
+	position: absolute;
+	top: 3px !important;
+	right: 8px !important;
+	left: auto !important;
+	bottom: auto !important;
+	width: auto !important;
+	height: auto !important;
+	background: none !important;
+	border: 0 !important;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 10px;
+	letter-spacing: .1em;
+}
+body.account .account_header_line { position: relative; padding-right: 52px !important; }
+body.account .account_header_line::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 41px;
+	background: var(--lc-coral);
+	border-left: 5px solid var(--lc-black);
+	border-radius: 0 14px 14px 0;
+}
+body.account .account_header_line img { filter: brightness(0); }
+body.account .account_setting_sub_block { box-shadow: inset 6px 0 0 var(--lc-surface); padding-left: 14px !important; box-sizing: border-box; }
+body.account .account_manage_link {
+	background: var(--lc-black) !important;
+	color: var(--lc-ink) !important;
+	box-shadow: inset 6px 0 0 var(--lc-peach) !important;
+	border-radius: 0 !important;
+	padding-left: 14px !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+body.account .account_manage_link:hover { box-shadow: inset 6px 0 0 var(--lc-gold), inset 0 -2px 0 var(--lc-gold) !important; color: var(--lc-gold) !important; }
+body.account .accountData.price,
+body.account .accountData.price * { color: var(--lc-gold) !important; font-size: 30px !important; }
+body.account .accountLabel { color: var(--lc-lilac) !important; text-transform: uppercase; letter-spacing: .14em; }
+body.account .inner_rule { background: var(--lc-surface) !important; border-color: var(--lc-surface) !important; }
+body.account .page_content_ctn a:not(.nav_item):not(.account_manage_link):not(.accountData *) { color: var(--lc-lavender) !important; }
+body.account h2.pageheader,
+body.account .page_header_ctn h2,
+body.account .page_header_ctn .pageheader { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .05em; }
+body.account .breadcrumbs,
+body.account .breadcrumbs a,
+body.account .youraccount_steamid { color: var(--lc-lilac) !important; text-transform: uppercase; letter-spacing: .12em; }
+
+/* Charts: the page title interrupts a rail, the sub-navigation is a bank of segments, the
+ * players-online chart sits in a bracketed scope, chart rows are a numbered register. */
+.SteamChartsShell h1 {
+	display: flex !important;
+	width: 100% !important;
+	white-space: nowrap;
+	align-items: center;
+	gap: 14px;
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-weight: 500 !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+.SteamChartsShell h1::before { content: ''; flex: 0 0 40px; height: 16px; background: var(--lc-lavender); border-radius: 8px 0 0 8px; }
+.SteamChartsShell h1::after { content: ''; flex: 1 1 auto; min-width: 200px; height: 16px; background: linear-gradient(to right, var(--lc-lavender) 0 calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px)); border-radius: 0 8px 8px 0; }
+.SteamChartsShell h1 + div { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .08em; }
+body.lc-charts .Panel:has(> .Panel > .Panel > a.Focusable[href*="/charts"]) { background: var(--lc-black) !important; background-image: none !important; }
+body.lc-charts .Panel:has(> .Panel > .Panel > a.Focusable[href*="/charts"]) > .Panel > .Panel > a.Focusable {
+	--lc-seg: var(--lc-lavender);
+	margin-right: var(--lc-slice) !important;
+	padding: 10px 12px 2px !important;
+	background: var(--lc-seg) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+body.lc-charts .Panel:has(> .Panel > .Panel > a.Focusable[href*="/charts"]) > .Panel > .Panel > a.Focusable:nth-child(3n+2) { --lc-seg: var(--lc-lilac); }
+body.lc-charts .Panel:has(> .Panel > .Panel > a.Focusable[href*="/charts"]) > .Panel > .Panel > a.Focusable:nth-child(3n+3) { --lc-seg: var(--lc-steel); }
+body.lc-charts .Panel:has(> .Panel > .Panel > a.Focusable[href*="/charts"]) > .Panel > .Panel > a.Focusable:not([class="Focusable"]) { --lc-seg: var(--lc-gold); }
+body.lc-charts .Panel:has(> .Panel > .Panel > a.Focusable[href*="/charts"]) > .Panel > .Panel > a.Focusable:hover { --lc-seg: var(--lc-ink); }
+.SteamChartsShell div:has(> .recharts-wrapper) {
+	padding: 6px 18px !important;
+	background:
+		linear-gradient(var(--lc-steel), var(--lc-steel)) left top / 8px 100% no-repeat,
+		linear-gradient(var(--lc-steel), var(--lc-steel)) left top / 34px 5px no-repeat,
+		linear-gradient(var(--lc-steel), var(--lc-steel)) left bottom / 34px 5px no-repeat,
+		linear-gradient(var(--lc-steel), var(--lc-steel)) right top / 8px 100% no-repeat,
+		linear-gradient(var(--lc-steel), var(--lc-steel)) right top / 34px 5px no-repeat,
+		linear-gradient(var(--lc-steel), var(--lc-steel)) right bottom / 34px 5px no-repeat,
+		var(--lc-ticks) !important; /* the shared tick scale along the scope's foot */
+}
+.SteamChartsShell .recharts-bar-rectangle:last-of-type path { fill: var(--lc-gold) !important; }
+.SteamChartsShell div:has(> div > .recharts-wrapper) { background: var(--lc-black) !important; background-image: none !important; }
+.SteamChartsShell a.Focusable[href*="/app/"] { background: var(--lc-black) !important; box-shadow: inset 0 -2px 0 var(--lc-surface); }
+.SteamChartsShell a.Focusable[href*="/app/"]:hover { box-shadow: inset 8px 0 0 var(--lc-gold), inset 0 -2px 0 var(--lc-gold); }
+
+/* ================================================================== HASHED
+ * Selectors that still use Steam's build-hashed class names: no stable hook (semantic class,
+ * role, aria/data attribute or short structure) was found for these elements on the probed
+ * pages, or the element was not present on any probed page. They break when Steam rebuilds
+ * its bundles. Moved here unchanged (round 7, S6-D). */
+/* ------------------------------------------------ header (cart, wishlist)
+ * These pages build their own React header, so store.css's segment rules
+ * miss it and it stays Steam blue. Same segments as the front page. */
+body.r0DFA3TwTH8-,
+body.r0DFA3TwTH8- #StoreTemplate,
+body.r0DFA3TwTH8- ._68SYvTNlZNs-,
+body.r0DFA3TwTH8- .otLXAz3VIiY-,
+body.r0DFA3TwTH8- section:is(div[data-accent-color="blue"] > div > section),
+body.r0DFA3TwTH8- .v3B63V0zBTo-,
+body.r0DFA3TwTH8- .WCG-2-OYepA-,
+body.r0DFA3TwTH8- ._1T0orHOy3Sc-,
+body.r0DFA3TwTH8- .rGuH1gD4ryg-,
+body.r0DFA3TwTH8- .t-LlQicBZjE- {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+}
+/* LCARSv2 S12 store side pages: cart, wishlist, search, app reviews.
+ * Cart and wishlist share body.r0DFA3TwTH8- (and their React header), so the
+ * header rules sit on that body class and the page content rules use hashed
+ * classes that exist on one page only. Search and reviews scope by body.search_page
+ * and body.app. Tokens only; Steam's own motion is zeroed by store.css. */
+body.r0DFA3TwTH8- .WCG-2-OYepA-,
+body.r0DFA3TwTH8- ._1T0orHOy3Sc- { box-shadow: none !important; }
+/* Overhaul O2: the React header's 6 px Steam-blue line along its top edge. */
+body.r0DFA3TwTH8- .t-LlQicBZjE-::after { background: var(--lc-lavender) !important; background-image: none !important; }
+/* A department that does not fit wraps out of sight instead of being cut in half by Steam's overflow clip. */
+body.r0DFA3TwTH8- .Arq9lUyXVpM- { gap: var(--lc-slice) !important; flex: 0 0 auto !important; flex-wrap: nowrap !important; align-content: flex-start; max-height: 46px; } /* no wrap: a fifth department (Hardware) used to drop under the More cap */
+/* Departments: four segments then More, each a fill with black ink. */
+body.r0DFA3TwTH8- .Arq9lUyXVpM- > button,
+body.r0DFA3TwTH8- .fqnYTxNXL9w- > button {
+	--lc-seg: var(--lc-lavender);
+	align-self: flex-start !important;
+	margin: 6px 0 0 0 !important;
+	height: 40px !important;
+	padding: 0 10px 4px 16px !important;
+	background: var(--lc-seg) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	white-space: nowrap;
+	align-items: flex-end !important;
+}
+body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(1) { --lc-seg: var(--lc-peach); border-radius: 20px 0 0 20px !important; padding-left: 24px !important; }
+body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(2) { --lc-seg: var(--lc-lilac); }
+body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(3) { --lc-seg: var(--lc-steel); }
+body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:nth-child(4) { --lc-seg: var(--lc-lavender); }
+body.r0DFA3TwTH8- .fqnYTxNXL9w- > button { --lc-seg: var(--lc-coral); }
+body.r0DFA3TwTH8- .Arq9lUyXVpM- > button:hover,
+body.r0DFA3TwTH8- .fqnYTxNXL9w- > button:hover { --lc-seg: var(--lc-gold); }
+body.r0DFA3TwTH8- .Arq9lUyXVpM- button *,
+body.r0DFA3TwTH8- .fqnYTxNXL9w- > button * { color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- .Arq9lUyXVpM- button svg *,
+body.r0DFA3TwTH8- .fqnYTxNXL9w- > button svg * { fill: var(--lc-black) !important; }
+/* Search field: a well with a lavender frame, gold when focused. */
+body.r0DFA3TwTH8- form._5fxF1NcznNc- { background: var(--lc-black) !important; border-radius: 0 !important; }
+body.r0DFA3TwTH8- ._5fxF1NcznNc- .-hkvZFcHSmg- {
+	background: var(--lc-black) !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	border-radius: 0 !important;
+}
+body.r0DFA3TwTH8- ._5fxF1NcznNc- .-hkvZFcHSmg-:focus-within { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
+body.r0DFA3TwTH8- input.S-0LcpbLAf8- {
+	color: var(--lc-ink) !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	font-size: 15px !important;
+}
+body.r0DFA3TwTH8- input.S-0LcpbLAf8-::placeholder { color: var(--lc-disabled) !important; }
+body.r0DFA3TwTH8- button.et-RRc3JMu8- { background: var(--lc-lavender) !important; border-radius: 0 !important; }
+body.r0DFA3TwTH8- button.et-RRc3JMu8-:hover { background: var(--lc-gold) !important; }
+body.r0DFA3TwTH8- button.et-RRc3JMu8- svg *,
+body.r0DFA3TwTH8- button.et-RRc3JMu8- path { fill: var(--lc-black) !important; }
+/* Suggestions drop: a black plate under a lavender rail, commands in peach. */
+body.r0DFA3TwTH8- [id^="searchSuggestions_"] {
+	background: var(--lc-black) !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	border-radius: 0 !important;
+}
+body.r0DFA3TwTH8- [id^="searchSuggestions_"] a { background: var(--lc-peach) !important; border-radius: 0 !important; }
+body.r0DFA3TwTH8- [id^="searchSuggestions_"] a { color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- [id^="searchSuggestions_"] a:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- [id^="searchSuggestions_"] a * { color: var(--lc-black) !important; text-transform: uppercase; letter-spacing: .06em; }
+body.r0DFA3TwTH8- [id^="searchSuggestions_"] * { color: var(--lc-black) !important; }
+/* The supernav sits under the rail; keep its text off Steam blue anyway. */
+body.r0DFA3TwTH8- nav:is(#global_header > div:nth-child(1) > nav:nth-child(2)) a { color: var(--lc-lavender) !important; }
+/* Wishlist and cart caps: peach then gold, the rail's outward ends. */
+body.r0DFA3TwTH8- ._5LVptMyFAZw- > a {
+	align-self: flex-start !important;
+	height: 40px !important;
+	margin: 6px 0 0 0 !important;
+	display: flex !important;
+	align-items: flex-end !important;
+	padding: 0 14px 4px !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	color: var(--lc-black) !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+}
+body.r0DFA3TwTH8- ._5LVptMyFAZw- > a:first-child { background: var(--lc-peach) !important; border-radius: 20px 0 0 20px !important; }
+body.r0DFA3TwTH8- ._5LVptMyFAZw- > a:last-child { background: var(--lc-gold) !important; border-radius: 0 20px 20px 0 !important; padding-right: 20px !important; }
+body.r0DFA3TwTH8- ._5LVptMyFAZw- > a:hover { background: var(--lc-ink) !important; }
+body.r0DFA3TwTH8- ._5LVptMyFAZw- > a * { color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- ._5LVptMyFAZw- > a svg * { fill: var(--lc-black) !important; }
+/* ------------------------------------------------------------- cart
+ * Line items are register rows; the total is a gold readout; "Continue to
+ * payment" is a gold cap. Only looked at, never clicked. */
+body.r0DFA3TwTH8- .OgjhAXUXuQw-,
+body.r0DFA3TwTH8- .OgjhAXUXuQw- * {
+	color: var(--lc-lilac) !important;
+	font-size: 12px !important;
+	letter-spacing: .12em !important;
+	text-transform: uppercase !important;
+}
+body.r0DFA3TwTH8- .OgjhAXUXuQw- a { color: var(--lc-lavender) !important; }
+body.r0DFA3TwTH8- .X7xBVzjXbzw- {
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	color: var(--lc-lavender) !important;
+	font-size: 30px !important;
+	font-weight: 500 !important;
+	line-height: 1.1 !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase !important;
+}
+body.r0DFA3TwTH8- .X7xBVzjXbzw-::before {
+	content: '';
+	flex: 0 0 38px;
+	height: 18px;
+	background: var(--lc-lavender);
+	border-radius: 9px 0 0 9px;
+}
+/* Warning: gold bar, black caps. */
+body.r0DFA3TwTH8- .Px5OaOH5lTc- {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 20px 20px 0 !important;
+	box-shadow: inset 12px 0 0 var(--lc-black);
+	padding-left: 24px !important;
+	font-size: 15px !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+body.r0DFA3TwTH8- .Px5OaOH5lTc- * { color: var(--lc-black) !important; }
+/* Line items: register rows with a lavender rail. */
+body.r0DFA3TwTH8- .i-xXuvHLioU-.Panel {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	box-shadow: inset 10px 0 0 var(--lc-lavender), inset 0 -2px 0 var(--lc-surface) !important;
+}
+body.r0DFA3TwTH8- .fDgifICDL4M- {
+	color: var(--lc-ink) !important;
+	font-size: 18px !important;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+body.r0DFA3TwTH8- .i-xXuvHLioU- a { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .04em; }
+body.r0DFA3TwTH8- .i-xXuvHLioU- sup { color: var(--lc-peach) !important; }
+body.r0DFA3TwTH8- .-nS4ZC0Bruo- { color: var(--lc-ink) !important; font-size: 18px !important; }
+body.r0DFA3TwTH8- .PwGZnF9BFA8- {
+	background: var(--lc-surface) !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	border-radius: 0 14px 14px 0 !important;
+}
+body.r0DFA3TwTH8- .PwGZnF9BFA8- span { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .06em; }
+body.r0DFA3TwTH8- ._8IaR06zcRE4-,
+body.r0DFA3TwTH8- .BFDdk5e7x8k- {
+	color: var(--lc-lilac) !important;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+}
+body.r0DFA3TwTH8- ._8IaR06zcRE4-:hover,
+body.r0DFA3TwTH8- .BFDdk5e7x8k-:hover { color: var(--lc-gold) !important; }
+/* Overlap warning: caps head in peach, body in readable prose. */
+body.r0DFA3TwTH8- .A5KVCw7vUiI- {
+	color: var(--lc-peach) !important;
+	font-size: 15px !important;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+}
+body.r0DFA3TwTH8- ._2SE2pmscwUI-,
+body.r0DFA3TwTH8- ._2SE2pmscwUI- * {
+	color: var(--lc-ink) !important;
+	font-family: var(--lc-prose) !important;
+	font-size: 14px !important;
+	line-height: 1.45 !important;
+	letter-spacing: 0 !important;
+}
+/* Payment commands: secondary lilac cap, primary gold cap. */
+body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8- {
+	height: 36px;
+	border-radius: 0 18px 18px 0 !important;
+	box-shadow: none !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	font-weight: 600 !important;
+}
+body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8-.fkz-MePtKwI- { background: var(--lc-lilac) !important; color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8-.WPxeXV5lR1E- { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8- * { color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- a.inqz7Zdx9Xg-.ob-nIzzquk8-:hover { background: var(--lc-ink) !important; }
+body.r0DFA3TwTH8- .VVwUDw-BQqg- {
+	color: var(--lc-lilac) !important;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+}
+body.r0DFA3TwTH8- .VVwUDw-BQqg-:hover { color: var(--lc-coral) !important; }
+/* Estimated total: gold readout block. */
+body.r0DFA3TwTH8- .i1XZFikuzME- {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	box-shadow: inset 12px 0 0 var(--lc-gold) !important;
+	padding-left: 24px !important;
+}
+body.r0DFA3TwTH8- .fWNjRJXvRgI- {
+	color: var(--lc-lilac) !important;
+	font-size: 14px !important;
+	text-transform: uppercase;
+	letter-spacing: .12em;
+}
+body.r0DFA3TwTH8- .n9HLAjXXhvI- {
+	color: var(--lc-gold) !important;
+	font-size: 26px !important;
+	line-height: 1 !important;
+	letter-spacing: .04em;
+}
+body.r0DFA3TwTH8- .bi47TlP7SSw- {
+	color: var(--lc-lilac) !important;
+	font-family: var(--lc-prose) !important;
+	font-size: 14px !important;
+	letter-spacing: 0 !important;
+}
+body.r0DFA3TwTH8- .nfxC9n3FRVE- { background: var(--lc-black) !important; }
+body.r0DFA3TwTH8- .FN7MZpXIvZw-,
+body.r0DFA3TwTH8- .YrxkWXNtDMU- {
+	font-family: var(--lc-prose) !important;
+	font-size: 15px !important;
+	letter-spacing: 0 !important;
+	line-height: 1.45 !important;
+	color: var(--lc-ink) !important;
+}
+body.r0DFA3TwTH8- .YrxkWXNtDMU- { font-size: 14px !important; color: var(--lc-lilac) !important; }
+body.r0DFA3TwTH8- .YrxkWXNtDMU- a { color: var(--lc-lavender) !important; }
+/* Recommendations: lavender caps head, black capsule plates. */
+body.r0DFA3TwTH8- ._2fWfeYh526c- {
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	color: var(--lc-lavender) !important;
+	font-size: 22px !important;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+}
+body.r0DFA3TwTH8- ._2fWfeYh526c-::before {
+	content: '';
+	flex: 0 0 38px;
+	height: 18px;
+	background: var(--lc-lavender);
+	border-radius: 9px 0 0 9px;
+}
+body.r0DFA3TwTH8- .gXsTTmkhkp8- { color: var(--lc-peach) !important; }
+body.r0DFA3TwTH8- .Y9w82-bhx7g- { color: var(--lc-lilac) !important; }
+/* ----------------------------------------------------------- wishlist
+ * Rows are register entries: capsule, name, tags, review band, price block,
+ * date added. Sort and filter become joined segments. Look only: never click
+ * the grips, sort, Empty, Export, remove or Add to Cart. */
+body.r0DFA3TwTH8- .KFyvA5BJClc- h2 {
+	color: var(--lc-lavender) !important;
+	font-size: 32px !important;
+	font-weight: 500 !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase !important;
+}
+body.r0DFA3TwTH8- .mpKocPQdcN4- { box-shadow: 0 0 0 2px var(--lc-black), 0 0 0 4px var(--lc-lavender); }
+/* Round 10: under that ring Steam still paints its online-blue gradient (frame and picture). */
+body.r0DFA3TwTH8- .mpKocPQdcN4-,
+body.r0DFA3TwTH8- .mpKocPQdcN4- img { background: var(--lc-black) !important; background-image: none !important; }
+/* The avatar pictures themselves (header and the wishlist owner) carry the online-blue gradient too: peach, as online is elsewhere. */
+img.cFn3BDbAK-g- { background: var(--lc-peach) !important; }
+/* Wishlist page nav: the current page's Steam-blue underline. */
+._3xhf62uevQo- [aria-current="page"]::after { background-color: var(--lc-gold) !important; }
+/* Wishlist rows: the Remove cross is Steam's red-orange glyph; coral. */
+body.r0DFA3TwTH8- svg#Layer_5 :is(path, g, polygon) { fill: var(--lc-coral) !important; }
+body.r0DFA3TwTH8- button.svelte-1j74s6o {
+	background: var(--lc-lilac) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 16px 16px 0 !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	font-weight: 600;
+}
+body.r0DFA3TwTH8- button.svelte-1j74s6o.destructive {
+	background: var(--lc-coral) !important;
+	border-radius: 16px 0 0 16px !important;
+}
+body.r0DFA3TwTH8- button.svelte-1j74s6o:hover { background: var(--lc-gold) !important; }
+body.r0DFA3TwTH8- button.svelte-1j74s6o.destructive:hover { background: var(--lc-ink) !important; }
+body.r0DFA3TwTH8- .BKhk6CZ5ib0- {
+	color: var(--lc-lilac) !important;
+	font-size: 12px !important;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+/* Overhaul O2: the item count is a readout, the wishlist title interrupts a rail, the cart title too. */
+body.r0DFA3TwTH8- .BKhk6CZ5ib0- { color: var(--lc-gold) !important; font-size: 20px !important; letter-spacing: .1em; box-shadow: inset 8px 0 0 var(--lc-lavender); padding-left: 16px !important; }
+body.r0DFA3TwTH8- .KFyvA5BJClc- > div:has(> h2) { flex: 1 1 auto !important; }
+body.r0DFA3TwTH8- .KFyvA5BJClc- h2 { display: flex !important; align-items: center; gap: 14px; flex: 1 1 auto; width: 100%; }
+body.r0DFA3TwTH8- .KFyvA5BJClc- h2::after,
+body.r0DFA3TwTH8- ._2fWfeYh526c-::after,
+body.r0DFA3TwTH8- .X7xBVzjXbzw-::after { content: ''; flex: 1 1 auto; min-width: 60px; height: 18px; background: linear-gradient(to right, var(--lc-lavender) 0 calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px)); border-radius: 0 9px 9px 0; }
+/* Filter bar: a search well, then joined sort segments. */
+body.r0DFA3TwTH8- input.QoJP0e0vzFA- {
+	background: var(--lc-black) !important;
+	box-shadow: inset 0 -2px 0 var(--lc-lavender) !important;
+	color: var(--lc-ink) !important;
+	border-radius: 0 !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+body.r0DFA3TwTH8- input.QoJP0e0vzFA-:focus { box-shadow: inset 0 -2px 0 var(--lc-gold) !important; }
+body.r0DFA3TwTH8- .smdxg72XyCE- { gap: var(--lc-slice) !important; }
+body.r0DFA3TwTH8- .smdxg72XyCE- > button {
+	height: 38px !important;
+	background: var(--lc-lilac) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+body.r0DFA3TwTH8- .smdxg72XyCE- > button:first-child { background: var(--lc-lavender) !important; border-radius: 19px 0 0 19px !important; }
+body.r0DFA3TwTH8- .smdxg72XyCE- > button:last-child { background: var(--lc-steel) !important; border-radius: 0 19px 19px 0 !important; }
+body.r0DFA3TwTH8- .smdxg72XyCE- > button:hover { background: var(--lc-gold) !important; }
+body.r0DFA3TwTH8- .smdxg72XyCE- > button * { color: var(--lc-black) !important; }
+body.r0DFA3TwTH8- .smdxg72XyCE- > button svg * { fill: var(--lc-black) !important; stroke: var(--lc-black) !important; }
+/* Rows. */
+body.r0DFA3TwTH8- .PE-3oq-yIvg- {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	box-shadow: inset 12px 0 0 var(--lc-lavender), inset 0 -2px 0 var(--lc-surface) !important;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg-:hover { box-shadow: inset 12px 0 0 var(--lc-gold), inset 0 -2px 0 var(--lc-gold) !important; }
+/* Drag grip: a lavender tab with a black mark. */
+body.r0DFA3TwTH8- .PE-3oq-yIvg- > img:first-child {
+	background: var(--lc-lavender) !important;
+	filter: brightness(0) !important;
+	padding: 4px 3px;
+	box-sizing: border-box;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- img.TaL3HQOZ35g- { border-radius: 0 !important; box-shadow: none !important; }
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .I8vuMMV-osE- {
+	color: var(--lc-ink) !important;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .I8vuMMV-osE-:hover { color: var(--lc-gold) !important; }
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .JmLh4Njn6Xg-,
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .TU39sK7r2pU-,
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .lgaj8WbBqtc-,
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .ZdGB16lKY0I- {
+	color: var(--lc-lilac) !important;
+	font-size: 11px !important;
+	text-transform: uppercase;
+	letter-spacing: .1em;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .nqLMv8j-iBw- {
+	color: var(--lc-ink) !important;
+	font-size: 12px !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+/* Category and tag chips: peach for the category, lavender for tags. */
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .Vy3rNuKLunU- {
+	background: var(--lc-peach) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .U3ndjc3qoW8- {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .U3ndjc3qoW8-:hover { background: var(--lc-gold) !important; }
+/* Review band: a surface plate with a gold verdict. */
+body.r0DFA3TwTH8- .PE-3oq-yIvg- ._0uIJq8Pia8Q- {
+	background: var(--lc-surface) !important;
+	color: var(--lc-gold) !important;
+	padding: 2px 8px;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	font-size: 12px !important;
+}
+/* Demo badge: peach, not Steam green. */
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .kkZ9PsIE60o- {
+	background: var(--lc-peach) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ- {
+	background: var(--lc-surface) !important;
+	border-radius: 0 !important;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ- span { color: var(--lc-lilac) !important; text-transform: uppercase; letter-spacing: .08em; }
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ-:hover { background: var(--lc-coral) !important; }
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .p0Gsr94HawQ-:hover span { color: var(--lc-black) !important; }
+/* Price block: gold rail, ink price, gold cap for Add to Cart. */
+body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- {
+	background: var(--lc-black) !important;
+	box-shadow: inset 8px 0 0 var(--lc-gold);
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- .-HQzBzl6lqI- {
+	color: var(--lc-ink) !important;
+	font-size: 18px !important;
+	letter-spacing: .04em;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- > :not(.-HQzBzl6lqI-) {
+	background: var(--lc-gold) !important;
+	background-image: none !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 16px 16px 0 !important;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- > :not(.-HQzBzl6lqI-) * {
+	color: var(--lc-black) !important;
+	background: transparent !important;
+	background-image: none !important;
+}
+body.r0DFA3TwTH8- .PE-3oq-yIvg- ._6QzykeEsckc- > :not(.-HQzBzl6lqI-):hover { background: var(--lc-ink) !important; }
+/* Unavailable items keep the red-alert colour. */
+body.r0DFA3TwTH8- .BJZT09Z-vCI- { color: var(--lc-coral) !important; text-transform: uppercase; letter-spacing: .04em; font-size: 13px !important; }
+/* Points Shop (overhaul O2): section titles as gold caps; the row's thin rule becomes a lilac rail. */
+#points_shop_root :is(._2-H2jxauhXg-, .JttftKE3xaE-) { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; font-weight: 500 !important; letter-spacing: .06em !important; text-transform: uppercase; }
+#points_shop_root .B7vqMNZOp-o- > .vr9rffQHDeE- { height: 10px !important; background: var(--lc-lilac) !important; border: 0 !important; border-radius: 0 5px 5px 0; align-self: center; }
+/* Charts (overhaul O2): section labels as title-interrupted rails, the big numerals' captions as caps. */
+.SteamChartsShell .GpbRWedhZd4- {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 18px !important;
+	letter-spacing: .1em !important;
+	text-transform: uppercase;
+	height: auto !important;
+	margin-bottom: 6px;
+}
+.SteamChartsShell .GpbRWedhZd4-::before { content: ''; flex: 0 0 24px; height: 10px; background: var(--lc-lilac); border-radius: 5px 0 0 5px; order: -1; }
+.SteamChartsShell .GpbRWedhZd4-::after { content: ''; flex: 1 1 auto; height: 10px; background: var(--lc-lilac); border-radius: 0 5px 5px 0; }
+.SteamChartsShell .GpbRWedhZd4- b { color: var(--lc-peach) !important; }
+.SteamChartsShell .UzY-DsdkE1I- { font-variant-numeric: tabular-nums; }
+.SteamChartsShell .r39MVTqKimI- { color: var(--lc-peach) !important; letter-spacing: .14em !important; }
 /* -------------------------------------------------------------- reviews
  * Review cards are log entries (news.css language): reviewer block on the
  * left, verdict lamp, hours, posted date, prose body. Scoped to .review_ctn,
  * which holds the review list; the graph (.EpJ2bqGTew8-) is S25's. */
-
 body.app .review_ctn ._4rFF1L9jPC8- {
 	background: var(--lc-black) !important;
 	background-image: none !important;
@@ -616,7 +1283,6 @@ body.app .review_ctn ._4rFF1L9jPC8- {
 body.app .review_ctn ._4rFF1L9jPC8-:hover {
 	box-shadow: inset 14px 0 0 var(--lc-gold), inset 0 -2px 0 var(--lc-gold) !important;
 }
-
 body.app .review_ctn .Bbflu2codsU- {
 	color: var(--lc-lavender) !important;
 	font-size: 15px !important;
@@ -631,7 +1297,6 @@ body.app .review_ctn ._4zGuwHiO90Y- {
 	letter-spacing: .08em;
 }
 body.app .review_ctn .SpnUX-euB8g- { box-shadow: 0 0 0 2px var(--lc-black), 0 0 0 4px var(--lc-steel); }
-
 /* Verdict lamp: gold for recommended, coral for not recommended (Steam marks
  * that tile with Q-ri1pkIYZs-; the vote buttons reuse the tile, so scope to the band). */
 body.app .review_ctn .PaJFVCJu0g0- { background: var(--lc-surface) !important; }
@@ -651,7 +1316,6 @@ body.app .review_ctn .zrWiY5l1Qvs- {
 	text-transform: uppercase;
 	letter-spacing: .04em;
 }
-
 body.app .review_ctn .bgorXAs2e8Y- {
 	color: var(--lc-lilac) !important;
 	font-size: 11px !important;
@@ -668,7 +1332,6 @@ body.app .review_ctn .eNXwO1akYzc- {
 	font-size: 15px !important;
 	line-height: 1.5 !important;
 }
-
 body.app .review_ctn .kNt2mI9s0Wo- > .FFdVb5PNBwQ- {
 	color: var(--lc-lilac) !important;
 	font-size: 12px !important;
@@ -683,17 +1346,15 @@ body.app .review_ctn button.kJdKC3epVXw- {
 body.app .review_ctn button.kJdKC3epVXw- * { color: var(--lc-black) !important; }
 body.app .review_ctn button.kJdKC3epVXw-:hover { background: var(--lc-gold) !important; }
 body.app .review_ctn .ef0Z3fMBRDM- { color: var(--lc-lilac) !important; }
-
 body.app .review_ctn .lldeUKTkoO0- {
 	color: var(--lc-lavender) !important;
 	font-size: 15px !important;
 	text-transform: uppercase;
 	letter-spacing: .12em;
 }
-
-/* Round 6 notes 28-31: the rest of the review card and the section around it. */
 /* The fade over a long review: to black, not Steam's navy (note 29). */
 body.app .review_ctn .o79HbP6msR0- { background: linear-gradient(to bottom, transparent, var(--lc-black)) !important; }
+/* Round 6 notes 28-31: the rest of the review card and the section around it. */
 body.app .review_ctn button.Z0aIjhPUXKM- { /* Read More */
 	background: var(--lc-lilac) !important;
 	color: var(--lc-black) !important;
@@ -720,50 +1381,18 @@ body.app .review_ctn .ev-4YE2674o- * { color: var(--lc-ink) !important; }
 body.app .review_ctn .ev-4YE2674o- .D6w-d1v2-Vc- { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .1em; }
 body.app .review_ctn hr.q1Lt-A9efKo- { border: 0 !important; height: 2px; background: var(--lc-surface) !important; }
 body.app .review_ctn .j8nIw0zXcJo- { color: var(--lc-lilac) !important; text-transform: uppercase; letter-spacing: .06em; }
-body.app .review_ctn .ePITP9CnlMU-, body.app .review_ctn .ePITP9CnlMU- svg, body.app .review_ctn .ePITP9CnlMU- path { color: var(--lc-lavender) !important; fill: var(--lc-lavender) !important; }
-
-/* The summary block: a lavender bracket instead of Steam's two hairlines (note 31). */
-body.app #app_reviews_hash .d57g2l1FXWk- {
-	position: relative;
-	padding-left: 22px;
-	box-shadow: inset 12px 0 0 var(--lc-lavender);
-	border-radius: 0 0 0 22px;
-}
+body.app .review_ctn .ePITP9CnlMU-,
+body.app .review_ctn .ePITP9CnlMU- svg,
+body.app .review_ctn .ePITP9CnlMU- path { color: var(--lc-lavender) !important; fill: var(--lc-lavender) !important; }
 body.app #app_reviews_hash .nQmgFD0Ujec- { height: 6px !important; background: var(--lc-lavender) !important; border-radius: 0 3px 3px 0; }
 body.app #app_reviews_hash .PwTlk5b4Rh0- { box-shadow: none !important; }
-body.app #app_reviews_hash .nS3iAoyO-XI- { background: transparent !important; }
-body.app #app_reviews_hash button.rmyhMJV7U78- { /* Filters */
-	background: var(--lc-lavender) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 13px 13px 0 !important;
-}
-body.app #app_reviews_hash button.rmyhMJV7U78- * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
-body.app #app_reviews_hash button.rmyhMJV7U78-:hover { background: var(--lc-gold) !important; }
-
-/* "In Steam Family library" (note 27): a flat lilac lamp, not Steam's blue gradient. */
-.package_in_library_flag {
-	background: var(--lc-lilac) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 9px 9px 0 !important;
-	text-transform: uppercase;
-	letter-spacing: .08em;
-	font-family: var(--lc-font) !important;
-}
-.package_in_library_flag.in_own_library { background: var(--lc-gold) !important; }
-.package_in_library_flag * { color: var(--lc-black) !important; }
-
-@keyframes lc-s12-entry {
-	from { opacity: 0; transform: translateX(12px); }
-	to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
 	body.app .review_ctn ._4rFF1L9jPC8- { animation: none !important; }
 }
+/* end of HASHED */
 
-/* Steam's "ignored" flag on capsules (every store page): dim, like disabled records. */
-.ds_flag.ds_ignored_flag {
-	background-color: var(--lc-disabled) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	body.app .review_ctn ._4rFF1L9jPC8- { animation: none !important; }
 }
+/* end of generated */

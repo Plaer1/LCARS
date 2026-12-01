@@ -47,10 +47,22 @@ export function install() {
 	observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
 	const poll = setInterval(queue, 2000); // install/launch state changes don't always touch the DOM
 
+	// Round 10: after a resize or maximize the virtualised list kept the rows of the old height,
+	// so a scrolled list showed a black gap above them until the next scroll. A scroll event
+	// makes it recompute the visible rows; the scroll position is not touched.
+	let settle = 0;
+	const onResize = () => {
+		clearTimeout(settle);
+		settle = setTimeout(() => document.querySelector(`${LIST} .ReactVirtualized__Grid`)?.dispatchEvent(new Event('scroll')), 250);
+	};
+	window.addEventListener('resize', onResize);
+
 	window[KEY] = {
 		stop() {
 			observer.disconnect();
 			clearInterval(poll);
+			clearTimeout(settle);
+			window.removeEventListener('resize', onResize);
 			if (queued) cancelAnimationFrame(queued);
 			delete window[KEY];
 		},

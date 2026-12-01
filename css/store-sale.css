@@ -1,15 +1,15 @@
 /* LCARSv2 S13: store category and sale pages (Steam's partner-sale renderer).
- * Every rule is scoped to body.sale_page_background, so any category or sale
+ * Every rule is scoped to :is(body.sale_page_background, body.lc-sale), so any category or sale
  * gets the same frame. The event art stays as the hero, framed in a lavender
  * detail box under a title rail. Sale sections set colours inline, so the
  * overrides use attribute selectors and !important. */
 
 /* Ground: black, not Steam blue. */
-body.sale_page_background,
-body.sale_page_background .react_landing_background,
-body.sale_page_background .SaleBackgroundCtn,
-body.sale_page_background .SaleCustomCSS,
-body.sale_page_background .SaleBackground {
+:is(body.sale_page_background, body.lc-sale),
+:is(body.sale_page_background, body.lc-sale) .react_landing_background,
+:is(body.sale_page_background, body.lc-sale) .SaleBackgroundCtn,
+:is(body.sale_page_background, body.lc-sale) .SaleCustomCSS,
+:is(body.sale_page_background, body.lc-sale) .SaleBackground {
 	background-color: var(--lc-black) !important;
 	background-image: none !important;
 }
@@ -17,36 +17,362 @@ body.sale_page_background .SaleBackground {
 /* Inline linear gradients are the Steam-blue section and tab-bar fills; drop
  * the gradient and let the black ground show. Keep the colour alone: some
  * of these are video scrims, and an opaque colour would hide the video. */
-body.sale_page_background [style*="linear-gradient"] {
+:is(body.sale_page_background, body.lc-sale) [style*="linear-gradient"] {
 	background-image: none !important;
 }
 
+
+
+
+
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2)) {
+	top: 70px !important;
+	height: 576px !important;
+}
+
+
+
+
+
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2))::before {
+	top: 0;
+	bottom: auto;
+}
+
+
+
+@keyframes lc-sale-rail {
+	from { clip-path: inset(0 100% 0 0); }
+	to { clip-path: inset(0 0 0 0); }
+}
+
+/* Section frames: lavender bracket down the left, black ground. */
+:is(body.sale_page_background, body.lc-sale) .SaleOuterContainer .SaleSectionCtn {
+	background-color: var(--lc-black) !important;
+	background-image: none !important;
+	box-shadow: inset 8px 0 0 var(--lc-lavender);
+}
+
+/* Section heads: the title interrupts a rail that starts in a left cap and ends in a coral seam
+ * block (element:rail); the rail colour cycles down the page. */
+:is(body.sale_page_background, body.lc-sale) .SaleSectionCtn { --lc-sect: var(--lc-lavender); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionCtn:nth-child(4n+2) { --lc-sect: var(--lc-lilac); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionCtn:nth-child(4n+3) { --lc-sect: var(--lc-peach); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionCtn:nth-child(4n+4) { --lc-sect: var(--lc-steel); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionLabelCtn {
+	position: relative;
+	z-index: 0;
+	align-items: center !important;
+	box-shadow: none;
+}
+:is(body.sale_page_background, body.lc-sale) .SaleSectionLabelCtn::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(50% - 6px);
+	height: 12px;
+	z-index: -1;
+	background: linear-gradient(to right, var(--lc-sect, var(--lc-lavender)) 0 30px, transparent 30px 36px, var(--lc-sect, var(--lc-lavender)) 36px calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px));
+	border-radius: 6px;
+	pointer-events: none;
+}
+:is(body.sale_page_background, body.lc-sale) .SaleSectionLabelCtn > * { background: var(--lc-black); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionLabelCtn > :first-child { margin-left: 42px !important; }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionLabelCtn > :not(:first-child):not(:empty) { padding: 0 8px; margin-right: 52px; }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionLabelCtn > :empty { background: none; }
+
+:is(body.sale_page_background, body.lc-sale) .SaleSectionHeader {
+	color: var(--lc-gold) !important;
+	font-size: 22px !important;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	padding: 0 10px;
+}
+
+/* Inline colours from the sale: white text to the ink token, darkorange
+ * rules and text to gold. */
+:is(body.sale_page_background, body.lc-sale) [style*="color: white"] {
+	color: var(--lc-ink) !important;
+}
+
+:is(body.sale_page_background, body.lc-sale) [style*="darkorange"] {
+	color: var(--lc-gold) !important;
+	border-left-color: var(--lc-gold) !important;
+}
+
+/* Carousel arrows: the peach command colour, gold on hover. */
+:is(body.sale_page_background, body.lc-sale) [class*="carousel__back-button"],
+:is(body.sale_page_background, body.lc-sale) [class*="carousel__next-button"] {
+	color: var(--lc-peach) !important;
+}
+
+/* Tab strip: a black bank with a lavender base; the sale's active-tab colour
+ * token points at gold. */
+:is(body.sale_page_background, body.lc-sale) [style*="--SaleTabActiveColor"] {
+	--SaleTabActiveColor: var(--lc-gold) !important;
+	box-shadow: inset 0 -4px 0 var(--lc-lavender);
+}
+
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer {
+	gap: 0 !important;
+}
+
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer > * > * {
+	text-transform: uppercase;
+	letter-spacing: .06em;
+}
+
+
+
+/* Capsules: square plates, the hovered one carries the gold marker. Both
+ * sale renderers wrap every capsule in capsule_index_N. */
+:is(body.sale_page_background, body.lc-sale) .StoreSaleWidgetOuterContainer,
+:is(body.sale_page_background, body.lc-sale) .CapsuleImageCtn {
+	border-radius: 0 !important;
+}
+
+:is(body.sale_page_background, body.lc-sale) .CapsuleImageCtn { position: relative; }
+/* The brackets sit on the art (.CapsuleImageCtn) whenever its card is hovered or focused. */
+:is(body.sale_page_background, body.lc-sale) .CapsuleImageCtn:is(:hover, a:hover *, [role="button"]:hover *, :focus-visible *, [class*="capsule_index_"]:hover *)::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 6;
+	box-sizing: border-box;
+	border: 4px solid var(--lc-gold);
+	-webkit-mask: conic-gradient(at 22px 22px, transparent 75%, var(--lc-black) 0) 0 0 / calc(100% - 22px) calc(100% - 22px);
+	mask: conic-gradient(at 22px 22px, transparent 75%, var(--lc-black) 0) 0 0 / calc(100% - 22px) calc(100% - 22px);
+	pointer-events: none;
+}
+
+/* Prices: gold discount block, black price plate. The hashed class is the
+ * same discount box on the category rows that the name does not cover. */
+:is(body.sale_page_background, body.lc-sale) .StoreSaleDiscountBox {
+	background: var(--lc-gold) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+	font-weight: 600 !important;
+}
+
+
+
+/* Capsule decorators (wishlist, owned) and the wishlist flags: lavender. */
+:is(body.sale_page_background, body.lc-sale) .CapsuleDecorators span,
+:is(body.sale_page_background, body.lc-sale) .ds_flag.ds_wishlist_flag,
+:is(body.sale_page_background, body.lc-sale) .ds_wishlist_flag {
+	background-color: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 !important;
+}
+
+
+
+/* The store nav's active label is Steam blue; keep it in the rail gold. */
+:is(body.sale_page_background, body.lc-sale) .supernav_active {
+	color: var(--lc-gold) !important;
+}
+
+/* Tag and category hubs (round 7 store pass): the video spotlight row and its capsule marks.
+ * Hooked by Steam's semantic classes, roles and structure, not hashed classes. */
+:is(body.sale_page_background, body.lc-sale) .VideoRow { background: var(--lc-black) !important; background-image: none !important; }
+:is(body.sale_page_background, body.lc-sale) .AppVideoCtn { background-image: none !important; }
+:is(body.sale_page_background, body.lc-sale) .AppVideoCtn > div:first-child:not(:has(*)) { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+:is(body.sale_page_background, body.lc-sale) .VideoRow [role="button"]:has(svg polygon) { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+:is(body.sale_page_background, body.lc-sale) .VideoRow > div:nth-child(2) > .Panel:nth-child(3) > div:nth-child(2) > div:nth-child(4) > div { color: var(--lc-lilac) !important; }
+:is(body.sale_page_background, body.lc-sale) .DiscoveryQueueCSS [style*="--capsule-width"] { background: var(--lc-surface) !important; }
+/* The sticky section tabs: a see-through gradient let the page art glow through behind them. */
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabListContainer > :has(> .SaleSectionTabContainer) { background: var(--lc-black) !important; backdrop-filter: none !important; }
+/* Round 10: in narrow windows that black band ran edge to edge and cut the sections' lavender
+ * left rail while it stuck; it now always stops 12 px short of both edges (centred as before). */
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabListContainer > :has(> .SaleSectionTabContainer) { max-width: calc(100% - 24px) !important; margin-inline: auto !important; box-sizing: border-box; }
+/* Review summary in capsule hovers: gold verdict, lilac count, not Steam blue. */
+:is(body.sale_page_background, body.lc-sale) a.ReviewScore > div > div:nth-child(1) { color: var(--lc-gold) !important; }
+:is(body.sale_page_background, body.lc-sale) a.ReviewScore > div > div:nth-child(2) { color: var(--lc-lilac) !important; }
+
+/* Stacked discount (first-time offers): a span plate holding the struck older percentage. */
+:is(body.sale_page_background, body.lc-sale) .StoreSalePriceWidgetContainer > span:first-child,
+:is(body.sale_page_background, body.lc-sale) .StoreSalePriceWidgetContainer > span:first-child * { background-color: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; }
+/* Reason banners on capsules ("First-Time Discount", "Based On What You Play") keep Steam's coloured outline otherwise. */
+:is(body.sale_page_background, body.lc-sale) .CapsuleDecorators span { border-color: var(--lc-black) !important; }
+/* Tile band plate (the "specials_tile_band" section): navy gradient in CSS. */
+:is(body.sale_page_background, body.lc-sale) .specials_tile_band [style*="--tile-band-scale"] { background: var(--lc-surface) !important; }
+
+/* Steam Hardware pages (/steamdeck): the hardware sub-nav strip (found by its link to /hardware), link buttons and promo buttons are Steam blue. */
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) { background: var(--lc-lavender) !important; }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) * { color: var(--lc-black) !important; }
+/* Overhaul O2: that strip is a bank of segments on black, the hardware root a peach cap, the
+ * page's own link gold (aria-current when Steam sets it). */
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) { background: var(--lc-black) !important; }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div { gap: var(--lc-slice) !important; }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div > div { margin: 0 !important; padding: 0 !important; }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div > div > a {
+	--lc-seg: var(--lc-lavender);
+	display: inline-flex !important;
+	align-items: flex-end;
+	min-height: 30px;
+	padding: 10px 14px 3px !important;
+	margin: 0 !important;
+	background: var(--lc-seg) !important;
+	border-radius: 0 !important;
+	font-weight: 600;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div > div:nth-child(3n+2) > a { --lc-seg: var(--lc-lilac); }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div > div:nth-child(3n+3) > a { --lc-seg: var(--lc-steel); }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div > div > a[href="https://store.steampowered.com/hardware"] { --lc-seg: var(--lc-peach); border-radius: 15px 0 0 15px !important; padding-left: 20px !important; }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div > div:last-child > a { border-radius: 0 15px 15px 0 !important; }
+:is(body.sale_page_background, body.lc-sale) .Panel:has(> div > div > a[href="https://store.steampowered.com/hardware"]) > div > div > a:is(:hover, [aria-current="page"]) { --lc-seg: var(--lc-gold); }
+:is(body.sale_page_background, body.lc-sale) .LinkButton,
+:is(body.sale_page_background, body.lc-sale) .PromoButtonRight { background: var(--lc-peach) !important; background-image: none !important; color: var(--lc-black) !important; border-radius: 0 16px 16px 0 !important; }
+:is(body.sale_page_background, body.lc-sale) .LinkButton *,
+:is(body.sale_page_background, body.lc-sale) .PromoButtonRight * { color: var(--lc-black) !important; }
+:is(body.sale_page_background, body.lc-sale) .LinkButton:hover,
+:is(body.sale_page_background, body.lc-sale) .PromoButtonRight:hover { background: var(--lc-gold) !important; }
+
+/* Round 10, Steam Hardware pages: the BBCode copy blocks (spec tables, headings) are plain white
+ * and white-ruled, accent words Steam's orange-red, the Buy buttons a white-text secondary. */
+:is(body.sale_page_background, body.lc-sale) .BB_Header2 { color: var(--lc-gold) !important; }
+:is(body.sale_page_background, body.lc-sale) .BB_Header3 { color: var(--lc-peach) !important; }
+:is(body.sale_page_background, body.lc-sale) .BB_TableRow { border-color: var(--lc-surface) !important; }
+:is(body.sale_page_background, body.lc-sale) .BB_TableRow > :first-child { color: var(--lc-lavender) !important; }
+:is(body.sale_page_background, body.lc-sale) .BB_TableRow > .BB_TableData:not(:first-child) { color: var(--lc-ink) !important; }
+/* Steam Deck page: the OLED feature block and the promo strip (white copy, a magenta region
+ * button, an orange-red glow on the feature buttons' hover). */
+:is(.oledinfotitle, .oledinfofeaturetoptitle, .PromoCopyTitle) { color: var(--lc-gold) !important; }
+:is(.oledinfosubtitle) { color: var(--lc-peach) !important; }
+:is(.oledinfofeaturetxt, .oledinfofeaturetoptxt, .PromoCopyDesc) { color: var(--lc-ink) !important; }
+.PromoButtonLeft { background: var(--lc-lavender) !important; background-image: none !important; color: var(--lc-black) !important; border-radius: 16px 0 0 16px !important; }
+.PromoButtonLeft * { color: var(--lc-black) !important; }
+.oledfeaturebutton .LinkButton:hover { box-shadow: none !important; background: var(--lc-gold) !important; }
+/* Sale widgets embedded in news entries and sale pages: the short description in half-white. */
+.StoreSaleWidgetShortDesc { color: var(--lc-lavender) !important; }
+:is(body.sale_page_background, body.lc-sale) span[style*="249, 56, 34"],
+:is(body.sale_page_background, body.lc-sale) span[style*="#f93822" i] { color: var(--lc-coral) !important; }
+:is(body.sale_page_background, body.lc-sale) button.DialogButton.Secondary { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 16px 16px 0 !important; }
+:is(body.sale_page_background, body.lc-sale) button.DialogButton.Secondary:hover { background: var(--lc-gold) !important; }
+
+/* ================================================ overhaul 2026-11-25 (O2): hubs and sales
+ * Tag and category hubs (.ContentHubTitle) and /specials (h1 in .SaleBackground): the page title
+ * stands between two rails, each with a cap; the section tabs are a bank of coloured segments
+ * with black labels and bank codes; the selected one is gold (hashed class, HASHED block). */
+:is(body.sale_page_background, body.lc-sale) .ContentHubTitleCtn {
+	display: flex !important;
+	align-items: center;
+	gap: 16px;
+	background: none !important;
+	background-image: none !important;
+}
+:is(body.sale_page_background, body.lc-sale) .ContentHubTitleCtn::before,
+:is(body.sale_page_background, body.lc-sale) .ContentHubTitleCtn::after,
+.SaleBackground h1::before,
+.SaleBackground h1::after {
+	content: '';
+	flex: 1 1 0;
+	height: 16px;
+	background: linear-gradient(to right, var(--lc-lavender) 0 calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-peach) calc(100% - 41px));
+	border-radius: 8px 0 0 8px;
+}
+:is(body.sale_page_background, body.lc-sale) .ContentHubTitleCtn::after,
+.SaleBackground h1::after {
+	background: linear-gradient(to left, var(--lc-lavender) 0 calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-peach) calc(100% - 41px));
+	border-radius: 0 8px 8px 0;
+}
+:is(body.sale_page_background, body.lc-sale) .ContentHubTitle,
+.SaleBackground h1 {
+	background: none !important;
+	color: var(--lc-gold) !important;
+	-webkit-text-fill-color: var(--lc-gold) !important;
+	text-shadow: none !important;
+	font-family: var(--lc-font) !important;
+	font-weight: 500 !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase;
+}
+.SaleBackground h1 { display: flex !important; align-items: center; gap: 16px; }
+.SaleBackground h1 + * { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .06em; }
+
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer { counter-reset: lc-stab; }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer > div { gap: var(--lc-slice) !important; }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"] {
+	--lc-seg: var(--lc-lavender);
+	position: relative;
+	counter-increment: lc-stab;
+	display: flex !important;
+	align-items: flex-end !important;
+	min-height: 38px;
+	box-sizing: border-box;
+	padding: 14px 12px 4px 14px !important;
+	margin: 0 !important;
+	background: var(--lc-seg) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+}
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]:nth-child(4n+2) { --lc-seg: var(--lc-lilac); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]:nth-child(4n+3) { --lc-seg: var(--lc-peach); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]:nth-child(4n+4) { --lc-seg: var(--lc-steel); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]:first-child { border-radius: 19px 0 0 19px !important; padding-left: 22px !important; }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]:last-child { border-radius: 0 19px 19px 0 !important; padding-right: 22px !important; }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]:hover { --lc-seg: var(--lc-ink); }
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]::after {
+	content: counter(lc-stab, decimal-leading-zero);
+	position: absolute;
+	top: 2px;
+	right: 8px;
+	left: auto !important;
+	bottom: auto !important;
+	width: auto !important;
+	height: auto !important;
+	background: none !important;
+	border: 0 !important;
+	opacity: 1 !important;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .1em;
+}
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"] *,
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"] {
+	color: var(--lc-black) !important;
+	border-bottom: 0 !important;
+	text-decoration: none !important;
+	font-weight: 600 !important;
+}
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"] > * { padding: 0 !important; border: 0 !important; }
+/* Steam's own active underline and dividers: the gold segment says it instead. */
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]::before,
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"] > *::before,
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"] > *::after { display: none !important; }
+
+/* Discounts & Events (/specials): its section bands carry a navy gradient in CSS, not inline. */
+body.lc-sale:not(.sale_page_background) .SaleBackground > :not([style*="url("]) { background: var(--lc-black) !important; }
+
+/* ================================================================== HASHED
+ * Selectors that still use Steam's build-hashed class names: no stable hook (semantic class,
+ * role, aria/data attribute or short structure) was found for these elements on the probed
+ * pages, or the element was not present on any probed page. They break when Steam rebuilds
+ * its bundles. Moved here unchanged (round 7, S6-D). */
 /* The page-wide art stays visible under a hero column only; below the hero
  * the sections sit on black. */
-body.sale_page_background .SaleBackground > .Pb0e9y8A1NQ-[style*="url("],
-body.sale_page_background .SaleBackground > .fNzGZCCbi6w- {
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > .Pb0e9y8A1NQ-[style*="url("],
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2)) {
 	left: 288px !important;
 	right: 288px !important;
 	width: auto !important;
 	overflow: hidden;
 	box-shadow: inset 0 0 0 2px var(--lc-lavender);
 }
-
 /* Scream's art sits under the store header, so its rail goes at the foot of
  * the hero. The strategy hero is a plain background: move it under the header
  * strip and put its rail on top. */
-body.sale_page_background .SaleBackground > .Pb0e9y8A1NQ-[style*="url("] {
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > .Pb0e9y8A1NQ-[style*="url("] {
 	height: 460px !important;
 }
-
-body.sale_page_background .SaleBackground > .fNzGZCCbi6w- {
-	top: 70px !important;
-	height: 576px !important;
-}
-
 /* Title rail on the hero: outward pill cap on the right. */
-body.sale_page_background .SaleBackground > .Pb0e9y8A1NQ-[style*="url("]::before,
-body.sale_page_background .SaleBackground > .fNzGZCCbi6w-::before {
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > .Pb0e9y8A1NQ-[style*="url("]::before,
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2))::before {
 	content: 'Store briefing';
 	position: absolute;
 	top: auto;
@@ -67,21 +393,14 @@ body.sale_page_background .SaleBackground > .fNzGZCCbi6w-::before {
 	pointer-events: none;
 	animation: lc-sale-rail .7s cubic-bezier(.2, .7, .2, 1) both;
 }
-
 /* The real event name, when transitions.js has read it from the page. */
-body.sale_page_background .SaleBackground > .Pb0e9y8A1NQ-[data-lc-event][style*="url("]::before,
-body.sale_page_background .SaleBackground > .fNzGZCCbi6w-[data-lc-event]::before {
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > .Pb0e9y8A1NQ-[data-lc-event][style*="url("]::before,
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2))[data-lc-event]::before {
 	content: attr(data-lc-event);
 }
-
-body.sale_page_background .SaleBackground > .fNzGZCCbi6w-::before {
-	top: 0;
-	bottom: auto;
-}
-
 /* Fade the art into the black sections below. */
-body.sale_page_background .SaleBackground > .Pb0e9y8A1NQ-[style*="url("]::after,
-body.sale_page_background .SaleBackground > .fNzGZCCbi6w-::after {
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > .Pb0e9y8A1NQ-[style*="url("]::after,
+:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2))::after {
 	content: '';
 	position: absolute;
 	left: 0;
@@ -91,119 +410,93 @@ body.sale_page_background .SaleBackground > .fNzGZCCbi6w-::after {
 	background: linear-gradient(transparent, var(--lc-black));
 	pointer-events: none;
 }
-
-@keyframes lc-sale-rail {
-	from { clip-path: inset(0 100% 0 0); }
-	to { clip-path: inset(0 0 0 0); }
-}
-
-/* Section frames: lavender bracket down the left, black ground. */
-body.sale_page_background .SaleOuterContainer .SaleSectionCtn {
-	background-color: var(--lc-black) !important;
-	background-image: none !important;
-	box-shadow: inset 8px 0 0 var(--lc-lavender);
-}
-
-body.sale_page_background .SaleSectionLabelCtn {
-	box-shadow: inset 0 -3px 0 var(--lc-lavender);
-}
-
-body.sale_page_background .SaleSectionHeader {
-	color: var(--lc-gold) !important;
-	font-size: 22px !important;
-	letter-spacing: .05em;
-	text-transform: uppercase;
-	padding: 0 10px;
-}
-
-/* Inline colours from the sale: white text to the ink token, darkorange
- * rules and text to gold. */
-body.sale_page_background [style*="color: white"] {
-	color: var(--lc-ink) !important;
-}
-
-body.sale_page_background [style*="darkorange"] {
-	color: var(--lc-gold) !important;
-	border-left-color: var(--lc-gold) !important;
-}
-
-/* Carousel arrows: the peach command colour, gold on hover. */
-body.sale_page_background [class*="carousel__back-button"],
-body.sale_page_background [class*="carousel__next-button"] {
-	color: var(--lc-peach) !important;
-}
-
-/* Tab strip: a black bank with a lavender base; the sale's active-tab colour
- * token points at gold. */
-body.sale_page_background [style*="--SaleTabActiveColor"] {
-	--SaleTabActiveColor: var(--lc-gold) !important;
-	box-shadow: inset 0 -4px 0 var(--lc-lavender);
-}
-
-body.sale_page_background .SaleSectionTabContainer {
-	gap: 0 !important;
-}
-
-body.sale_page_background .SaleSectionTabContainer > * > * {
-	text-transform: uppercase;
-	letter-spacing: .06em;
-}
-
 /* Hover plates the tab on surface; the active tab is already gold, so the
  * plate is what changes for it too. */
-body.sale_page_background .SaleSectionTabContainer .IfKYdvlkwj4-:hover {
-	background-color: var(--lc-surface) !important;
-	color: var(--lc-gold) !important;
+/* The tab's label plate stays clear: the segment itself lights (overhaul block above). */
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer .IfKYdvlkwj4-:hover {
+	background-color: transparent !important;
+	color: var(--lc-black) !important;
 }
-
-/* Capsules: square plates, the hovered one carries the gold marker. Both
- * sale renderers wrap every capsule in capsule_index_N. */
-body.sale_page_background .StoreSaleWidgetOuterContainer,
-body.sale_page_background .CapsuleImageCtn {
-	border-radius: 0 !important;
-}
-
-body.sale_page_background [class*="capsule_index_"]:hover {
-	box-shadow: 0 8px 0 var(--lc-gold) !important;
-}
-
-/* Prices: gold discount block, black price plate. The hashed class is the
- * same discount box on the category rows that the name does not cover. */
-body.sale_page_background .StoreSaleDiscountBox,
-body.sale_page_background .kjiBcsaqA8o- {
+/* The selected section tab (tag hubs f1tg24vfjWA-, /specials NlLylsVWbrQ-): the gold segment. */
+:is(body.sale_page_background, body.lc-sale) .SaleSectionTabContainer [role="button"][id^="Tab_"]:is(.f1tg24vfjWA-, .NlLylsVWbrQ-) { --lc-seg: var(--lc-gold); }
+:is(body.sale_page_background, body.lc-sale) .kjiBcsaqA8o- {
 	background: var(--lc-gold) !important;
 	color: var(--lc-black) !important;
 	border-radius: 0 !important;
 	font-weight: 600 !important;
 }
-
-body.sale_page_background .kjiBcsaqA8o- * {
+:is(body.sale_page_background, body.lc-sale) .kjiBcsaqA8o- * {
 	color: var(--lc-black) !important;
 }
-
-/* Capsule decorators (wishlist, owned) and the wishlist flags: lavender. */
-body.sale_page_background .CapsuleDecorators span,
-body.sale_page_background .ds_flag.ds_wishlist_flag,
-body.sale_page_background .ds_wishlist_flag {
-	background-color: var(--lc-lavender) !important;
-	color: var(--lc-black) !important;
-	border-radius: 0 !important;
-}
-
 /* Discovery queue banner under the grid: black well, lavender rail, art kept. */
-body.sale_page_background .XXXE46GLJ04- {
+:is(body.sale_page_background, body.lc-sale) .XXXE46GLJ04- {
 	background: var(--lc-black) !important;
 	box-shadow: inset 10px 0 0 var(--lc-lavender);
 }
-
-/* The store nav's active label is Steam blue; keep it in the rail gold. */
-body.sale_page_background .supernav_active {
-	color: var(--lc-gold) !important;
-}
-
+/* Round 10 (hubs, /specials, sales). Final price in the sale price widget: Steam's white. */
+.StoreSalePriceWidgetContainer .QYFii1vIT5Q- { color: var(--lc-ink) !important; }
+/* Section subtitles ("Excitement is building around these right now"): white text running into
+ * the title rail; peach on a black plate, like the store home's subtitles. */
+.SaleSectionSubtitle { color: var(--lc-peach) !important; background: var(--lc-black); padding: 0 8px; position: relative; z-index: 1; }
+/* Its "1 hidden" chip: a white veil; a lavender chip. */
+.SaleSectionLabelCtn .pL8IDIWBDg8- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 8px 8px 0 !important; }
+/* Carousel page dots (sale sections, hub main carousel): white and pale lilac; surface, the shown page gold. */
+.carousel__dot .BICJP8bfi6E- { background: var(--lc-surface) !important; border-radius: 0 !important; }
+.carousel__dot--selected .BICJP8bfi6E- { background: var(--lc-gold) !important; }
+.NCpHzW0zAz4- { background: var(--lc-surface) !important; border-radius: 0 !important; }
+.NCpHzW0zAz4-.bUpZq7n9J9M- { background: var(--lc-gold) !important; }
+/* Event cards in hub and home sections: the event art drawn again behind the card, blurred (no glass). */
+.bVbljBZi-wU- { display: none !important; }
+/* Spotlight cards (tag hub "On your wishlist"): the capsule art again, enlarged and blurred
+ * behind the description (a positioned layer, .raYV6Y-MQ7I-, beside the real art). */
+.raYV6Y-MQ7I- { display: none !important; }
+/* Capsule names in hub and home carousels: Steam's plain white. */
+.mxYjuHGbhZo- { color: var(--lc-ink) !important; }
+/* Capsule hover cards (.uN9-XHR7odQ-, React; bundle/package "more like this", hubs): slate meta
+ * lines, the blue review verdict, a grey list price, a white strip and a white glyph. */
+.uN9-XHR7odQ- :is(.X9907eDQcow-, .S8JsHzHuIMA-) { color: var(--lc-lavender) !important; }
+.uN9-XHR7odQ- .VYzpavMEA5M- { color: var(--lc-gold) !important; }
+.StoreSalePriceWidgetContainer .D3fuhd6kG6I- { color: var(--lc-lilac) !important; }
+.uN9-XHR7odQ- .AWrycDVaY80-::after { background-color: var(--lc-lavender) !important; }
+.uN9-XHR7odQ- .k0yt-Gxhbs4- .aRGldfNGEPM- svg, .uN9-XHR7odQ- .k0yt-Gxhbs4- .aRGldfNGEPM- svg * { fill: var(--lc-lavender) !important; }
+/* Hub hero carousel arrows (white chevrons), the Ignored overlay on a capsule, the "Trailer Preview"
+ * label and the wishlist button's label on hover: Steam's white (round 11 scan and hovermap). */
+button.DLM2-MZGpkc- :is(polygon, path) { fill: var(--lc-peach) !important; }
+button.DLM2-MZGpkc-:hover :is(polygon, path) { fill: var(--lc-gold) !important; }
+.URoGnzLvPas-, .T-FsaU490gE- { color: var(--lc-disabled) !important; }
+.URoGnzLvPas- + svg path, svg:has(+ .URoGnzLvPas-) path { fill: var(--lc-disabled) !important; }
+.iRWZX4LtE-Q- { color: var(--lc-ink) !important; }
+.KoUJweWUwjY-:hover .XAGO1LWGig0- { color: var(--lc-gold) !important; }
+/* The server-rendered capsule hover card (/specials, .tWdu3iqQbcE-): slate plate and edge, white
+ * title and chevron, slate meta, a white strip; the "Browse All" small button and the page pills. */
+.tWdu3iqQbcE- { background: var(--lc-black) !important; border-color: var(--lc-lavender) !important; }
+.tWdu3iqQbcE- .XYegsy7Crd8- { border-color: var(--lc-surface) !important; outline-color: var(--lc-surface) !important; }
+.tWdu3iqQbcE- .Mqd3yjra1cQ- { color: var(--lc-gold) !important; }
+.tWdu3iqQbcE- ._2E-nnEXuOws- :is(polygon, path) { fill: var(--lc-lavender) !important; }
+.tWdu3iqQbcE- .CMAk-Lj-B-c- { color: var(--lc-lavender) !important; }
+.tWdu3iqQbcE- .gDryJviuvzk-::after { background-color: var(--lc-lavender) !important; }
+.SaleSectionCtn button.DialogButton.Small { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 14px 14px 0 !important; }
+.SaleSectionCtn button.DialogButton.Small:hover { background: var(--lc-gold) !important; }
+.PaginationPillsPage .LXHxxWUC-1g- .DialogButton:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
+/* Old-style item rows (bundle and package contents): Steam's blue edge on the hovered picture. */
+.tab_item_overlay img:hover { border-color: var(--lc-gold) !important; }
+/* Loading plates: a white sheen; flat surface. */
+.hFqt-ya9ems- { background: var(--lc-surface) !important; background-image: none !important; }
+/* Sale backdrop: a purple wash over the whole tilted capsule collage (no tinted layers). */
+.SaleBackground .UtJDhI--xmQ- { background-color: transparent !important; }
 @media (prefers-reduced-motion: reduce) {
-	body.sale_page_background .SaleBackground > .Pb0e9y8A1NQ-[style*="url("]::before,
-	body.sale_page_background .SaleBackground > .fNzGZCCbi6w-::before {
+	:is(body.sale_page_background, body.lc-sale) .SaleBackground > .Pb0e9y8A1NQ-[style*="url("]::before,
+	:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2))::before {
 		animation: none;
 	}
 }
+/* end of HASHED */
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	:is(body.sale_page_background, body.lc-sale) .SaleBackground > .Pb0e9y8A1NQ-[style*="url("]::before,
+	:is(body.sale_page_background, body.lc-sale) .SaleBackground > :is(.ContentHubSalePage > div:nth-child(1) > div:nth-child(2))::before {
+		animation: none;
+	}
+}
+/* end of generated */

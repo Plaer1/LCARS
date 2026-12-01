@@ -1,17 +1,19 @@
 /* LCARSv2 palette preset: 23rd century.
- * Source hexes: trekcolors R package (leonawicz), lcars palettes; slot
- * mapping and contrast lifts are LCARSv2's (black text on fills stays
- * legible). Only slots change; geometry and fonts stay the design doc's. */
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): TOS films (77 panels): status green as the active colour, capsule gold, cyan (shifted off Steam blue), alert red, mint, frame blue (lifted), navy.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
 
 /* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
 :root:root {
 	--lc-palette-jingle: "local:1"; /* the cover of this era (js/boot.js) */
-	--lc-gold: #99ff66;
-	--lc-peach: #ff6633;
-	--lc-lavender: #99ccff;
-	--lc-coral: #ff6633;
-	--lc-lilac: #66ccff;
-	--lc-steel: #6666ff;
-	--lc-surface: #0e0e22;
-	--lc-disabled: #696991;
+	--lc-black: #000000;
+	--lc-ink: #f2f2ff;
+	--lc-gold: #2ad25a;
+	--lc-peach: #d3a801;
+	--lc-lavender: #1cd8f0;
+	--lc-coral: #f60606;
+	--lc-lilac: #6ad0c9;
+	--lc-steel: #4a6ef0;
+	--lc-surface: #0a1840;
+	--lc-disabled: #558fa2;
 }

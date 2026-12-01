@@ -82,7 +82,10 @@
 	background-image: none !important;
 	border: 0 !important;
 }
-.profile_subpage_column .maincontent { width: auto !important; padding: 0 16px 16px !important; margin: 0 !important; }
+/* In a card's modal the column is narrow anyway; as a full page (a profile's All Comments) the
+ * content now stays in the header's 1010 px column instead of running from the window's
+ * left edge. */
+.profile_subpage_column .maincontent { width: auto !important; max-width: 1010px; box-sizing: border-box; padding: 0 16px 16px !important; margin: 0 auto !important; }
 .profile_subpage_column .bluefade { padding: 14px 0 16px !important; }
 
 /* Friend list sections: a title in a thin rail, Steam's underline gone. */
@@ -104,36 +107,104 @@ html:has(.profile_subpage_column) { overflow-x: hidden; }
 
 /* ------------------------------------------------------------- header */
 
-.profile_small_header_bg { background: none !important; padding: 0 !important; height: auto !important; margin: 10px 12px 0 !important; }
-.profile_small_header_texture {
+/* One record header for every profile sub-page, whatever markup Steam gives it: the small
+ * header (badges, inventory, reviews, comments, ...), the media header (screenshots, artwork,
+ * videos, workshop items, guides) and the friends header (friends, groups). A lilac C-bracket:
+ * an elbow joins a 14 px top rail and a 6 px bottom rail, the top rail ends in a detached
+ * lavender cap, and the bottom rail carries a peach code block (the page code the web frame
+ * script sets as --lc-code). Avatar flat, the name gold, the section lavender. */
+/* Centred like the page column under it (round 10: with a 12 px left margin it sat at the
+ * window's left edge on wide windows, off the column, on Reviews and Badges). */
+.profile_small_header_bg { background: none !important; padding: 0 !important; height: auto !important; margin: 10px auto 0 !important; max-width: calc(100% - 24px); }
+:is(.profile_small_header_texture, #BG_top_sharedfiles, .friends_header_bg) {
 	position: relative;
 	box-sizing: border-box;
-	min-height: 96px;
-	padding: 14px 16px 12px 16px !important;
+	min-height: 104px;
+	height: auto !important;
+	padding: 14px 130px 14px 18px !important;
 	display: flex;
 	align-items: center;
-	gap: 16px;
+	gap: 18px;
 	background: var(--lc-black) !important;
 	background-image: none !important;
-	border: solid var(--lc-lilac);
-	border-width: 14px 0 0 44px;
-	border-radius: 56px 0 0 0;
+	border: solid var(--lc-lilac) !important;
+	border-width: 14px 0 6px 44px !important;
+	border-radius: 56px 0 0 30px !important;
+	box-shadow: none !important;
 }
-.profile_small_header_texture .playerAvatar, .profile_small_header_avatar { position: static !important; flex: none; margin: 0 !important; background: none !important; border: 0 !important; padding: 0 !important; }
-.profile_small_header_texture .playerAvatar img, .profile_small_header_avatar img { display: block; border: 0 !important; border-radius: 0 !important; background: none !important; }
-.profile_small_header_text { position: static !important; flex: 1 1 0; min-width: 0; margin: 0 !important; padding: 0 !important; width: auto !important; display: flex; flex-wrap: wrap; align-items: baseline; }
-.profile_small_header_name a, .profile_small_header_name { color: var(--lc-gold) !important; font-size: 34px !important; font-weight: 500 !important; line-height: 40px !important; text-transform: uppercase; letter-spacing: .05em; }
-.profile_small_header_arrow {
-	font-size: 0 !important; /* Steam's ">>" text */
+.friends_header_bg { margin: 10px 12px 0 !important; width: auto !important; }
+.profile_subpage_column .profile_small_header_bg { margin: 10px auto 0 !important; }
+.profile_subpage_column .maincontent > div > .profile_leftcol { margin-top: 16px !important; } /* All Comments: the thread sat on the header's bottom rail */
+.friends_header_bg .friends_header_container { width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; background: none !important; }
+:is(.profile_small_header_texture, #BG_top_sharedfiles, .friends_header_bg)::after {
+	content: '';
+	position: absolute;
+	top: -14px;
+	right: 0;
+	width: 44px;
+	height: 14px;
+	/* Square and black over the rail's end, the cap drawn inside it: a rounded pseudo let the
+	 * rail show at its corners. */
+	background:
+		radial-gradient(circle at calc(100% - 7px) 50%, var(--lc-lavender) 6.5px, transparent 7px),
+		linear-gradient(to right, transparent var(--lc-slice), var(--lc-lavender) 0 calc(100% - 7px), transparent 0),
+		var(--lc-black);
+}
+:is(.profile_small_header_texture, #BG_top_sharedfiles, .friends_header_bg)::before {
+	content: var(--lc-code, '');
+	position: absolute;
+	right: 0;
+	bottom: -13px;
+	height: 20px;
+	padding: 0 14px 0 10px;
+	display: flex;
+	align-items: flex-end;
+	padding-bottom: 2px;
+	box-sizing: border-box;
+	background: var(--lc-peach);
+	border-left: var(--lc-slice) solid var(--lc-black);
+	border-radius: 0 10px 10px 0;
+	color: var(--lc-black);
+	font: 600 12px/1 var(--lc-font);
+	letter-spacing: .1em;
+}
+:is(.profile_small_header_texture, #BG_top_sharedfiles, .friends_header_bg) :is(.playerAvatar, .profile_small_header_avatar, #HeaderUserAvatar, .friends_header_avatar) {
+	position: relative !important;
+	inset: auto !important;
+	float: none !important;
+	flex: none;
+	margin: 0 !important;
+	background: none !important;
+	border: 0 !important;
+	padding: 0 !important;
+}
+:is(.profile_small_header_texture, #BG_top_sharedfiles, .friends_header_bg) :is(.playerAvatar, .profile_small_header_avatar, .friends_header_avatar) img { display: block; border: 0 !important; border-radius: 0 !important; background: none !important; }
+:is(.profile_small_header_text, #HeaderUserInfo, .friends_header_name_ctn) { position: static !important; flex: 1 1 0; min-width: 0; float: none !important; margin: 0 !important; padding: 0 !important; width: auto !important; }
+.profile_small_header_text, #HeaderUserBreadcrumbs { display: flex; flex-wrap: wrap; align-items: baseline; }
+:is(.profile_small_header_name, #HeaderUserInfoName, .friends_header_name), :is(.profile_small_header_name, #HeaderUserInfoName, .friends_header_name) a {
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 34px !important;
+	font-weight: 500 !important;
+	line-height: 40px !important;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+/* Steam's ">>": a peach dash between name and section. */
+:is(.profile_small_header_arrow, #HeaderUserBreadcrumbs .separatorArrows) {
+	font-size: 0 !important;
 	width: 18px !important;
 	height: 4px !important;
-	margin: 0 8px !important;
+	margin: 0 10px !important;
 	align-self: center;
 	background: var(--lc-peach) !important;
 	background-image: none !important;
+	color: transparent !important;
 }
-.profile_small_header_location { color: var(--lc-lavender) !important; font-size: 17px !important; text-transform: uppercase; letter-spacing: .05em; }
-.profile_small_header_text a:hover .profile_small_header_location { color: var(--lc-gold) !important; }
+:is(.profile_small_header_location, .HeaderUserInfoSection a) { color: var(--lc-lavender) !important; font-size: 18px !important; text-transform: uppercase; letter-spacing: .08em; }
+.profile_small_header_text a:hover .profile_small_header_location, .HeaderUserInfoSection a:hover { color: var(--lc-gold) !important; }
+#HeaderUserBreadcrumbs { border: 0 !important; }
+#HeaderUserInfo #FilterContainer { margin-top: 6px; padding-top: 6px; border-top: 2px solid var(--lc-surface); display: flex; flex-wrap: wrap; gap: 4px 18px; }
 
 /* ------------------------------------------------------- record: side stack */
 
@@ -256,9 +327,12 @@ html:has(.profile_subpage_column) { overflow-x: hidden; }
 #comments { border: 0 !important; margin-top: 18px !important; padding: 0 !important; background: none !important; }
 .commentthread_header {
 	box-sizing: border-box;
-	height: 28px;
+	min-height: 28px;
+	height: auto !important;
 	padding: 0 8px 0 18px !important;
 	display: flex;
+	flex-wrap: wrap;
+	column-gap: 12px;
 	align-items: center;
 	justify-content: space-between;
 	background: var(--lc-steel) !important;
@@ -267,6 +341,9 @@ html:has(.profile_subpage_column) { overflow-x: hidden; }
 	border-radius: 14px 0 0 14px;
 }
 .commentthread_header_and_count { background: none !important; padding: 0 !important; height: auto !important; }
+/* The count side shares the header with the paging (View all, page links); when both do not fit, the paging wraps to a second line. */
+.commentthread_header_and_count { flex: 1 1 auto; min-width: 0; display: flex !important; align-items: center; justify-content: space-between; }
+.commentthread_header > .commentthread_paging { flex: none; width: auto !important; gap: 10px; }
 .commentthread_header_and_count, .commentthread_header_and_count * { color: var(--lc-black) !important; font-size: 16px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .06em; }
 .commentthread_paging { color: var(--lc-black) !important; height: auto !important; display: flex; align-items: center; }
 .commentthread_footer .commentthread_paging { color: var(--lc-lavender) !important; justify-content: flex-end; }
@@ -285,6 +362,10 @@ html:has(.profile_subpage_column) { overflow-x: hidden; }
 .commentthread_area .pagebtn:hover:not(.disabled) { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
 .commentthread_pagelink { cursor: pointer; padding: 0 3px; }
 .commentthread_pagelink.active { color: inherit !important; font-weight: 700; text-decoration: underline; }
+/* On the steel header bar (round 10): the "Comments" word is a span.ellipsis, which the media
+ * caption rule in community-extra.css turned lavender on steel; the other page numbers were
+ * Steam's white. Both black, as the rest of the bar. */
+.commentthread_header .commentthread_header_and_count span.commentthread_count_label, .commentthread_header .commentthread_pagelink { color: var(--lc-black) !important; }
 
 .commentthread_comment_container { background: none !important; }
 .commentthread_comment {
@@ -321,6 +402,70 @@ html:has(.profile_subpage_column) { overflow-x: hidden; }
 	border-radius: 0 !important;
 	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
 }
-.commentthread_entry .playerAvatar, .commentthread_entry .commentthread_user_avatar { background: none !important; border: 0 !important; padding: 0 !important; }
+/* Steam sizes the field 4 px wider than its box, so the ring's right side was cut off; it
+ * was also one line tall with an italic hint. */
+.commentthread_entry_quotebox textarea.commentthread_textarea {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	min-height: 34px !important;
+	padding: 7px 10px !important;
+}
+:is(.commentthread_textarea, .forumtopic_reply_textarea)::placeholder { font-style: normal; font-family: var(--lc-font); color: var(--lc-lavender); text-transform: uppercase; letter-spacing: .06em; }
+.commentthread_entry .playerAvatar,.commentthread_entry .commentthread_user_avatar { background: none !important; border: 0 !important; padding: 0 !important; }
 .commentthread_entry .playerAvatar img { border: 0 !important; border-radius: 0 !important; }
 .commentthread_subscribe_ctn, .commentthread_subscribe_checkbox { color: var(--lc-black) !important; }
+
+/* Media detail page inside the card modal (screenshots, artwork, videos): the caption and
+ * vote count were Steam blue. */
+.mediaTitle { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .04em; font-style: normal !important; }
+#VotesUpCount { color: var(--lc-gold) !important; }
+.modalFullItemLink { background: var(--lc-black) !important; }
+
+/* HASHED CLASSES (Steam build of 2026-11-25): the games list (/games) is a React page whose
+ * header has no stable hook. It takes the same record header as the other sub-pages (the
+ * C-bracket above); when Steam renames the classes it falls back to Steam's plain header.
+ * The market reuses ._1WHxiF6PoO0- on its search panel, so the rule also needs .Z2hc6V7xIVo-
+ * (cheaper than a :has() test on a React page that re-renders often). */
+._1WHxiF6PoO0-.Z2hc6V7xIVo- {
+	position: relative;
+	box-sizing: border-box;
+	min-height: 104px;
+	margin: 10px 12px 0 !important;
+	padding: 14px 130px 14px 18px !important;
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	border: solid var(--lc-lilac) !important;
+	border-width: 14px 0 6px 44px !important;
+	border-radius: 56px 0 0 30px !important;
+}
+._1WHxiF6PoO0-.Z2hc6V7xIVo-::after {
+	content: '';
+	position: absolute;
+	top: -14px;
+	right: 0;
+	width: 44px;
+	height: 14px;
+	background:
+		radial-gradient(circle at calc(100% - 7px) 50%, var(--lc-lavender) 6.5px, transparent 7px),
+		linear-gradient(to right, transparent var(--lc-slice), var(--lc-lavender) 0 calc(100% - 7px), transparent 0),
+		var(--lc-black);
+}
+._1WHxiF6PoO0-.Z2hc6V7xIVo-::before {
+	content: var(--lc-code, '');
+	position: absolute;
+	right: 0;
+	bottom: -13px;
+	height: 20px;
+	padding: 0 14px 2px 10px;
+	display: flex;
+	align-items: flex-end;
+	box-sizing: border-box;
+	background: var(--lc-peach);
+	border-left: var(--lc-slice) solid var(--lc-black);
+	border-radius: 0 10px 10px 0;
+	color: var(--lc-black);
+	font: 600 12px/1 var(--lc-font);
+	letter-spacing: .1em;
+}
+._1WHxiF6PoO0- .Q5WOxcN63k0-, ._1WHxiF6PoO0- .Q5WOxcN63k0- a { color: var(--lc-gold) !important; font: 500 34px/40px var(--lc-font) !important; letter-spacing: .05em; text-transform: uppercase; }
+._1WHxiF6PoO0- .M4-Lc-g-O3U-, ._1WHxiF6PoO0- .M4-Lc-g-O3U- a { color: var(--lc-lavender) !important; font-size: 18px !important; letter-spacing: .08em; text-transform: uppercase; }

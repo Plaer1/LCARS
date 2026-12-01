@@ -17,7 +17,10 @@ function install() {
 	const sync = () => {
 		queued = false;
 		if (!title.isConnected) document.body.appendChild(title);
-		const text = document.querySelector('.DialogContent_InnerWidth > .DialogHeader')?.textContent.trim() || '';
+		// The visible header: windows that keep earlier pages mounted but hidden (the EasyGrid artwork
+		// window kept "HERO" after a page switch) list those headers first.
+		const heads = [...document.querySelectorAll('.DialogContent_InnerWidth > .DialogHeader, .DialogBody > .Panel > .DialogHeader')];
+		const text = (heads.find(h => h.getClientRects().length) || heads[0])?.textContent.trim() || '';
 		if (title.textContent !== text) title.textContent = text;
 	};
 	const observer = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(sync); } });

@@ -1,16 +1,12 @@
-@import url('tokens.css');
+@import url('client-windows.css');
 
-/* LCARSv2 S09 Extendium manager: the "Extensions" window (skin.json patches
- * ^Extensions$ to this file). Colours and fonts only; Steam's layout stays.
- * Outer surfaces go black, the title bar carries a lavender rail, root actions
- * are command segments, and each extension is a card with a steel lead. */
-
-html.extendium, html.extendium body,
-html.extendium .PopupFullWindow,
-html.extendium .GenericConfirmDialog,
-html.extendium .extension-manager-popup {
-	background: var(--lc-black) !important;
-}
+/* LCARSv2 S09 Extendium manager: the "Extensions" window (skin.json patches ^Extensions$ to
+ * this file). Overhaul O4: it is a client window like the others. js/popups.js marks it
+ * lc-window, so client-windows.css gives it the dialog bracket (title rail with the window's
+ * name and the coral control cap, a segmented bank down the left, a coded base rail, the
+ * lavender grip) and window-corners.css its rounded transparent corners. Here: the commands,
+ * and each extension as a record card with a steel frame, a compatibility pill and a lamp
+ * switch. Steam's blue and green go. */
 
 html.extendium .extension-manager-popup {
 	font-family: var(--lc-prose) !important;
@@ -19,68 +15,142 @@ html.extendium .extension-manager-popup {
 	line-height: 1.45;
 }
 
-html.extendium .TitleBar { background: var(--lc-black) !important; }
-html.extendium .title-area-highlight { background: var(--lc-lavender) !important; }
+/* Root actions: steel command pills with black ink. */
+html.extendium .root-buttons .DialogButton { background: var(--lc-steel) !important; font-size: 16px !important; }
+html.extendium .root-buttons .DialogButton:hover { background: var(--lc-gold) !important; }
+html.extendium .root-buttons .DialogButton svg,
+html.extendium .root-buttons .DialogButton svg * { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
 
-/* Window controls: lavender glyphs, gold on hover. */
-html.extendium .windowControlButton svg path,
-html.extendium .windowControlButton svg line { stroke: var(--lc-lavender) !important; fill: var(--lc-lavender) !important; }
-html.extendium .windowControlButton:hover { background: var(--lc-gold) !important; }
-html.extendium .windowControlButton:hover svg path,
-html.extendium .windowControlButton:hover svg line { stroke: var(--lc-black) !important; fill: var(--lc-black) !important; }
+/* Cards: record frames. A steel bar down the left with a rounded outer corner runs into a top
+ * and a bottom rail; the well is black. The frame turns gold under the pointer. */
+html.extendium .extension-card {
+	--lc-card: var(--lc-steel);
+	background: var(--lc-black) !important;
+	border-radius: 24px 0 0 24px !important;
+	box-shadow: inset 12px 0 0 var(--lc-card), inset 0 5px 0 var(--lc-card), inset 0 -5px 0 var(--lc-card) !important;
+}
+html.extendium .extension-card:nth-child(3n+2) { --lc-card: var(--lc-lilac); }
+html.extendium .extension-card:nth-child(3n+3) { --lc-card: var(--lc-peach); }
+html.extendium .extension-card:hover { --lc-card: var(--lc-gold); }
 
-/* Root actions: command segments with black ink. */
-html.extendium .root-buttons .DialogButton {
-	background: var(--lc-steel) !important;
+html.extendium .extension-card .name {
+	font-family: var(--lc-font) !important;
+	font-size: 20px !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--lc-gold) !important;
+}
+
+html.extendium .extension-card .secondary-text { color: var(--lc-lilac) !important; }
+html.extendium .extension-card .version { font-family: var(--lc-font) !important; color: var(--lc-lavender) !important; letter-spacing: .06em; }
+
+/* Compatibility (Steam green or blue): a peach pill with a black label. */
+html.extendium .compatibility-pill {
+	background: var(--lc-peach) !important;
 	color: var(--lc-black) !important;
 	border: 0 !important;
-	border-radius: 0 !important;
+	border-radius: 11px !important;
 	box-shadow: none !important;
 	font-family: var(--lc-font) !important;
-	font-size: 16px !important;
 	font-weight: 600 !important;
 	letter-spacing: .08em;
 	text-transform: uppercase;
 }
 
-html.extendium .root-buttons .DialogButton:hover { background: var(--lc-gold) !important; }
-html.extendium .root-buttons .DialogButton svg,
-html.extendium .root-buttons .DialogButton svg * { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+/* Card commands: pills; Remove is coral (frame closers and alerts take coral). */
+html.extendium .extension-buttons .DialogButton { flex: 0 1 auto; width: 112px !important; min-width: 0 !important; background: var(--lc-lavender) !important; color: var(--lc-black) !important; font-size: 15px !important; }
+html.extendium .extension-buttons ._9Ql-oVe_j8E-vsDdyVdWo { flex: 0 0 auto; }
+html.extendium .extension-card .description { font-family: var(--lc-prose) !important; letter-spacing: 0 !important; }
+html.extendium .extension-buttons .DialogButton:nth-of-type(2) { background: var(--lc-coral) !important; }
+html.extendium .extension-buttons .DialogButton:hover { background: var(--lc-ink) !important; }
 
-/* Cards: surface panels, a steel lead that turns gold under the pointer. */
-html.extendium .extension-card {
-	background: var(--lc-surface) !important;
-	border-radius: 0 !important;
-	box-shadow: inset 6px 0 0 var(--lc-steel) !important;
+/* Enable switch: the lamp switch of css/settings.css. */
+html.extendium ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl { background: var(--lc-surface) !important; border-radius: 11px !important; box-shadow: none !important; }
+html.extendium ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl::before { display: none !important; }
+html.extendium ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl { background: var(--lc-gold) !important; }
+html.extendium ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- { background: var(--lc-lavender) !important; box-shadow: inset 0 0 0 4px var(--lc-surface) !important; }
+html.extendium ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi- { background: var(--lc-black) !important; box-shadow: inset 0 0 0 4px var(--lc-gold) !important; }
+
+/* Round 9 (R9-AD): Extendium 2.0.5's Details page (.extension-detail-info, opened by DETAILS or the
+ * popup's settings button) was unthemed white text. It is a record: a title rail with a back
+ * cap, label-value rows on black, and two command rows (options lavender, remove coral). */
+html.extendium .extension-detail-info .page-header {
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	padding: 0 0 8px !important;
+	margin-bottom: 6px;
+	box-shadow: inset 0 -4px 0 var(--lc-lavender) !important;
+	color: var(--lc-gold) !important;
 }
-
-html.extendium .extension-card:hover { box-shadow: inset 6px 0 0 var(--lc-gold) !important; }
-
-html.extendium .extension-card .name {
+html.extendium .extension-detail-info .page-header > span {
 	font-family: var(--lc-font) !important;
-	font-size: 18px !important;
-	letter-spacing: .06em;
+	font-size: 22px !important;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--lc-gold) !important;
+}
+html.extendium .extension-detail-info .page-header button.md-button {
+	background: var(--lc-lavender) !important;
+	border: 0 !important;
+	border-radius: 16px 0 0 16px !important;
+	width: 44px !important;
+	height: 30px !important;
+	box-shadow: none !important;
+	cursor: pointer;
+}
+html.extendium .extension-detail-info .page-header button.md-button:hover { background: var(--lc-gold) !important; }
+/* Only the glyph: each icon also has a 20 px fill="none" box path, which must stay empty. */
+html.extendium .extension-detail-info button svg { color: var(--lc-black) !important; }
+html.extendium .extension-detail-info button svg path:not([fill="none"]) { fill: var(--lc-black) !important; }
+html.extendium .extension-detail-info { box-shadow: none !important; }
+
+html.extendium .extension-detail-info .section {
+	border: 0 !important;
+	box-shadow: inset 6px 0 0 var(--lc-steel), inset 0 -2px 0 var(--lc-surface) !important;
+	padding-left: 18px !important;
+}
+html.extendium .extension-detail-info .section .heading {
+	font-family: var(--lc-font) !important;
+	font-size: 13px !important;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--lc-lilac) !important;
+}
+html.extendium .extension-detail-info .section .content {
+	font-family: var(--lc-prose) !important;
+	color: var(--lc-ink) !important;
+}
+html.extendium .extension-detail-info .section a { color: var(--lc-lavender) !important; }
+html.extendium .extension-detail-info .section a:hover { color: var(--lc-gold) !important; }
+
+/* Command rows: the whole row is the control; a lavender (options) or coral (remove) lead, and
+ * the icon button a cap of the same colour. Gold under the pointer. */
+html.extendium .extension-detail-info .clickable-row {
+	--lc-row: var(--lc-lavender);
+	cursor: pointer;
+	box-shadow: inset 12px 0 0 var(--lc-row), inset 0 -2px 0 var(--lc-surface) !important;
+	font-family: var(--lc-font) !important;
+	letter-spacing: .08em;
 	text-transform: uppercase;
 	color: var(--lc-ink) !important;
 }
-
-html.extendium .extension-card .secondary-text { color: var(--lc-lilac) !important; }
-
-/* Card actions: small square caps. */
-html.extendium .extension-buttons .DialogButton {
-	background: var(--lc-black) !important;
-	color: var(--lc-lavender) !important;
+html.extendium .extension-detail-info .clickable-row:last-child { --lc-row: var(--lc-coral); }
+html.extendium .extension-detail-info .clickable-row:hover { --lc-row: var(--lc-gold); color: var(--lc-gold) !important; }
+html.extendium .extension-detail-info .clickable-row button {
+	background: var(--lc-row) !important;
 	border: 0 !important;
-	border-radius: 0 !important;
-	box-shadow: none !important;
-	font-family: var(--lc-font) !important;
-	font-size: 15px !important;
-	letter-spacing: .06em;
-	text-transform: uppercase;
+	border-radius: 0 12px 12px 0 !important;
+	width: 40px !important;
+	height: 26px !important;
 }
-
-html.extendium .extension-buttons .DialogButton:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
 
 @media (prefers-reduced-motion: reduce) {
 	html.extendium .extension-card { transition: none !important; }
 }
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	html.extendium .extension-card { transition: none !important; }
+}
+/* end of generated */

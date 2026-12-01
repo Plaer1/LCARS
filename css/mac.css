@@ -1,0 +1,141 @@
+/* The Mac title bar uses named buttons with empty inner divs. Keep Steam's
+ * hit targets and put the group at the outward end of the LCARS rail. */
+html.lc-mac ._39oUCO1OuizVPwcnnv88no > .qP17eBPXkfezFfexZ4hC3:has(> .TitleBar.OSX) {
+	order: 4;
+	flex: 0 0 auto;
+	width: auto !important;
+	padding: 0 !important;
+	background: transparent !important;
+}
+
+html.lc-mac .qP17eBPXkfezFfexZ4hC3 > .TitleBar.OSX {
+	position: relative !important;
+	inset: auto !important;
+	width: auto !important;
+}
+
+/* Steam caps its Mac action group at 32px, even on the taller main rail. */
+html.lc-mac .qP17eBPXkfezFfexZ4hC3 > .TitleBar.OSX > .window-controls {
+	max-height: none !important;
+}
+
+html.lc-mac .qP17eBPXkfezFfexZ4hC3 > .TitleBar.OSX > .title-area-children {
+	display: none !important;
+}
+
+html.lc-mac .TitleBar.OSX > .title-bar-actions.window-controls {
+	order: 3;
+	display: flex !important;
+	flex: 0 0 auto;
+	flex-direction: row !important;
+	/* The main rail and popup rails already set the action group's height. */
+	align-items: stretch !important;
+	gap: var(--lc-slice, 5px);
+	width: auto !important;
+	margin: 0 0 0 auto !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: var(--lc-black) !important;
+	-webkit-app-region: no-drag;
+}
+
+html.lc-mac .TitleBar.OSX .window-controls > .windowControlButton {
+	position: relative;
+	display: grid !important;
+	place-items: center;
+	flex: 0 0 28px;
+	width: 28px !important;
+	height: auto !important;
+	max-height: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	background: var(--lc-control-fill) !important;
+	color: var(--lc-black);
+	-webkit-app-region: no-drag;
+}
+
+html.lc-mac .TitleBar.OSX .window-controls > .minimizeButton {
+	order: 1;
+	--lc-control-fill: var(--lc-mac-min);
+}
+
+html.lc-mac .TitleBar.OSX .window-controls > :is(.maximizeButton, .restoreButton) {
+	order: 2;
+	--lc-control-fill: var(--lc-mac-max);
+}
+
+html.lc-mac .TitleBar.OSX .window-controls > .closeButton {
+	order: 3;
+	--lc-control-fill: var(--lc-mac-close);
+	border-radius: 0 999px 999px 0 !important;
+}
+
+html.lc-mac .TitleBar.OSX .windowControlButton > .title-area-icon-inner {
+	display: none !important;
+}
+
+html.lc-mac .TitleBar.OSX .windowControlButton::before {
+	content: '';
+	width: 12px;
+	height: 12px;
+	box-sizing: border-box;
+	pointer-events: none;
+}
+
+html.lc-mac .TitleBar.OSX .minimizeButton::before {
+	height: 7px;
+	border-bottom: 2px solid currentColor;
+}
+
+html.lc-mac .TitleBar.OSX .maximizeButton::before {
+	background: currentColor;
+	clip-path: polygon(0 0, 6px 0, 6px 2px, 2px 2px, 2px 6px, 0 6px,
+		0 0, 100% 100%, 6px 100%, 6px 10px, 10px 10px, 10px 6px, 100% 6px, 100% 100%);
+}
+
+html.lc-mac .TitleBar.OSX .restoreButton::before,
+html.lc-mac .TitleBar.OSX .restoreButton::after {
+	content: '';
+	grid-area: 1 / 1;
+	width: 9px;
+	height: 9px;
+	box-sizing: border-box;
+	border: 2px solid currentColor;
+	background: var(--lc-control-fill);
+	pointer-events: none;
+}
+
+html.lc-mac .TitleBar.OSX .restoreButton::before { transform: translate(2px, -2px); }
+html.lc-mac .TitleBar.OSX .restoreButton::after { transform: translate(-2px, 2px); }
+
+/* Keep the LCARS corner visible while Steam's maximized window has no native grip. */
+html.lc-mac:is(.lc-shell, .lc-settings, .lc-window):has(.TitleBar.OSX .restoreButton):not(:has(.window_resize_grip))::after {
+	content: '';
+	position: fixed;
+	inset: auto 0 0 auto;
+	width: 26px;
+	height: 26px;
+	z-index: 1000;
+	pointer-events: none;
+	background: radial-gradient(circle at top left,
+		transparent 6px, var(--lc-black) 6px 9px,
+		transparent 9px 13px, var(--lc-black) 13px 16px,
+		transparent 16px 20px, var(--lc-black) 20px 23px, transparent 23px),
+		var(--lc-grip, var(--lc-maximized-grip-fallback, var(--lc-peach)));
+}
+
+html.lc-mac.lc-window:not(.lc-shell, .lc-settings) {
+	--lc-maximized-grip-fallback: var(--lc-lavender);
+}
+
+html.lc-mac .TitleBar.OSX .closeButton::before {
+	background: linear-gradient(45deg, transparent 42%, currentColor 43% 57%, transparent 58%),
+		linear-gradient(-45deg, transparent 42%, currentColor 43% 57%, transparent 58%);
+}
+
+html.lc-mac .TitleBar.OSX .window-controls > .windowControlButton:is(:hover, :focus-visible) {
+	filter: none;
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}

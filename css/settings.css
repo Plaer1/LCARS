@@ -3,6 +3,9 @@
 @import url('hover.css');
 @import url('window-corners.css');
 @import url('scrollbars.css');
+@import url('contrast.css');
+@import url('addons-easygrid.css'); /* Easy SteamGrid's artwork window takes this skin (js/popups.js) */
+@import url('cards-motion.css'); /* pages and rows dock as sliding cards (round 10) */
 
 /* LCARSv2 Steam Settings: the popup is a second console panel. The page
  * list is the department bank under an elbow labelled STEAM SETTINGS; a
@@ -36,25 +39,32 @@ html, body, ._2sssIwe0duyIrFvat2oXzH, .DialogContent, .DialogContentTransition {
 html.lc-settings body::before {
 	content: '';
 	position: fixed;
-	top: 8px;
+	top: 0;
 	left: 198px;
-	right: 112px; /* meets the window controls' cap */
-	height: 20px;
+	right: 0; /* meets the window controls' cap */
+	height: 28px; /* flush to the window edge; window-corners.css rounds the window's corners */
 	background: var(--lc-lavender);
 	z-index: 50;
 	pointer-events: none;
 }
 
+html.lc-mac.lc-settings body::before { right: calc(3 * 28px + 3 * var(--lc-slice)); }
+
 /* Base rail. */
 html.lc-settings body::after {
 	content: '';
 	position: fixed;
-	bottom: 8px;
+	bottom: 0;
 	left: 198px;
-	right: 8px;
-	height: 12px;
-	background: var(--lc-peach);
-	border-radius: 0 6px 6px 0;
+	right: 0;
+	height: 20px;
+	/* a row of short coded blocks after the elbow, then the rail runs on into the grip */
+	background: linear-gradient(to right,
+		var(--lc-peach) 0 120px, var(--lc-black) 120px 125px,
+		var(--lc-lavender) 125px 171px, var(--lc-black) 171px 176px,
+		var(--lc-coral) 176px 198px, var(--lc-black) 198px 203px,
+		var(--lc-peach) 203px);
+	border-radius: 0;
 	z-index: 50;
 	pointer-events: none;
 }
@@ -105,32 +115,43 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 	padding: 0 !important;
 }
 
+/* Controller page: its header sits inside the scrolling body. Absolute + clip there stopped the
+ * whole page painting (live, round 7), so it is clipped in place instead. */
+html.lc-settings .DialogBody > .Panel > .DialogHeader {
+	position: relative !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: 0 0 -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip-path: inset(50%) !important;
+}
+
 .DialogButton * { color: inherit !important; }
 
 .title-bar-actions { /* window controls: the rail's outward cap */
 	position: fixed !important; /* Steam's bar is static: top/right did nothing */
-	top: 8px !important;
-	height: 20px !important;
-	background: var(--lc-coral) !important;
-	border-radius: 0 10px 10px 0;
-	right: 8px !important;
-	padding-right: 8px;
+	top: 0 !important;
+	z-index: 51;
+	height: 28px !important;
+	border-left: var(--lc-slice) solid var(--lc-black);
+	border-radius: 0;
+	right: 0 !important;
 	overflow: hidden;
-	display: flex;
-	align-items: center;
 }
 
 .title-area-highlight { background: transparent !important; }
-.title-bar-actions .title-area-icon { height: 20px !important; border-radius: 0 !important; display: flex; align-items: center; }
-.title-bar-actions .title-area-icon:hover { background: var(--lc-gold) !important; }
+.title-bar-actions .title-area-icon:not(.windowControlButton) { height: 28px !important; border-radius: 0 !important; display: flex; align-items: center; }
+.title-bar-actions .title-area-icon:not(.windowControlButton):hover { background: var(--lc-gold) !important; }
 .SVGIcon_Minimize line, .SVGIcon_Restore rect, .SVGIcon_Restore line, .SVGIcon_Restore polyline,
-.SVGIcon_Maximize rect, .SVGIcon_Maximize line, .SVGIcon_X_Line line { stroke: var(--lc-black) !important; stroke-width: 2px; }
+.SVGIcon_Maximize rect, .SVGIcon_Maximize line, .SVGIcon_X_Line line { stroke: var(--lc-black) !important; }
+:where(.title-bar-actions) :is(.SVGIcon_Minimize, .SVGIcon_Restore, .SVGIcon_Maximize) :is(line, rect, polyline) { stroke-width: 2px; }
 
 /* -------------------------------------------------------------- bank */
 
 ._2kwFFHckg8jvnwJfg9-la8 { /* PageListColumn */
 	background: var(--lc-black) !important;
-	padding: 8px 0 8px 8px !important;
+	padding: 0 !important;
 	box-sizing: border-box;
 	position: relative;
 	display: flex !important;
@@ -142,9 +163,9 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 ._2kwFFHckg8jvnwJfg9-la8::after {
 	content: '';
 	flex: 0 0 auto;
-	height: 44px;
+	height: 52px;
 	background: var(--lc-peach);
-	border-radius: 0 0 0 34px;
+	border-radius: 0;
 	margin-bottom: 0;
 }
 
@@ -152,13 +173,13 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 ._2rjVTGz8aLvqOdz5v2gq5C {
 	position: relative;
 	flex: 0 0 auto;
-	height: 74px !important;
+	height: 82px !important;
 	margin: 0 !important;
 	padding: 0 10px 6px !important;
 	box-sizing: border-box;
 	background: var(--lc-lavender) !important;
 	color: var(--lc-black) !important;
-	border-radius: 48px 0 0 0;
+	border-radius: 0;
 	display: flex !important;
 	align-items: flex-end;
 	justify-content: flex-end;
@@ -174,7 +195,7 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 	content: '';
 	position: absolute;
 	left: 100%;
-	top: 20px;
+	top: 28px;
 	width: 22px;
 	height: 22px;
 	background: radial-gradient(circle at 100% 100%, transparent 21.5px, var(--lc-lavender) 22px);
@@ -194,7 +215,7 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 ._1-vlriAtKYDViAEunue4VO { /* PageListItem: a bank segment */
 	--lc-seg: var(--lc-peach);
 	flex: 0 0 auto;
-	min-height: 32px;
+	min-height: 34px; /* room for the number code above a label that fills the width */
 	margin: 0 !important;
 	padding: 0 10px 3px !important;
 	border-radius: 0 !important;
@@ -206,6 +227,22 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 	box-sizing: border-box;
 }
 
+/* Each segment carries a small number code at its top left, as on the console banks. */
+._18QCu-7MTzd51UpVbYysDy { counter-reset: lc-page; }
+._1-vlriAtKYDViAEunue4VO { position: relative; counter-increment: lc-page; }
+._1-vlriAtKYDViAEunue4VO::before {
+	content: counter(lc-page, decimal-leading-zero);
+	position: absolute;
+	top: 3px;
+	left: 16px; /* clear of the active segment's ink bar */
+	color: var(--lc-black);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: .06em;
+	line-height: 1;
+	opacity: .6;
+	pointer-events: none;
+}
 ._1-vlriAtKYDViAEunue4VO:nth-child(5n+2) { --lc-seg: var(--lc-lavender); }
 ._1-vlriAtKYDViAEunue4VO:nth-child(5n+3) { --lc-seg: var(--lc-lilac); }
 ._1-vlriAtKYDViAEunue4VO:nth-child(5n+4) { --lc-seg: var(--lc-steel); }
@@ -298,24 +335,30 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 	text-transform: uppercase !important;
 }
 
-._1W1to_azoBRG95oNAFpf9Q { color: #c9bfae !important; font-size: 13px !important; }
+._1W1to_azoBRG95oNAFpf9Q { color: color-mix(in srgb, var(--lc-ink) 75%, var(--lc-black)) !important; font-size: 13px !important; }
 .SettingsLink { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .06em; }
 
-/* Toggles: flat capsules; on = gold, black knob. */
+/* Toggles: a pill-shaped lamp switch. Off: a sunken track with a lavender lamp at the left.
+ * On: the track lights gold and the lamp, now black, sits at the right. (Steam's sliding gold
+ * fill left a gold crescent beside a black knob, which read as neither state.) */
 ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl {
 	background: var(--lc-surface) !important;
 	border-radius: 11px !important;
 	box-shadow: none !important;
 }
-
-._2bl0iQ9xigbq4Zd1NI6NZl::before { background: var(--lc-gold) !important; border-radius: 11px !important; }
+._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl::before { display: none !important; }
+._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl { background: var(--lc-gold) !important; }
 
 ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- {
-	background: var(--lc-black) !important;
-	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	background: var(--lc-lavender) !important;
+	box-shadow: inset 0 0 0 4px var(--lc-surface) !important;
 }
-
-._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi- { box-shadow: inset 0 0 0 2px var(--lc-black) !important; }
+._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi- {
+	background: var(--lc-black) !important;
+	box-shadow: inset 0 0 0 4px var(--lc-gold) !important;
+}
+._9Ql-oVe_j8E-vsDdyVdWo:hover ._1PQppcgkuXQAiFPar9AGi- { background: var(--lc-ink) !important; }
+._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS:hover ._1PQppcgkuXQAiFPar9AGi- { background: var(--lc-black) !important; box-shadow: inset 0 0 0 4px var(--lc-ink) !important; }
 
 /* Field wells and commands. */
 .DialogDropDown, .DialogInput, .DialogInput_Wrapper input, .DialogTextInputBase {
@@ -400,11 +443,11 @@ html.lc-settings .DialogContent_InnerWidth > .DialogHeader {
 ._1WKUOT3FdB9-48MMP0Tz9l svg, ._1WKUOT3FdB9-48MMP0Tz9l svg * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
 ._2iZ4o1LliFQ93guDcyj81Q { background: var(--lc-lilac) !important; height: 6px !important; }
 
-/* Window corners: outside the console's outline the desktop shows (the window has
- * TransparentParentWindow). The resize cap moves inside the outline. */
-html.lc-settings { background: transparent !important; }
-html.lc-settings body { clip-path: inset(8px round 48px 10px 24px 34px); }
-html.lc-settings .window_resize_grip { right: 8px !important; bottom: 8px !important; }
+/* Window corners: Change Window Params now creates this window as a borderless direct window
+ * (browserType 4), so it is see-through and window-corners.css rounds it (overhaul O4: CDP
+ * capture RGBA, alpha 0 at all four corners). The frame runs to the edges; the resize cap is
+ * the base rail's end, rounded by the window's clip. */
+html.lc-settings .window_resize_grip { right: 0 !important; bottom: 0 !important; width: 20px !important; height: 20px !important; border-radius: 0 !important; }
 
 /* A plugin's paged dialog (EasyGrid, note 98) nests the Settings layout inside a padded
  * dialog: the padding goes, so its bank and rails land where the skin draws them. */
@@ -413,3 +456,115 @@ html.lc-settings .GenericDialogBase > .DialogContent_InnerWidth { padding: 0 !im
 html.lc-settings .GenericDialogBase > .DialogContent_InnerWidth > div,
 html.lc-settings .GenericDialogBase > .DialogContent_InnerWidth > div > div { height: 100% !important; }
 html.lc-settings .GenericDialogBase ._2sssIwe0duyIrFvat2oXzH { width: 100% !important; height: 100% !important; }
+
+/* Steam's BlueHighlight (#1a9fff), e.g. Properties > General "899 KB available" (round 7). */
+._1KmR8MOpvgQ9OO2AmwOCca { color: var(--lc-gold) !important; }
+
+/* Properties > Game Versions & Betas (round 7): Steam's slate table, blue marker and radio. */
+.X3pN_ESh0aoxmm2nK65Hu.X3pN_ESh0aoxmm2nK65Hu { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 12px 0 0 12px; }
+.X3pN_ESh0aoxmm2nK65Hu * { color: var(--lc-black) !important; }
+._3jWpi0kJp_piNEvdMufMmy { border: 0 !important; box-shadow: none !important; background: var(--lc-black) !important; }
+._3jWpi0kJp_piNEvdMufMmy ._1LCoWsUrJmZHr7SVX0luaG._1LCoWsUrJmZHr7SVX0luaG { background: var(--lc-black) !important; box-shadow: inset 0 -2px 0 var(--lc-surface); }
+._3jWpi0kJp_piNEvdMufMmy ._1LCoWsUrJmZHr7SVX0luaG.dB7T-kfL2b2b0jd9Zg9fa { background: var(--lc-surface) !important; }
+._3jWpi0kJp_piNEvdMufMmy ._1LCoWsUrJmZHr7SVX0luaG.dB7T-kfL2b2b0jd9Zg9fa ._2d_FE9TOpHt1FsYhLEpjCp { border-left-color: var(--lc-gold) !important; }
+._2d_FE9TOpHt1FsYhLEpjCp input[type="radio"] { accent-color: var(--lc-gold); }
+
+/* Properties > DLC (round 10): Steam's slate grid becomes a roster as on Add a Game: a lavender
+ * header rail with black labels, a black well with a lavender side rail, surface rules between
+ * rows; the capsule's gloss goes (no glass). Properties > Controller: the slate status box too. */
+.DlcGrid { background: var(--lc-black) !important; border: 0 !important; border-left: 8px solid var(--lc-lavender) !important; border-bottom: 4px solid var(--lc-lavender) !important; border-radius: 0 0 0 16px !important; }
+.DlcHeader.Panel { background: var(--lc-lavender) !important; color: var(--lc-black) !important; font-weight: 600; letter-spacing: .1em; }
+.DlcHeader.Panel * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+.DlcGrid .Gloss { display: none !important; }
+.SteamInput._3lj3-GDYOlcoIFB3fFo1ko { background: var(--lc-black) !important; box-shadow: inset 6px 0 0 var(--lc-steel) !important; border-radius: 0 !important; }
+/* Properties > Updates: App ID, Build ID, content date; Installed Files: the size label. */
+.BrowseDiskSizeLabel, .BetaLastUpdated, .DropDownLabelDescription, .PrivacyDLCDescription, .HxqeaLbjhdRiSTK8ZFwxJ.Detail { color: color-mix(in srgb, var(--lc-ink) 75%, var(--lc-black)) !important; }
+.SectionTopLine { border-color: var(--lc-surface) !important; }
+/* Round 11 rescan: the rest of Properties' Steam-grey text. Labels and notes at 75 % ink, values
+ * lavender, links lavender. */
+.SteamCloudUsage, .SteamCloudUsage span, .BuildInfo > div, .DialogBody > div:not([class]), .SteamInputStatus,
+.SteamInputStatusGrid .Controller, .SteamInputStatusGrid span, ._1Ym7esAMrM-Be9YZ3fC54v.TopGap { color: color-mix(in srgb, var(--lc-ink) 75%, var(--lc-black)) !important; }
+.DlcGrid .Added, .DlcGrid .SizeDisk .tool-tip-source { color: var(--lc-lavender) !important; }
+.LocalFilesLink a, .SteamInputLink { color: var(--lc-lavender) !important; }
+.LocalFilesLink a:hover, .SteamInputLink:hover { color: var(--lc-gold) !important; }
+
+/* Round 7 sweep: Steam's slate cards and blue accents left on several pages. */
+.ModalPosition_TopBar { display: none !important; } /* a blue gradient line over the top rail */
+.nOdcT-MoOaXGePXLyPe0H { color: var(--lc-lavender) !important; } /* persona previews (Account, Friends & Chat, Family) */
+._2Ri005Wg_uXDTa71kdRbcN { color: var(--lc-peach) !important; }
+._2LyGIHuQ8SFKb5T262YUvg { /* Family: member rows */
+	background: var(--lc-black) !important;
+	box-shadow: inset 6px 0 0 var(--lc-lavender), inset 0 -2px 0 var(--lc-surface) !important;
+	border-radius: 0 !important;
+}
+._7EGqd8bdiXJBd2fj5Hh8r { /* Game Recording: mode options */
+	background: var(--lc-black) !important;
+	box-shadow: inset 0 -2px 0 var(--lc-surface) !important;
+	border-radius: 0 !important;
+}
+._7EGqd8bdiXJBd2fj5Hh8r.MYyvJ6lNQZtM4MHwS-Y3g { background: var(--lc-surface) !important; box-shadow: inset 6px 0 0 var(--lc-gold) !important; }
+._2sQtvR60AbFF5UzDwY9hit._1gKI37LOWj1Df3QSnxvKyF { background: var(--lc-gold) !important; } /* the selected option's dot */
+.wEM7Q5RG3mzmns1x1Zjux._22KCiI1IJ7Op5fP8OZtqa-, ._2jcmNE7U-Ujkk6nmPxvC1r._22KCiI1IJ7Op5fP8OZtqa- { background: var(--lc-gold) !important; } /* Storage: games */
+.wEM7Q5RG3mzmns1x1Zjux._2W7tN4vCUKpfU8L0WFTIJT, ._2jcmNE7U-Ujkk6nmPxvC1r._2W7tN4vCUKpfU8L0WFTIJT { background: var(--lc-lilac) !important; }
+._3yThygN5Ps_AkPwAlNxpvA { color: var(--lc-lavender) !important; } /* Broadcast: Configure microphone */
+._3yThygN5Ps_AkPwAlNxpvA:hover { color: var(--lc-gold) !important; }
+
+/* Steam's text links (for example Properties > "Change preferred copy") were Steam blue. */
+html a.Focusable:not([class*="utton"]), html a.Focusable:not([class*="utton"]) * { color: var(--lc-lavender) !important; }
+html a.Focusable:not([class*="utton"]):hover, html a.Focusable:not([class*="utton"]):hover * { color: var(--lc-gold) !important; }
+
+/* Overhaul O4 colour sweep (every Settings page scanned for Steam's blue and slate). */
+._1W1to_azoBRG95oNAFpf9Q a { color: var(--lc-lavender) !important; } /* links in descriptions (In Game: Steam Networking) */
+._1W1to_azoBRG95oNAFpf9Q a:hover { color: var(--lc-gold) !important; }
+._3h-QRJGxnVOIExtHD1R0f2 { border-color: var(--lc-surface) !important; } /* persona preview avatars */
+._2W_HQa5Rhf-hHITgV5H0bu { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-radius: 0 8px 8px 0; } /* Family: the "Me" badge was Steam green */
+._3aMX6A2GdZtP3pfYb8C3nc .ControlBox { /* Notifications: where-to-show pickers, as the drop-downs */
+	background: var(--lc-black) !important;
+	color: var(--lc-ink) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
+	text-transform: uppercase;
+}
+._3aMX6A2GdZtP3pfYb8C3nc .ControlBox:hover { box-shadow: inset 0 0 0 2px var(--lc-gold) !important; }
+._3aMX6A2GdZtP3pfYb8C3nc .ControlBox svg, ._3aMX6A2GdZtP3pfYb8C3nc .ControlBox svg * { fill: var(--lc-peach) !important; }
+._3Vl2zkYPoCpw1q_1n28D3z { background: var(--lc-surface) !important; box-shadow: inset 6px 0 0 var(--lc-lilac) !important; border-radius: 0 !important; } /* Downloads: the update-timing box */
+/* Storage (round 10): every bar segment and its legend dot share one colour. A blanket dot rule
+ * here used to come after the games/DLC pair and greyed every dot, so the legend matched nothing. */
+.DriveUsageDot._2jcmNE7U-Ujkk6nmPxvC1r { background: var(--lc-disabled) !important; } /* free space */
+.DriveUsageBar.DriveUsageWorkshop, .DriveUsageDot.DriveUsageWorkshop { background: var(--lc-steel) !important; }
+.DriveUsageBar.DriveUsageUpdates, .DriveUsageDot.DriveUsageUpdates { background: var(--lc-coral) !important; }
+.DriveUsageBar.DriveUsageShader, .DriveUsageDot.DriveUsageShader { background: var(--lc-lavender) !important; }
+.DriveUsageBar.DriveUsageMedia, .DriveUsageDot.DriveUsageMedia { background: var(--lc-ink) !important; }
+.DriveUsageBar.DriveUsageOther, .DriveUsageDot.DriveUsageOtherDot { background: var(--lc-peach) !important; }
+.DriveUsageDot.DriveUsageGames.DriveUsageGames { background: var(--lc-gold) !important; }
+.DriveUsageDot.DriveUsageDLC.DriveUsageDLC { background: var(--lc-lilac) !important; }
+._181OY9APZJDARykJ_KOFPE { color: var(--lc-lavender) !important; } /* the sizes after each label */
+._1rihlgVMF4Q_fFZDnXeVt5 { color: var(--lc-disabled) !important; text-transform: uppercase; letter-spacing: .06em; } /* drive path */
+._3X3BBs3tVxzpy2wDfRoHwC { color: var(--lc-gold) !important; } /* "Items 37": the count */
+._1G9v2mshuM0YQNG51iX5fH { color: var(--lc-lavender) !important; } /* game rows: "Shaders", "Last played" */
+.AppInfoItem > svg path { fill: var(--lc-lavender) !important; } /* their icons */
+.DriveName .tool-tip-source svg path { fill: var(--lc-gold) !important; } /* the default drive's star */
+html.lc-settings .DialogHeader { color: var(--lc-ink) !important; } /* Storage: game names were pure white */
+._1Kdi2PBxcdQwDpa-48hrf2, ._1DFCGL1HyqZkIjEaoNLdjf, ._5bG9Iwr014pu3H1SPRwYh { color: var(--lc-ink) !important; } /* game titles, legend labels, free space: white */
+.mohK9opGjpCsWNdUuJuFE:hover { color: var(--lc-gold) !important; } /* a game's size on hover: Steam light blue */
+._1xaY_xWY3rAaRU0Ll-02SR svg path { fill: var(--lc-lavender) !important; } /* non-Steam info icon */
+._2B8djgiwv5XCyvzl7GxWBA { color: var(--lc-ink) !important; } /* their values */
+.SnoozeZ { color: var(--lc-lilac) !important; } /* away "z z z" in persona previews */
+._2sQtvR60AbFF5UzDwY9hit { background: var(--lc-disabled) !important; } /* Game Recording: unselected option dots (the selected one is gold) */
+._2sQtvR60AbFF5UzDwY9hit._1gKI37LOWj1Df3QSnxvKyF { background: var(--lc-gold) !important; }
+.LastGamePlayed { color: var(--lc-lavender) !important; } /* Downloads: the game link in the update-timing note */
+.LastGamePlayed:hover { color: var(--lc-gold) !important; }
+
+/* Values beside labels (Account: friend code, VAC; Security: account name) were Steam grey. */
+._3qIXY674NedSZNa-CXtNlt, ._1PBuyc38k9xkUt4KB_lXh- { color: var(--lc-lavender) !important; }
+/* Persona previews: Steam's blue status stripe beside the avatar takes the Friends List tones. */
+.avatarStatus { background: var(--lc-steel) !important; background-image: none !important; }
+.ingame .avatarStatus { background: var(--lc-gold) !important; }
+.offline .avatarStatus { background: var(--lc-disabled) !important; }
+.SteamGuardIcon.EnabledTwoFactor path { fill: var(--lc-gold) !important; } /* Steam green */
+.H4JE-8OU0E7AeMZY3bEeM { color: var(--lc-gold) !important; text-transform: uppercase; letter-spacing: .06em; } /* Family: the family's name */
+._1RUoX0kTOBfqpwCaBZGDLJ { color: var(--lc-ink) !important; } /* Game Recording: option names */
+._2BdpWib8Zcj3QSkXzmGgIB, ._3w92Ej5Kq7nbt5WACQ6jwI { color: color-mix(in srgb, var(--lc-ink) 75%, var(--lc-black)) !important; } /* option bodies; Downloads: update-timing note */
+.ProgressBar._1-nHjRywUoX7Mpyc6JOPaQ { background: var(--lc-surface) !important; } /* Voice: the microphone level track */
+.r3hOLjghfVd2FkvKjlsrO { border-top-color: var(--lc-surface) !important; } /* Properties: SectionTopLine was Steam slate */

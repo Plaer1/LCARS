@@ -14,7 +14,8 @@ html, body, .responsive_page_frame, .responsive_page_content, .responsive_page_t
 }
 
 body, body * { font-family: var(--lc-font) !important; letter-spacing: .02em; }
-.apphub_CardContentTitle, .apphub_CardTextContent, .apphub_CardContentNewsDesc, .community_home_subtitle, #footerText {
+.apphub_CardContentTitle, .apphub_CardTextContent, .apphub_CardContentNewsDesc, .community_home_subtitle, #footerText,
+.formatted_group_summary, .group_overview_announcement .bodytext, .announcement .bodytext, .workshopItemDescription, .forum_op .content, .review_box .content, .review_box .content * {
 	font-family: var(--lc-prose) !important;
 	letter-spacing: 0 !important;
 }
@@ -128,40 +129,27 @@ a:hover { color: var(--lc-gold) !important; }
 	box-shadow: inset 0 0 0 2px var(--lc-lavender) !important;
 	text-transform: uppercase;
 }
+/* One ring, on the box: the field and its button sit inside it, no second ring, no italics
+ * (Steam's hint is the field's value, italic). The divider between the two searches was grey. */
+.community_home_search_apps, .community_home_search_players { padding: 4px 4px 4px 10px !important; }
+.community_home_search_ctn form { align-items: center; gap: 6px; }
+.community_home_search_ctn input[type="text"] {
+	box-shadow: none !important;
+	height: 24px !important;
+	font-style: normal !important;
+	font-size: 14px !important;
+	color: var(--lc-lavender) !important;
+	letter-spacing: .06em;
+}
+.community_home_search_ctn input[type="text"]:focus { color: var(--lc-ink) !important; outline: 0; }
+.community_home_search_divider { background: var(--lc-surface) !important; }
+/* The game suggestions under Find Hubs drop over the tab bank below the header. */
+.community_home_header { z-index: 11; } /* above Steam's z-index 10 on .apphub_sectionTabs */
 
 /* ----------------------------------------------------- tab bank */
 
-.community_home_tabs, .apphub_sectionTabs { background: var(--lc-black) !important; border: 0 !important; }
-
-.apphub_sectionTabs { display: flex !important; gap: var(--lc-slice); align-items: stretch; }
-
-.apphub_sectionTab {
-	background: var(--lc-lavender) !important;
-	color: var(--lc-black) !important;
-	border: 0 !important;
-	border-radius: 0 !important;
-	padding: 14px 14px 4px !important;
-	margin: 0 !important;
-	display: flex !important;
-	align-items: flex-end;
-}
-
-.apphub_sectionTab span {
-	color: var(--lc-black) !important;
-	font-size: 17px !important;
-	font-weight: 600 !important;
-	text-transform: uppercase;
-	letter-spacing: .06em;
-}
-
-.apphub_sectionTab:first-child { border-radius: 20px 0 0 20px !important; padding-left: 22px !important; }
-.apphub_sectionTab:last-child { border-radius: 0 20px 20px 0 !important; padding-right: 22px !important; }
-.apphub_sectionTab:hover { background: var(--lc-ink) !important; }
-
-.apphub_sectionTab.active {
-	background: var(--lc-gold) !important;
-	box-shadow: inset 0 -6px 0 var(--lc-black), 0 5px 0 var(--lc-gold);
-}
+/* The tab bank itself is shared with every community tab row: css/community-extra.css. */
+.community_home_tabs { background: var(--lc-black) !important; border: 0 !important; }
 
 /* Sort: peach/gold endcaps. */
 .community_home_sort_options { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .08em; }
@@ -211,7 +199,7 @@ a:hover { color: var(--lc-gold) !important; }
 .apphub_CardRow:nth-child(even) .apphub_Card:nth-child(1) { --c: var(--lc-lavender); }
 .apphub_CardRow:nth-child(even) .apphub_Card:nth-child(2) { --c: var(--lc-coral); }
 .apphub_CardRow:nth-child(even) .apphub_Card:nth-child(3) { --c: var(--lc-lilac); }
-.apphub_Card:hover { --c: var(--lc-gold); }
+.apphub_Card:hover { --c: var(--lc-gold) !important; } /* !important: the colour-cycle rules above are more specific */
 
 /* Steam's overlays: type badges, the workshop mat, the fade over cut-off text. */
 .apphub_CardBG, .apphub_CardContentTypeContainer, .UserReviewCardContent_Footer, .apphub_CardContentType.guide { display: none !important; }
@@ -230,9 +218,13 @@ a:hover { color: var(--lc-gold) !important; }
 	border-radius: 20px 0 0 0;
 }
 .apphub_CardContentPreviewImage { display: block; width: 100% !important; height: 100% !important; top: 0 !important; left: 0 !important; object-fit: cover; }
-/* One command pill in place of the red player icon. Colours are raw: a url() has no tokens. */
+/* One command pill in place of the red player icon. The picture is an empty box of the same
+ * size; the pill is the palette colour cut by a mask, so it follows the palette. */
 .apphub_CardContentPlayVideoIcon {
-	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44'%3E%3Crect width='80' height='44' rx='22' fill='%23ffbd8f'/%3E%3Cpath d='M32 10 54 22 32 34z'/%3E%3C/svg%3E");
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44'/%3E");
+	background: var(--lc-peach) !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44'%3E%3Cpath fill-rule='evenodd' d='M22 0h36a22 22 0 0 1 0 44H22a22 22 0 0 1 0-44zM32 10v24l22-12z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44'%3E%3Cpath fill-rule='evenodd' d='M22 0h36a22 22 0 0 1 0 44H22a22 22 0 0 1 0-44zM32 10v24l22-12z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 	width: 80px !important;
 	height: 44px !important;
 	opacity: 1 !important;
@@ -255,6 +247,28 @@ a:hover { color: var(--lc-gold) !important; }
 .apphub_CardContentTitle { flex: 1 1 0; min-width: 0; padding: 0 !important; color: var(--lc-ink) !important; font-size: 13px !important; line-height: 30px !important; order: -1; }
 .apphub_CardControls { display: contents; }
 .apphub_CardControls:empty { display: none; }
+/* Rate and award buttons: one row. On a narrow card they took the caption's room and the
+ * Award button wrapped onto the name rail, so they show under the pointer or keyboard focus
+ * and the caption shows otherwise. */
+.apphub_CardRatingButtons { display: flex !important; flex: none; gap: 4px; align-items: center; width: auto !important; }
+.apphub_CardRatingButtons > a { margin: 0 !important; }
+.apphub_Card:not(:hover, :focus-within) .apphub_CardRatingButtons { display: none !important; }
+.apphub_CardRightData { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.review_award_aggregated { display: flex !important; align-items: center; gap: 4px; height: auto !important; }
+/* The vote count's blue thumb picture becomes the theme's thumb block. */
+.apphub_CardRating.rateUp { position: relative; background-image: none !important; }
+.apphub_CardRating.rateUp::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 14px;
+	height: 14px;
+	margin-top: -7px;
+	background: var(--lc-lavender);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill-rule='evenodd' d='M14 0h16a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H14A14 14 0 0 1 0 30V14A14 14 0 0 1 14 0zM22 10 36 32H8z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill-rule='evenodd' d='M14 0h16a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H14A14 14 0 0 1 0 30V14A14 14 0 0 1 14 0zM22 10 36 32H8z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
 
 /* Review cards. */
 .apphub_Card > .apphub_CardContentMain {
@@ -295,9 +309,19 @@ a:hover { color: var(--lc-gold) !important; }
 .reward_btn_icon { filter: grayscale(1) brightness(1.8); }
 .review_award_aggregated { color: var(--lc-lavender) !important; background: none !important; }
 
-/* Steam's thumbs, as flat status blocks. Colours are raw: a url() has no tokens. */
-img[src*="icon_thumbsUp"] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' rx='14' fill='%23aaa0f5'/%3E%3Cpath d='M22 10 36 32H8z'/%3E%3C/svg%3E"); }
-img[src*="icon_thumbsDown"] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' rx='14' fill='%23d97880'/%3E%3Cpath d='M22 34 36 12H8z'/%3E%3C/svg%3E"); }
+/* Steam's thumbs, as flat status blocks: an empty box of the icon's size, the palette colour
+ * cut by a mask (a url() has no tokens, a background does). */
+img[src*="icon_thumbsUp"], img[src*="icon_thumbsDown"] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'/%3E"); }
+img[src*="icon_thumbsUp"] {
+	background: var(--lc-lavender) !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill-rule='evenodd' d='M14 0h16a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H14A14 14 0 0 1 0 30V14A14 14 0 0 1 14 0zM22 10 36 32H8z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill-rule='evenodd' d='M14 0h16a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H14A14 14 0 0 1 0 30V14A14 14 0 0 1 14 0zM22 10 36 32H8z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+img[src*="icon_thumbsDown"] {
+	background: var(--lc-coral) !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill-rule='evenodd' d='M14 0h16a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H14A14 14 0 0 1 0 30V14A14 14 0 0 1 14 0zM22 34 36 12H8z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill-rule='evenodd' d='M14 0h16a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H14A14 14 0 0 1 0 30V14A14 14 0 0 1 14 0zM22 34 36 12H8z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
 
 /* Guides. */
 .apphub_CardContentGuideTitle {
@@ -441,19 +465,48 @@ img[src*="icon_thumbsDown"] { content: url("data:image/svg+xml,%3Csvg xmlns='htt
 }
 .responsive_local_menu_tab:hover, .responsive_local_menu_open .responsive_local_menu_tab { background: var(--lc-gold) !important; }
 
-/* Hub art as LCARS line art (js/web/transitions.js edgeArt): Steam's picture, edge-filtered
- * to lavender outlines, faded into the black toward the bottom, behind the content. */
-.apphub_background { position: relative; isolation: isolate; }
-.apphub_background::before {
-	content: '';
-	position: absolute;
-	left: 0; right: 0; top: 0;
-	aspect-ratio: 16 / 9;
-	z-index: -1;
-	background: var(--lc-edge-src, none) center top / cover no-repeat;
-	filter: url(#lc-edges);
-	opacity: .45;
-	-webkit-mask-image: linear-gradient(to bottom, black 35%, transparent);
-	mask-image: linear-gradient(to bottom, black 35%, transparent);
-	pointer-events: none;
+/* Hub art as LCARS line art: css/web-lineart.css (a sensor screen behind the page, round 7). */
+
+/* ------------------------------------------------------------ app hubs */
+
+/* The hub title interrupts a lavender rail that runs to the command pills (floated right);
+ * the game icon sits flat at its left like a record photo. */
+.apphub_AppDetails { display: flex !important; align-items: center; gap: 12px; height: auto !important; }
+.apphub_AppIcon { flex: none; position: static !important; margin: 0 !important; }
+.apphub_AppIcon img, .apphub_AppIcon .overlay { border-radius: 0 !important; background: none !important; }
+.apphub_AppName {
+	flex: 0 1 auto;
+	width: auto !important;
+	max-width: 60%;
+	color: var(--lc-gold) !important;
+	font-size: 30px !important;
+	line-height: 34px !important;
+	text-transform: uppercase;
+	letter-spacing: .05em;
 }
+.apphub_AppDetails::after {
+	content: '';
+	flex: 1 1 40px;
+	height: 14px;
+	margin-right: 14px;
+	background: var(--lc-lavender);
+	border-radius: 0 7px 7px 0;
+}
+/* Steam's blue filter strip, the blue divider bar, the announcement glow and the text fades. */
+.apphub_HeaderBottomBG, .apphub_CardAnnouncementBG, .apphub_CardContentNewsFade { background-image: none !important; background-color: transparent !important; }
+.apphub_HubDivider {
+	height: 6px !important;
+	margin: 8px 0 14px !important;
+	background: linear-gradient(to right, var(--lc-steel) 0 calc(100% - 46px), transparent 0 calc(100% - 41px), var(--lc-coral) 0) !important;
+	border-radius: 3px;
+}
+.apphub_Stats, .apphub_Stats * { text-transform: uppercase; letter-spacing: .06em; }
+.apphub_Stats a { color: var(--lc-lavender) !important; text-decoration: none !important; }
+.apphub_Stats a:hover { color: var(--lc-gold) !important; }
+.pipe_separator { color: var(--lc-disabled) !important; }
+.apphub_CardContentMoreLink, .apphub_CardContentMoreLink a { color: var(--lc-lavender) !important; text-transform: uppercase; letter-spacing: .06em; }
+.apphub_Card .bb_h2, .apphub_CardContentNewsDesc .bb_h2 { color: var(--lc-gold) !important; }
+.apphub_Card a:not(.apphub_CardContentAppName a) { color: var(--lc-lavender); }
+:is(.apphub_CardContentDiscussionText, .apphub_CardContentDiscussionType) { border-color: var(--lc-surface) !important; }
+.apphub_CardContentDiscussionType { color: var(--lc-peach) !important; text-transform: uppercase; letter-spacing: .06em; }
+#footer :is(.copyIcon, .copyright) { color: var(--lc-disabled) !important; }

@@ -225,22 +225,29 @@ async function setJinglesOpen(open) {
 	box.hidden = !open;
 	button.setAttribute('aria-expanded', String(open));
 	if (!open) return;
-	// A flyout beside the menu, on whichever side has room.
-	box.style.top = `${button.offsetTop}px`;
-	box.classList.toggle('is-right', box.parentElement.getBoundingClientRect().left < box.offsetWidth + 6);
 	const { list } = await import('../jingles.js');
 	const entries = await list();
 	if (!state) return;
 	state.jingles = entries;
-	box.replaceChildren(...(entries.length ? entries.map((entry, i) => {
+	const jingleButton = (act, text) => {
 		const item = document.createElement('button');
 		item.type = 'button';
 		item.className = 'dbg-btn';
-		item.dataset.act = 'jingle';
-		item.dataset.index = i;
-		item.textContent = entry.title || entry.id;
+		item.dataset.act = act;
+		item.textContent = text;
 		return item;
-	}) : [Object.assign(document.createElement('span'), { textContent: 'No jingles' })]));
+	};
+	box.replaceChildren(...(entries.length ? [...entries.map((entry, i) => {
+		const item = jingleButton('jingle', entry.title || entry.id);
+		item.dataset.index = i;
+		return item;
+	}), jingleButton('jingle-stop', 'Stop')] : [Object.assign(document.createElement('span'), { textContent: 'No jingles' })]));
+	// Sized by its contents, beside the menu on whichever side has room. The window is anchored
+	// at its bottom, so the list grows upward from the button; fitWindow makes room for it.
+	box.style.maxHeight = `${Math.floor(screen.availHeight * 0.7)}px`;
+	box.style.bottom = `${box.offsetParent.clientHeight - button.offsetTop - button.offsetHeight}px`;
+	box.classList.toggle('is-right', box.parentElement.getBoundingClientRect().left < box.offsetWidth + 6);
+	scheduleFit();
 }
 
 async function playJingle(index) {
@@ -505,6 +512,7 @@ function onPanelClick(event) {
 		case 'import-apply': applyImport(); break;
 		case 'jingles': setJinglesOpen($('[data-part=jingles]').hidden); break;
 		case 'jingle': playJingle(Number(target.dataset.index)); break;
+		case 'jingle-stop': import('../jingles.js').then((j) => j.stopAll()); break;
 		default: break;
 	}
 }

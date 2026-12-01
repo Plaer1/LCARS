@@ -1,0 +1,531 @@
+/* LCARSv2 News Hub (store.steampowered.com/news, body.events_hub), round 7.
+ * An LCARS screen: a title rail across the top, the side menu as a bank of coloured segments,
+ * section heads as title-interrupted rails, event cards as black plates in a department-colour
+ * bracket. Hooked by Steam's data-featuretarget, roles, hrefs, semantic classes and structure;
+ * the few hashed classes left are in one marked block at the end. */
+
+/* ------------------------------------------------------------------ ground */
+
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel, body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel, body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div, body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+}
+
+/* Steam leaves 101 px for its web header, which the client hides: take that share back so there is no dead band on top. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div[style*="translateY"] { translate: 0 -101px; }
+/* (Steam also translates the list down past its own banner, so only the header share is taken back.) */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child { top: 16px !important; }
+
+/* Page head: "NEWS HUB" interrupting a lavender rail with a left elbow arm. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel { position: relative; padding-top: 78px !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel::before {
+	content: 'News Hub';
+	position: absolute;
+	top: 14px;
+	left: 82px;
+	z-index: 2;
+	padding: 0 16px;
+	background: var(--lc-black);
+	color: var(--lc-gold);
+	font-family: var(--lc-font);
+	font-size: 44px;
+	font-weight: 500;
+	line-height: 50px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel::after {
+	content: '';
+	position: absolute;
+	top: 26px;
+	left: 37px;
+	right: 16px;
+	height: 64px;
+	box-sizing: border-box;
+	border: solid var(--lc-lavender);
+	border-width: 16px 0 0 26px;
+	border-radius: 34px 8px 0 0;
+	pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ side bank */
+
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child { padding-top: 0 !important; }
+/* No Steam-logo watermark; the sidebar's own "Steam News Hub" title gives way to the page head. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child div:has(> svg.SVGIcon_SteamLogo), body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> br) { display: none !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child .SVGIcon_DoubleArrow { color: var(--lc-black) !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child .SVGIcon_DoubleArrow * { stroke: var(--lc-black) !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child div:has(> .SVGIcon_DoubleArrow) { background: var(--lc-peach) !important; border-radius: 0 18px 18px 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child div:has(> .SVGIcon_DoubleArrow):hover { background: var(--lc-gold) !important; }
+
+/* Each group: an elbowed header bar, then a bank of segments with black slices between. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child { counter-reset: lc-nh; padding-top: 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) { margin: 0 0 18px !important; padding: 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div:not(:has(a)) {
+	margin: 0 !important;
+	padding: 3px 12px 3px 22px !important;
+	background: var(--lc-lilac);
+	color: var(--lc-black) !important;
+	border-radius: 22px 0 0 0;
+	font-family: var(--lc-font) !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	text-align: right;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div:has(> a) { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a { --lc-seg: var(--lc-lavender); counter-increment: lc-nh; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a:nth-child(2) { --lc-seg: var(--lc-steel); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a):nth-of-type(odd) > div > a:nth-child(1) { --lc-seg: var(--lc-peach); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a > div {
+	position: relative;
+	min-height: 50px;
+	box-sizing: border-box;
+	padding: 6px 54px 6px 14px !important;
+	background: var(--lc-seg) !important;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	display: flex;
+	align-items: flex-end;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a > div::after {
+	content: counter(lc-nh, decimal-leading-zero);
+	position: absolute;
+	top: 5px;
+	right: 10px;
+	color: var(--lc-black);
+	font-family: var(--lc-font);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .1em;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a > div * {
+	color: var(--lc-black) !important;
+	font-family: var(--lc-font) !important;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a > div > div:first-child > div:first-child { font-size: 15px !important; font-weight: 600; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a > div > div:first-child > div:nth-child(2) { font-size: 11px !important; opacity: .8; }
+/* The page being shown: Steam marks it with a second class on the segment. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a > div[class*=" "] { background: var(--lc-gold) !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a:hover > div { background: var(--lc-ink) !important; }
+/* Counts on a segment: an LCARS number block. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child > div:has(> div + div > a) > div > a > div > div:nth-child(2) {
+	position: absolute;
+	right: 10px;
+	bottom: 6px;
+	min-width: 26px;
+	padding: 1px 5px !important;
+	background: var(--lc-black) !important;
+	color: var(--lc-gold) !important;
+	border-radius: 0 !important;
+	text-align: center;
+	font-size: 14px !important;
+	font-weight: 600;
+}
+
+/* Search: a labelled well. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup { margin: 0 0 18px !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogLabel {
+	display: block;
+	margin: 0 !important;
+	padding: 3px 12px 3px 22px !important;
+	background: var(--lc-steel);
+	color: var(--lc-black) !important;
+	border-radius: 22px 0 0 0;
+	font-family: var(--lc-font) !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	text-align: right;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child input.DialogInput {
+	height: 36px !important;
+	margin-top: 4px !important;
+	padding: 0 10px !important;
+	background: var(--lc-black) !important;
+	border: 0 !important;
+	border-left: 14px solid var(--lc-steel) !important;
+	box-shadow: inset 0 -2px 0 var(--lc-steel) !important;
+	border-radius: 0 !important;
+	color: var(--lc-ink) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 16px !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child input.DialogInput:focus { border-left-color: var(--lc-gold) !important; box-shadow: inset 0 -2px 0 var(--lc-gold) !important; outline: none; }
+
+/* Search suggestions under the field: a black list on a steel bank, a small caps head, gold on hover. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div { background: var(--lc-black) !important; border: solid var(--lc-steel); border-width: 0 0 6px 14px; border-radius: 0 0 0 18px; box-shadow: none !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div > div > div:not(:has(*)) { background: var(--lc-steel) !important; color: var(--lc-black) !important; font-family: var(--lc-font) !important; font-size: 12px !important; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-align: right; padding: 2px 10px !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div a > div { background: none !important; border-radius: 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div a > div * { color: var(--lc-ink) !important; font-family: var(--lc-font) !important; letter-spacing: .04em; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div a:hover > div, body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div a:focus > div { background: var(--lc-gold) !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div a:hover > div *, body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div a:focus > div * { color: var(--lc-black) !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child > div > div:last-child .DialogInputLabelGroup + div img { border-radius: 0 !important; }
+
+/* ------------------------------------------------------------------ section heads */
+
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child > div { position: relative; display: flex !important; align-items: center; gap: 0 !important; min-height: 44px; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child > div > span {
+	position: relative;
+	z-index: 1;
+	margin-left: 34px;
+	padding: 0 14px;
+	background: var(--lc-black);
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 28px !important;
+	font-weight: 500;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	line-height: 40px;
+}
+/* The thin grey line becomes the rail; it runs under the title from a left cap. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child > div > div:nth-child(2) {
+	flex: 1;
+	align-self: center;
+	height: 12px !important;
+	margin: 0 !important;
+	border: 0 !important;
+	background: var(--lc-sect, var(--lc-lavender));
+	border-radius: 0 6px 6px 0;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child > div::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: calc(50% - 6px);
+	width: 40px;
+	height: 12px;
+	background: var(--lc-sect, var(--lc-lavender));
+	border-radius: 6px 0 0 6px;
+}
+/* "See all upcoming": a peach command cap with its count block. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child > div > div:nth-child(3) {
+	margin-left: 6px;
+	padding: 4px 14px 4px 12px !important;
+	background: var(--lc-peach);
+	color: var(--lc-black) !important;
+	border-radius: 0 16px 16px 0;
+	font-family: var(--lc-font) !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child > div > div:nth-child(3):hover { background: var(--lc-gold); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:first-child > div > div:nth-child(3) > span { margin-left: 8px; padding: 0 5px !important; background: var(--lc-black) !important; color: var(--lc-gold) !important; border-radius: 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel:nth-child(4n+1) { --lc-sect: var(--lc-lavender); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel:nth-child(4n+2) { --lc-sect: var(--lc-lilac); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel:nth-child(4n+3) { --lc-sect: var(--lc-steel); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel:nth-child(4n+4) { --lc-sect: var(--lc-peach); }
+
+/* ------------------------------------------------------------------ event cards */
+
+/* Department colour: cycles down the feed, and across the Coming soon tiles. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:nth-child(n+2) { --lc-dept: var(--lc-lavender); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:nth-child(n+2):nth-child(4n+3) { --lc-dept: var(--lc-peach); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:nth-child(n+2):nth-child(4n+4) { --lc-dept: var(--lc-lilac); }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:nth-child(n+2):nth-child(4n+5) { --lc-dept: var(--lc-steel); }
+body.events_hub .HorizontalTileCtn > .Panel > div:nth-child(3n+1) { --lc-dept: var(--lc-lavender); }
+body.events_hub .HorizontalTileCtn > .Panel > div:nth-child(3n+2) { --lc-dept: var(--lc-peach); }
+body.events_hub .HorizontalTileCtn > .Panel > div:nth-child(3n+3) { --lc-dept: var(--lc-lilac); }
+
+/* The plate: black, inside a bracket (thick left bank, top and bottom arms, outer elbows). */
+body.events_hub a[href*="/view/"][role="button"] > div {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	border: solid var(--lc-dept, var(--lc-lavender)) !important;
+	border-width: 6px 0 6px 18px !important;
+	border-radius: 24px 0 0 24px !important;
+	box-sizing: border-box;
+}
+body.events_hub a[href*="/view/"][role="button"]:hover > div { border-color: var(--lc-gold) !important; }
+body.events_hub a[href*="/view/"][role="button"] > div > div { background: none !important; background-image: none !important; }
+/* Art: square-cut, no Steam rounding; the image sits clear of the bank. */
+body.events_hub a[href*="/view/"][role="button"] > div div[style*="background-image: url("] { border-radius: 0 !important; background-color: var(--lc-surface) !important; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:first-child > div { border-radius: 0 !important; }
+
+/* Text column: game line, title, meta, subtitle, body. */
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(1), body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(1) * { color: var(--lc-lavender) !important; font-family: var(--lc-font) !important; letter-spacing: .06em; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(1) > div:nth-child(2) * { color: var(--lc-lilac) !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .12em; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(2) { color: var(--lc-ink) !important; font-family: var(--lc-font) !important; letter-spacing: .03em; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) { display: flex !important; align-items: center; gap: 10px; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div:first-child { color: var(--lc-peach) !important; font-family: var(--lc-font) !important; font-size: 12px !important; letter-spacing: .14em; text-transform: uppercase; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div:not(:first-child), body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div:not(:first-child) * { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; font-size: 12px !important; letter-spacing: .14em; text-transform: uppercase; }
+/* Reminder bell (Coming soon): gold glyph. */
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div:nth-child(3) svg, body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div:nth-child(3) svg * { color: var(--lc-gold) !important; fill: var(--lc-gold) !important; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(n+4) { color: var(--lc-ink) !important; }
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(5), body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(4):last-child { font-family: var(--lc-prose) !important; letter-spacing: 0 !important; line-height: 1.5 !important; color: color-mix(in srgb, var(--lc-ink) 82%, var(--lc-black)) !important; }
+
+/* Like / comment / more: small LCARS pills under the plate's right end. Viewing only. */
+body.events_hub a[href*="/view/"][role="button"] + div > div { display: flex !important; gap: 6px; }
+body.events_hub a[href*="/view/"][role="button"] + div > div > div {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 4px;
+	height: 22px;
+	padding: 0 10px !important;
+	background: var(--lc-surface) !important;
+	border-radius: 11px !important;
+}
+body.events_hub a[href*="/view/"][role="button"] + div > div > div:last-child { background: var(--lc-dept, var(--lc-lavender)) !important; border-radius: 0 11px 11px 0 !important; }
+body.events_hub a[href*="/view/"][role="button"] + div > div > div svg, body.events_hub a[href*="/view/"][role="button"] + div > div > div svg * { color: var(--lc-lavender) !important; fill: var(--lc-lavender) !important; background: none !important; }
+body.events_hub a[href*="/view/"][role="button"] + div > div > div:last-child svg, body.events_hub a[href*="/view/"][role="button"] + div > div > div:last-child svg * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+body.events_hub a[href*="/view/"][role="button"] + div > div > div span { color: var(--lc-ink) !important; font-family: var(--lc-font) !important; font-size: 13px !important; }
+body.events_hub a[href*="/view/"][role="button"] + div > div > div:hover { box-shadow: inset 0 0 0 2px var(--lc-gold); }
+
+/* Curator suggestions band in the feed. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > div:not(.Panel) { background: var(--lc-black) !important; border: 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > div:not(.Panel) > div:first-child { background: var(--lc-black) !important; box-shadow: inset 8px 0 0 var(--lc-steel); border-radius: 0 !important; }
+
+/* ================================================================== event page
+ * One event (/news/app/<appid>/view/<id>, body.partner_events without events_hub): a framed
+ * record. Hooked by Steam's EventDetail, EventDetailsBody, BB_* and OtherEvents classes, roles
+ * and structure. */
+
+body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail), body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div { background-color: var(--lc-black) !important; }
+body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) [style*="background-color: rgb(37, 41, 46)"] { background-color: var(--lc-black) !important; }
+/* The hero art fades to black, not slate. */
+body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div:nth-child(2) > div:last-child { background-image: linear-gradient(transparent, var(--lc-black)) !important; }
+
+/* No hero art at all (js/web/transitions.js marks the band data-lc-noart; a :has([style]) test here
+ * made every inline-style change restyle the whole page): no empty band. Steam pulls the plate up 71 px over the hero, so the band
+ * keeps just enough height for the plate to start 40 px below the page top. */
+body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div:nth-child(2)[data-lc-noart] { height: 110px !important; min-height: 0 !important; overflow: hidden; }
+
+/* The record plate: black, inside a lavender frame (thick top rail, left bank, outer elbows). */
+body.partner_events:not(.events_hub) div:has(> .EventDetail) {
+	background: var(--lc-black) !important;
+	background-image: none !important;
+	border: solid var(--lc-lavender);
+	border-width: 16px 0 6px 26px;
+	border-radius: 44px 0 0 26px;
+	box-shadow: none !important;
+}
+/* Steam's blurred copy of the event art behind the plate. */
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > div[style*="background-image"] { display: none !important; }
+
+/* Head: breadcrumbs as small caps, title gold, subtitle peach. */
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > div:has(+ .EventDetail) .blockbg, body.partner_events:not(.events_hub) div:has(> .EventDetail) > div:has(+ .EventDetail) .blockbg * { background: none !important; color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; font-size: 12px !important; letter-spacing: .14em; text-transform: uppercase; }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > div:has(+ .EventDetail) .blockbg a:hover { color: var(--lc-gold) !important; }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > div:has(+ .EventDetail) > div:nth-child(2) { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; font-size: 34px !important; font-weight: 500; line-height: 1.15 !important; letter-spacing: .04em; text-transform: uppercase; }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > div:has(+ .EventDetail) > div:nth-child(3) { color: var(--lc-peach) !important; font-family: var(--lc-font) !important; font-size: 20px !important; letter-spacing: .04em; }
+
+/* Body: proportional prose at a readable measure. */
+body.partner_events:not(.events_hub) .EventDetailsBody {
+	max-width: 74ch;
+	padding-right: 24px !important;
+	border-right: 0 !important;
+	box-shadow: inset -2px 0 0 var(--lc-surface);
+	color: var(--lc-ink) !important;
+	font-family: var(--lc-prose) !important;
+	font-size: 15px !important;
+	line-height: 1.65 !important;
+	letter-spacing: 0 !important;
+}
+body.partner_events:not(.events_hub) .EventDetailsBody * { font-family: var(--lc-prose) !important; letter-spacing: 0 !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody [role="paragraph"], body.partner_events:not(.events_hub) .EventDetailsBody li { color: var(--lc-ink) !important; font-size: 15px !important; line-height: 1.65 !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody :is(.BB_Header1, .BB_Header2, .BB_Header3) {
+	margin: 26px 0 10px !important;
+	padding: 0 0 0 12px !important;
+	border-left: 8px solid var(--lc-peach);
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	letter-spacing: .05em !important;
+	text-transform: uppercase;
+}
+body.partner_events:not(.events_hub) .EventDetailsBody .BB_Header1 { font-size: 28px !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody .BB_Header2 { font-size: 24px !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody .BB_Header3 { font-size: 19px !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody a { color: var(--lc-lavender) !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody a:hover { color: var(--lc-gold) !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody ul li::marker, body.partner_events:not(.events_hub) .EventDetailsBody ol li::marker { color: var(--lc-peach); }
+/* Images and video: square-cut in a thin frame with a coloured left edge. */
+body.partner_events:not(.events_hub) .EventDetailsBody img, body.partner_events:not(.events_hub) .EventDetailsBody video, body.partner_events:not(.events_hub) .EventDetailsBody iframe {
+	border-radius: 0 !important;
+	box-sizing: border-box;
+	border-left: 6px solid var(--lc-steel) !important;
+	outline: 1px solid var(--lc-surface);
+}
+body.partner_events:not(.events_hub) .EventEditorTextTitle { color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; font-size: 14px !important; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Side column: labels as small caps on a short rail, values in ink, the type in gold. */
+body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) { border-left: 0 !important; }
+body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) > div > div > div:first-child:not(:has(*)), body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) > div > div > div:first-child:empty {
+	margin-bottom: 6px;
+	padding: 2px 10px !important;
+	background: var(--lc-surface);
+	color: var(--lc-lilac) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 12px !important;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	border-radius: 0 10px 10px 0;
+}
+body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) > div > div:last-child > div:last-child { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; text-transform: uppercase; letter-spacing: .08em; }
+body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) [style*="background"], body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) > div > div > div:nth-child(3) { background-color: var(--lc-surface) !important; border-radius: 0 !important; }
+body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) svg, body.partner_events:not(.events_hub) .EventDetail > div:nth-child(2) svg * { color: var(--lc-gold); }
+
+/* Rate / discuss / share: black wells holding LCARS caps; counts gold. Viewing only. */
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child { background: var(--lc-black) !important; background-image: none !important; box-shadow: inset 0 2px 0 var(--lc-surface); }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child div:has(> [role="button"]), body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child div:has(> a > div) { background: var(--lc-black) !important; box-shadow: inset 6px 0 0 var(--lc-surface); border-radius: 0 !important; }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child [role="button"], body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child a > div {
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border-radius: 0 16px 16px 0 !important;
+	font-family: var(--lc-font) !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	box-shadow: none !important;
+}
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child [role="button"] *, body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child a > div * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child [role="button"]:hover, body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child a:hover > div { background: var(--lc-gold) !important; }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child div:has(> svg):not([role="button"]) { color: var(--lc-gold) !important; font-family: var(--lc-font) !important; }
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child div:has(> svg):not([role="button"]) svg, body.partner_events:not(.events_hub) div:has(> .EventDetail) > .Panel:last-child div:has(> svg):not([role="button"]) svg * { color: var(--lc-gold) !important; fill: var(--lc-gold) !important; }
+
+/* More events from <game>: a title-interrupted rail, then framed cards. */
+body.partner_events:not(.events_hub) .OtherEventsCtn > div:first-child { position: relative; align-items: center; }
+body.partner_events:not(.events_hub) .EventSectionTitle {
+	position: relative;
+	z-index: 1;
+	margin-left: 34px !important;
+	padding: 0 14px !important;
+	background: var(--lc-black);
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 24px !important;
+	font-weight: 500;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+}
+body.partner_events:not(.events_hub) .OtherEventsCtn > div:first-child::before { content: ''; position: absolute; left: 0; top: calc(50% - 6px); width: 40px; height: 12px; background: var(--lc-lilac); border-radius: 6px 0 0 6px; }
+body.partner_events:not(.events_hub) .OtherEventsCtn > div:first-child > div:nth-child(2) { height: 12px !important; border: 0 !important; background: var(--lc-lilac); border-radius: 0 6px 6px 0; align-self: center; margin: 0 !important; }
+body.partner_events:not(.events_hub) .OtherEventsCtn > div:first-child > a { margin-left: 6px; padding: 4px 14px !important; background: var(--lc-peach); color: var(--lc-black) !important; border: 0 !important; border-radius: 0 14px 14px 0 !important; font-family: var(--lc-font) !important; font-size: 13px !important; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+body.partner_events:not(.events_hub) .OtherEventsCtn > div:first-child > a:hover { background: var(--lc-gold); }
+body.partner_events:not(.events_hub) .OtherEvents_EventCtn { border-radius: 0 !important; box-sizing: border-box; border-left: 10px solid var(--lc-dept, var(--lc-lavender)) !important; background: var(--lc-black) !important; }
+body.partner_events:not(.events_hub) .OtherEventsCtn > .Panel > div:nth-child(3n+2) { --lc-dept: var(--lc-peach); }
+body.partner_events:not(.events_hub) .OtherEventsCtn > .Panel > div:nth-child(3n+3) { --lc-dept: var(--lc-lilac); }
+body.partner_events:not(.events_hub) .OtherEvents_EventCtn:hover { border-left-color: var(--lc-gold) !important; }
+body.partner_events:not(.events_hub) .OtherEvents_EventCtn > div:last-child > div:last-child { background: var(--lc-black) !important; background-image: none !important; color: var(--lc-ink) !important; }
+
+/* Footer: about this game and the developer, on black under a rail. */
+body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div:last-child:not(:has(.EventDetail)) { background: var(--lc-black) !important; border-top: 0 !important; box-shadow: inset 0 6px 0 var(--lc-steel); }
+body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div:last-child:not(:has(.EventDetail)) span { color: var(--lc-lilac) !important; font-family: var(--lc-font) !important; letter-spacing: .14em; text-transform: uppercase; }
+body.partner_events:not(.events_hub) .AppSummaryWidgetCtn, body.partner_events:not(.events_hub) [data-featuretarget="event-calendar"] > div > div:has(.EventDetail) > div:last-child:not(:has(.EventDetail)) div[data-lc-avatars] { background: var(--lc-surface) !important; background-image: none !important; border-radius: 0 !important; }
+body.partner_events:not(.events_hub) .AppSummaryWidgetCtn [role="button"] { background-image: none !important; }
+body.partner_events:not(.events_hub) .FollowButton { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 12px 12px 0 !important; }
+body.partner_events:not(.events_hub) .FollowButton * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+
+/* Steam pins that banner (position: fixed) over the list; let it scroll with the page instead.
+ * The list below is already translated down by the banner's height, so the banner keeps its place. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) { position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) { position: relative; }
+
+/* Banner over the list (News Curators; a game's own news hub): black, titles gold, commands as caps. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child), body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) *:not(img) { background-color: var(--lc-black) !important; background-image: none !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) div:has(> div + div) > div:first-child:not(:has(*)), body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) [role="button"] + div {
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-weight: 500 !important;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+}
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) [role="button"] + div > div { color: var(--lc-peach) !important; letter-spacing: .12em; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) div:has(> div + div) > div:nth-child(2):not(:has(div)) { color: var(--lc-ink) !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) [role="button"]:has(> a > img) { box-shadow: inset 0 0 0 2px var(--lc-steel); border-radius: 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) .FollowButton { background-color: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 12px 12px 0 !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) .FollowButton * { background-color: transparent !important; color: var(--lc-black) !important; fill: var(--lc-black) !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) .DialogDropDown { background-color: var(--lc-surface) !important; color: var(--lc-ink) !important; border-radius: 0 12px 12px 0 !important; box-shadow: inset 6px 0 0 var(--lc-steel) !important; text-transform: uppercase; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:not(:last-child) .DialogDropDown * { background-color: transparent !important; color: var(--lc-ink) !important; fill: var(--lc-ink) !important; }
+
+/* News Curators rows: the curator's name bar over each carousel. */
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:nth-child(n+2) > div { background: var(--lc-black) !important; background-image: none !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:nth-child(n+2) > div > div > div:first-child:has(+ [class*="EventTileCarouselCtn"]) { background: var(--lc-surface) !important; box-shadow: inset 10px 0 0 var(--lc-dept, var(--lc-lavender)); border-radius: 0 14px 14px 0 !important; padding-left: 14px !important; }
+body.events_hub [data-featuretarget="event-calendar"] > div > .Panel > .Panel:nth-child(2) > div:last-child > div > .Panel > div > div:nth-child(n+2) > div > div > div:first-child:has(+ [class*="EventTileCarouselCtn"]) * { color: var(--lc-ink) !important; font-family: var(--lc-font) !important; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Curator carousels: the paging track holds invisible back/next click areas; keep them invisible
+ * (the store's carousel arrow rule had painted them as coral caps). Track: surface line, gold thumb. */
+body.partner_events .EventTileCarouselCtn .carousel > div:has(> button[class*="carousel__"]) > div:not(button) button { background: transparent !important; opacity: 0 !important; }
+body.partner_events .EventTileCarouselCtn .carousel > div:has(> button[class*="carousel__"]) > div:not(button) > div:nth-child(1) { background: var(--lc-surface) !important; height: 4px !important; }
+body.partner_events .EventTileCarouselCtn .carousel > div:has(> button[class*="carousel__"]) > div:not(button) > div:nth-child(2) { background: var(--lc-gold) !important; height: 6px !important; }
+
+/* Set a reminder (upcoming events): a peach command cap and its gold menu end. Viewing only. */
+body.partner_events [class*="RemindMeWid"] > div { background: var(--lc-peach) !important; background-image: none !important; color: var(--lc-black) !important; border-radius: 0 !important; box-shadow: none !important; font-family: var(--lc-font) !important; letter-spacing: .08em; text-transform: uppercase; }
+body.partner_events [class*="RemindMeWid"] > div:last-child:not(:first-child) { background: var(--lc-gold) !important; border-radius: 0 12px 12px 0 !important; margin-left: 3px; }
+body.partner_events [class*="RemindMeWid"] > div, body.partner_events [class*="RemindMeWid"] > div * { color: var(--lc-black) !important; fill: var(--lc-black) !important; opacity: 1 !important; }
+body.partner_events [class*="RemindMeWid"]:hover > div:first-child { background: var(--lc-gold) !important; }
+
+/* ================================================ overhaul 2026-11-25 (O2)
+ * Event cards: the event type (NEWS, PATCH NOTES, GAME DISCOUNT...) is a peach chip with black
+ * caps; the time stays gold beside it. Event pages: the title stands over the shared seam, the
+ * side column heads are half-pill tabs, the body's quotes are bracketed. */
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div:first-child {
+	padding: 1px 9px 0 !important;
+	background: var(--lc-peach);
+	color: var(--lc-black) !important;
+	border-radius: 0 8px 8px 0;
+	font-weight: 600;
+}
+body.events_hub a[href*="/view/"][role="button"]:hover > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div:first-child { background: var(--lc-gold); }
+
+body.partner_events:not(.events_hub) div:has(> .EventDetail) > div:has(+ .EventDetail) > div:nth-child(2)::after {
+	content: '';
+	display: block;
+	height: 23px;
+	margin: 14px 0 4px;
+	background: var(--lc-seam); /* the shared seam (tokens.css) */
+}
+body.partner_events:not(.events_hub) .EventDetailsBody blockquote,
+body.partner_events:not(.events_hub) .EventDetailsBody .bb_blockquote {
+	margin: 16px 0 !important;
+	padding: 10px 18px !important;
+	background:
+		linear-gradient(var(--lc-lilac), var(--lc-lilac)) left top / 6px 100% no-repeat,
+		linear-gradient(var(--lc-lilac), var(--lc-lilac)) left top / 26px 4px no-repeat,
+		linear-gradient(var(--lc-lilac), var(--lc-lilac)) left bottom / 26px 4px no-repeat,
+		var(--lc-black) !important;
+	border: 0 !important;
+	color: var(--lc-ink) !important;
+}
+body.partner_events:not(.events_hub) .EventDetailsBody hr { border: 0 !important; height: 6px; background: linear-gradient(to right, var(--lc-surface) 0 calc(100% - 46px), var(--lc-black) calc(100% - 46px) calc(100% - 41px), var(--lc-coral) calc(100% - 41px)) !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody table { border-collapse: collapse; }
+body.partner_events:not(.events_hub) .EventDetailsBody th { background: var(--lc-lavender) !important; color: var(--lc-black) !important; font-family: var(--lc-font) !important; text-transform: uppercase; letter-spacing: .08em !important; }
+body.partner_events:not(.events_hub) .EventDetailsBody td { border-color: var(--lc-surface) !important; }
+
+/* Set a reminder: Steam draws a blue edge between the two parts; the black slice replaces it. */
+body.partner_events [class*="RemindMeWid"],
+body.partner_events [class*="RemindMeWid"] * { border-color: var(--lc-black) !important; outline-color: var(--lc-black) !important; box-shadow: none !important; }
+
+/* ------------------------------------------------------------------ still hashed
+ * No stable hook found: the Live now badge, the Options and Filters command, the Browse More Sources command. */
+/* Round 10. Event type labels on the cards (Regular update blue, other types green-grey): peach small caps. */
+body.events_hub .ohvlfUuwWIg-:is(.KdEmVjNtWfQ-, .optYdsri3U8-) { color: var(--lc-peach) !important; }
+body.events_hub .ym2tgXthxzw- > .IF22HifrVkU- > .ohvlfUuwWIg- { color: var(--lc-peach) !important; } /* the plain (untyped) label in a card's hover reveal */
+/* The Like / comment / more pills: Steam whitens their glyph on hover. */
+body.events_hub a[href*="/view/"][role="button"] + div > div > div:last-child :hover svg,
+body.events_hub a[href*="/view/"][role="button"] + div > div > div:last-child :hover svg * { fill: var(--lc-black) !important; color: var(--lc-black) !important; }
+/* A card's hover reveal: Steam's pale summary, grey source line, the trailer's white hint and white veil. */
+body.events_hub .O79JneSzM9g- { color: var(--lc-ink) !important; }
+body.events_hub .xsBu3BpyRkM- { color: var(--lc-lavender) !important; }
+body :is(.slvPA8f0gLM-) .VideoHintText { color: var(--lc-ink) !important; }
+/* The dismiss cross on feed bands (16 px, top right) and the Browse More Sources cap: Steam turns their glyphs white on hover. */
+body.events_hub .dOIuQRkhLak- svg, body.events_hub .dOIuQRkhLak- svg * { fill: var(--lc-lavender) !important; stroke: var(--lc-lavender) !important; }
+body.events_hub .dOIuQRkhLak-:hover svg, body.events_hub .dOIuQRkhLak-:hover svg * { fill: var(--lc-gold) !important; stroke: var(--lc-gold) !important; }
+body.events_hub ._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg-:hover svg,
+body.events_hub ._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg-:hover svg * { fill: var(--lc-black) !important; }
+body .slvPA8f0gLM-:hover .YoutubePreviewImage { box-shadow: none !important; outline: 2px solid var(--lc-gold) !important; outline-offset: -2px; }
+/* "Live now" badge on sale events. */
+body.events_hub a[href*="/view/"][role="button"] > div > div > div:last-child > div:has(> div + div + div) > div:nth-child(3) > div div.b6-KxfcdLaA-, body.partner_events .b6-KxfcdLaA-, body.partner_events .ezwq3bm0cG4- { background: var(--lc-gold) !important; color: var(--lc-black) !important; border-radius: 0 !important; font-family: var(--lc-font) !important; text-transform: uppercase; letter-spacing: .1em; }
+body.events_hub .Auch081N4Vk-, body.events_hub .aNHqqAqPfAg- { background: var(--lc-lavender) !important; color: var(--lc-black) !important; border-radius: 0 14px 14px 0 !important; text-transform: uppercase; }

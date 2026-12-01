@@ -1,0 +1,335 @@
+/* LCARSv2 effects (fx): the theme's own hover, press and focus responses. They replace Steam's
+ * stock effects (scale-up, brightness, white veil, blue glow) wherever those show through.
+ * Imported by library.css, store-pages.css and community-pages.css, just before contrast.css.
+ * Popup menus (root menus, supernavs) showed no stock effects or un-themed hovers (hovermap,
+ * 2026-11-26), so popup-menus.css does not import it.
+ *
+ *   energize   gold fills in from the left in four steps; the label turns black halfway.
+ *              List buttons, filter rows, menu options.
+ *   lock-on    four gold corner brackets close in on the item. Cards, banners, icon tiles.
+ *   scan       one thin lavender line passes down an image tile, once per hover.
+ *   press      a coral ring opens out from a control while it is pressed.
+ *   blink      a small control blinks twice like a readout acknowledging (icons, ticks, bells).
+ *
+ * Each list below names where the effect is used; the theme's own elements can opt in with
+ * the .lc-fx-* class. Steam's stock effect on the same element is switched off further down,
+ * so the two never stack. Timing: 140 ms (quick) and 240 ms (sweep), stepped, never eased.
+ * Reduce Motion and Low Performance set both times to 0 s: each effect is then its end state,
+ * shown at once (scan and blink do not run; press is a still ring). */
+
+:root {
+	--lc-fx-quick: .14s;
+	--lc-fx-sweep: .24s;
+}
+
+@keyframes lc-fx-scan { from { background-position: 0 -3px; } to { background-position: 0 calc(100% + 3px); } }
+@keyframes lc-fx-press { from { outline-offset: -2px; } to { outline-offset: 3px; } }
+@keyframes lc-fx-blink { 0%, 50% { opacity: .3; } 25%, 100% { opacity: 1; } }
+
+/* ------------------------------------------------------------------ energize
+ * A gold layer over the element's own fill, grown by background-size. --lc-fx-fill picks
+ * another colour. Hosts whose rest fill is a background shorthand keep it: only the image
+ * layer is set here. */
+:is(.lc-fx-energize,
+	body.search_page .settings_tab,
+	body.search_page #additional_search_options .tab_filter_control_row:not(.checked),
+	.queue_menu_option,
+	.SnXunF8fARU-,
+	.A6CaMMW9gjI-,
+	.AdvancedSearchPane .DialogButton) {
+	background-image: linear-gradient(var(--lc-fx-fill, var(--lc-gold)) 0 0) !important;
+	background-repeat: no-repeat !important;
+	background-position: 0 0 !important;
+	background-size: 0 100% !important;
+	transition: background-size var(--lc-fx-quick) steps(4, end), color 0s calc(var(--lc-fx-quick) / 2) !important;
+}
+:is(.lc-fx-energize,
+	body.search_page .settings_tab,
+	body.search_page #additional_search_options .tab_filter_control_row:not(.checked),
+	.queue_menu_option,
+	.SnXunF8fARU-,
+	.A6CaMMW9gjI-,
+	.AdvancedSearchPane .DialogButton):is(:hover, :focus-visible) {
+	background-size: 100% 100% !important;
+}
+:is(.lc-fx-energize,
+	body.search_page .settings_tab,
+	body.search_page #additional_search_options .tab_filter_control_row:not(.checked),
+	.queue_menu_option,
+	.SnXunF8fARU-,
+	.A6CaMMW9gjI-,
+	.AdvancedSearchPane .DialogButton):is(:hover, :focus-visible),
+:is(body.search_page .settings_tab,
+	body.search_page #additional_search_options .tab_filter_control_row:not(.checked),
+	.queue_menu_option,
+	.SnXunF8fARU-,
+	.A6CaMMW9gjI-):is(:hover, :focus-visible) :not(img) {
+	color: var(--lc-black) !important;
+	fill: var(--lc-black) !important;
+}
+
+/* ------------------------------------------------------------------ lock-on
+ * Brackets drawn by eight background layers on ::after. Every host is a positioned box that
+ * does not otherwise use ::after (checked live on 2026-11-26). The position rule uses :where() (no
+ * specificity): with :is() the #steam_awards_app_banner ID made it (1,0,1), it beat Steam's
+ * position: absolute on the hidden "new collection" drop target (.Collection.NewCollectionTarget),
+ * which then took 71 px of the library column and cut the bottom off every library page (round 10). */
+:where(.lc-fx-lock,
+	.OtherEvents_EventCtn,
+	#steam_awards_app_banner a,
+	.bundle_contents_preview a.bundle_contents_preview_item,
+	.screenshot_showcase_screenshot,
+	.befdhdeb-HY-,
+	.Collection) {
+	position: relative;
+}
+:is(.lc-fx-lock,
+	.OtherEvents_EventCtn,
+	#steam_awards_app_banner a,
+	.bundle_contents_preview a.bundle_contents_preview_item,
+	.screenshot_showcase_screenshot,
+	.befdhdeb-HY-,
+	.Collection)::after {
+	content: '';
+	position: absolute;
+	inset: -6px;
+	z-index: 3;
+	pointer-events: none;
+	opacity: 0;
+	--lc-fx-b: var(--lc-fx-lock, var(--lc-gold));
+	background:
+		linear-gradient(var(--lc-fx-b) 0 0) 0 0 / 16px 3px no-repeat,
+		linear-gradient(var(--lc-fx-b) 0 0) 0 0 / 3px 16px no-repeat,
+		linear-gradient(var(--lc-fx-b) 0 0) 100% 0 / 16px 3px no-repeat,
+		linear-gradient(var(--lc-fx-b) 0 0) 100% 0 / 3px 16px no-repeat,
+		linear-gradient(var(--lc-fx-b) 0 0) 0 100% / 16px 3px no-repeat,
+		linear-gradient(var(--lc-fx-b) 0 0) 0 100% / 3px 16px no-repeat,
+		linear-gradient(var(--lc-fx-b) 0 0) 100% 100% / 16px 3px no-repeat,
+		linear-gradient(var(--lc-fx-b) 0 0) 100% 100% / 3px 16px no-repeat;
+	transition: inset var(--lc-fx-quick) steps(3, end), opacity 0s !important; /* frame.css zeroes durations */
+}
+:is(.lc-fx-lock,
+	.OtherEvents_EventCtn,
+	#steam_awards_app_banner a,
+	.bundle_contents_preview a.bundle_contents_preview_item,
+	.screenshot_showcase_screenshot,
+	.befdhdeb-HY-,
+	.Collection):is(:hover, :focus-visible)::after {
+	inset: 3px;
+	opacity: 1;
+}
+
+/* ------------------------------------------------------------------ scan
+ * One 2 px lavender line on ::before, run once per hover. Same host rule as lock-on. */
+:is(.lc-fx-scan,
+	.bundle_contents_preview a.bundle_contents_preview_item,
+	.screenshot_showcase_screenshot,
+	.Collection)::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	background: linear-gradient(var(--lc-lavender) 0 0) 0 -3px / 100% 2px no-repeat;
+}
+:is(.lc-fx-scan,
+	.bundle_contents_preview a.bundle_contents_preview_item,
+	.screenshot_showcase_screenshot,
+	.Collection):hover::before {
+	animation: lc-fx-scan var(--lc-fx-sweep) steps(12, end) 1;
+}
+
+/* ------------------------------------------------------------------ press
+ * Every button-like control on every surface. */
+:is(.lc-fx-press, button, [role="button"], .DialogButton, .btnv6_blue_hoverfade, .btn_profile_action, .menuitem):not(:disabled):active {
+	outline: 2px solid var(--lc-coral) !important;
+	outline-offset: 3px !important;
+	animation: lc-fx-press var(--lc-fx-quick) steps(3, end) 1;
+}
+
+/* ------------------------------------------------------------------ blink */
+:is(.lc-fx-blink,
+	.A42lZ-U1dhI- svg,
+	.EE0MOLi31qY- .cOcEiRe-dIg-,
+	.Zlty4OIYdk8-,
+	.LQdMT5i8LTs-,
+	#global_actions .global_action_link,
+	h2 span.note,
+	.SVGIcon_PlusCircle):hover {
+	animation: lc-fx-blink var(--lc-fx-sweep) steps(1, end) 1;
+}
+
+/* ================================================================== Steam's stock effects off
+ * Scale, brightness, drop shadows and veils Steam adds on hover, by element, plus the
+ * hover-only colours Steam paints outside the palette. Semantic hooks first. */
+
+/* Icons: Steam's base icon fill is white; ink follows the palette. Steam's own scoped fills
+ * (black on light buttons, status colours) are more specific and stay. */
+svg.SVGIcon_Button { fill: var(--lc-ink); }
+.SVGIcon_PlusCircle { stroke: var(--lc-lavender) !important; }
+:hover > .SVGIcon_PlusCircle, .SVGIcon_PlusCircle:hover { stroke: var(--lc-gold) !important; }
+
+/* Library: the collection filter pane's buttons (Steam: slate fill, white text on hover). */
+.AdvancedSearchPane .DialogButton { background-color: var(--lc-lavender) !important; color: var(--lc-black) !important; }
+.AdvancedSearchPane .DialogButton::before { display: none !important; }
+.AdvancedSearchPane .DialogToggle_Label,
+.AdvancedSearchPane .DialogToggle_Label span { color: var(--lc-ink) !important; }
+/* Friends-who-play rows on the game page: Steam's slate-blue hover. */
+.GameListEntryContainer:hover { background: var(--lc-surface) !important; box-shadow: inset 4px 0 0 var(--lc-gold) !important; }
+.Collection svg.SVGIcon_DynamicCollection { fill: var(--lc-gold) !important; }
+/* Library collection tiles: Steam's slate-blue veil (#6278a3) and white labels on hover; the
+ * new-collection tile's white border and 1.2 plus. Lock-on and scan take over. */
+.Collection:is(:hover, :focus) { background: var(--lc-black) !important; }
+.Collection .CollectionLabel { color: var(--lc-ink) !important; }
+.Collection:is(:hover, :focus) .CollectionLabel { color: var(--lc-gold) !important; }
+.Collection .CollectionLabelCount { color: var(--lc-lavender) !important; }
+/* Steam's white dialog headings (the filter pane's); themed headings are more specific. */
+.DialogHeader { color: var(--lc-ink); }
+.Collection.gpfocus::after { animation: none !important; }
+.Collection .BigPlus { transform: none !important; color: var(--lc-gold) !important; }
+.Collection .BigPlus svg path { fill: currentColor !important; }
+.MoreInfoIcon { background-color: var(--lc-surface) !important; }
+.MoreInfoIconQuestionMark { color: var(--lc-ink) !important; }
+
+/* Store and community header: Steam's amber focus ring, blue active tick, white link hover. */
+#global_header .menuitem:focus-visible::before { outline-color: var(--lc-gold) !important; }
+#global_header .menuitem::after { background-color: var(--lc-gold) !important; }
+#global_actions .global_action_link:hover { color: var(--lc-gold) !important; }
+#green_envelope_menu_root svg { fill: var(--lc-lavender) !important; }
+
+/* Store app page: event cards brighten (1.3), bundle items drop a shadow and lift the art. */
+.OtherEvents_EventCtn:hover { filter: none !important; }
+.bundle_contents_preview a.bundle_contents_preview_item:hover { box-shadow: none !important; }
+.bundle_contents_preview a.bundle_contents_preview_item.ds_owned:hover img { filter: brightness(.4) !important; }
+#gameAreaDLCSection h2 span.note:hover { border-color: var(--lc-gold) !important; color: var(--lc-gold) !important; }
+a.steamdb_prices:hover .steamdb_prices_bottom { color: var(--lc-gold) !important; }
+/* Review graph button's arrow is stroked white; the theme's DialogButtons are filled caps
+ * with black labels, so the arrow is black too. */
+button.DialogButton #arrowBase polyline { stroke: var(--lc-black) !important; }
+.recommendation_area .reviewPostedDescription { color: var(--lc-lilac) !important; }
+/* Discovery-queue Ignore menu: Steam's slate flyout. */
+.queue_btn_menu .queue_menu_flyout {
+	background: var(--lc-black) !important;
+	border: solid var(--lc-steel) !important;
+	border-width: 0 0 6px 10px !important;
+	border-radius: 0 0 0 16px !important;
+	box-shadow: none !important;
+}
+.queue_menu_option_label > .option_subtitle { color: var(--lc-lilac) !important; }
+
+/* Mini profile hover card (store and community): Steam's blue playtime band. The in-game
+ * green stays (a status colour). */
+.miniprofile_playtimesection { background: var(--lc-surface) !important; }
+.miniprofile_playtimesection,
+.miniprofile_playtimesection * { color: var(--lc-ink) !important; }
+
+/* News Hub video previews: the play glyph turns white on hover. */
+.YoutubePreviewPlay svg { fill: var(--lc-peach) !important; }
+:hover > .YoutubePreviewPlay svg, .YoutubePreviewPlay:hover svg { fill: var(--lc-gold) !important; }
+
+/* Search page: Steam's white veils on the filter tabs and rows, blue row hairlines, the game
+ * hover card's slate detail band and unthemed review grades. */
+body.search_page a.search_result_row { border-color: transparent !important; }
+body.search_page .settings_tab:hover,
+body.search_page #additional_search_options .tab_filter_control_row:not(.checked):hover { background-color: transparent !important; }
+body.search_page .search_result_row .vr_required { color: var(--lc-disabled) !important; }
+body.search_page .discount_aria_label { color: var(--lc-ink) !important; }
+#global_hover .hover_details_block_full { background: var(--lc-surface) !important; color: var(--lc-ink) !important; }
+#global_hover .game_review_summary:not(.positive, .mixed, .negative) { color: var(--lc-lavender) !important; }
+
+/* Community profile: drop shadow on the header actions, white showcase labels, blue screenshot
+ * border, the rare-achievement glow and its white/amber tooltip text. */
+body.profile_page .btn_profile_action:hover { filter: none !important; }
+a.showcase_stat:hover .label,
+.showcase_stat .value { color: var(--lc-gold) !important; }
+.screenshot_showcase_screenshot:hover { border-color: var(--lc-gold) !important; }
+.achievement_glow { background: none !important; }
+.achievement_tooltip_name { color: var(--lc-ink) !important; }
+.achievement_tooltip_percent.rare { color: var(--lc-gold) !important; }
+
+/* ------------------------------------------------------------------ still hashed
+ * Store, News Hub, library collections (no stable hook found; they break when Steam rebuilds
+ * its bundles). */
+/* Search box: Steam's blue hover and focus border; the field's well draws the frame. */
+.rFKwchjD-WU-,
+.rFKwchjD-WU-:is(:hover, :focus-visible) { border-color: transparent !important; outline: none !important; }
+/* Search button: drop shadow and a 1.2 icon scale. */
+.A42lZ-U1dhI-:hover { box-shadow: none !important; }
+.A42lZ-U1dhI-:hover svg { transform: none !important; }
+/* Store menu columns: slate dividers. */
+html.client .XLbP8xOkCYw- { border-left-color: var(--lc-surface) !important; }
+/* Popular-search tiles: blue-grey plate, Steam's per-genre colour washes and a white bar. */
+.A6CaMMW9gjI- { background-color: var(--lc-surface) !important; }
+.A6CaMMW9gjI- ._0efmIyaYm1o- { background: none !important; }
+.A6CaMMW9gjI- ._2bcxcrdUNdY- { background: none !important; }
+.fGs1iLkUXjA- ._077DfADYleA- { background-color: var(--lc-gold) !important; }
+.QHiQcR8jG10- .cchAfQhDUvE- :is(.-sYwJqKAVvw-, .FY3FS-llgYw-) { color: var(--lc-ink) !important; }
+/* Review filters: Steam's white panel on hover, white labels and blue-grey counts. */
+.IAqNJdOEnoc-,
+.IAqNJdOEnoc-:hover { background-color: transparent !important; }
+.SnXunF8fARU- { color: var(--lc-lavender) !important; }
+.SnXunF8fARU- svg,
+.x3SGQ44Kc4I- { fill: currentColor !important; }
+.zBv-ywTeLcQ- { background: var(--lc-black) !important; color: var(--lc-ink) !important; box-shadow: inset 6px 0 0 var(--lc-lavender) !important; }
+.zBv-ywTeLcQ- .WSZJpvJ2Gdw- { color: var(--lc-ink) !important; }
+.zBv-ywTeLcQ- .jB7WOPGD9-8- { color: var(--lc-lilac) !important; }
+.zBv-ywTeLcQ- input { accent-color: var(--lc-gold); }
+/* Follow / wishlist: blue label at rest, white on hover. */
+.yYL-OrX9PtQ-,
+.yYL-OrX9PtQ-:hover { color: var(--lc-black) !important; border-color: transparent !important; }
+/* Steam Awards banner: the white bar. */
+.BedOijc5U30-:is(:hover, :focus-visible) .f-g7wEuNEAA- { background-color: var(--lc-gold) !important; }
+/* Hover preview loading bar and avatar placeholders. */
+.sT2QLMTaLYc- { background: var(--lc-surface) !important; }
+.SpnUX-euB8g- .zOONzPWYOt8- { background: var(--lc-surface) !important; }
+.flvSd6Licro- { color: var(--lc-lavender) !important; }
+/* Trailer player: white veil on the volume track, grey icon paths. */
+.EE0MOLi31qY- .SliderTrack { background-color: var(--lc-surface) !important; }
+.EE0MOLi31qY- .SliderTrack::before { background-color: var(--lc-lavender) !important; }
+.cOcEiRe-dIg- { color: var(--lc-peach) !important; }
+.cOcEiRe-dIg- svg path:not([fill="none"]) { fill: currentColor !important; }
+/* Trailer scrub preview: white frame, white marker and navy time on white. */
+._68B-8ItOIlc- ._98b2uQrBfN4- .nCXGrQlbkbg- { border-color: var(--lc-gold) !important; background-color: var(--lc-black) !important; }
+._68B-8ItOIlc- .LCeQJ5hJTnk- { color: var(--lc-black) !important; background-color: var(--lc-gold) !important; }
+._68B-8ItOIlc- .RrXwg35xzWc- { background-color: var(--lc-gold) !important; }
+/* Event cards (app page "News"): white titles and meta; Steam Awards banner's pink line. */
+.OtherEvents_EventCtn .FNsnxK3tYRI- { color: var(--lc-ink) !important; }
+.OtherEvents_EventCtn .v2ki0uInhRU-,
+.jPVI0mk1nqU- .RW-yCN2mjag- span { color: var(--lc-lilac) !important; }
+.BjZvuPglN8o- { color: var(--lc-coral) !important; }
+.oDEFTUumdv8- { color: var(--lc-lavender) !important; }
+.cOcEiRe-dIg-:hover { color: var(--lc-gold) !important; }
+.OtherEvents_EventCtn ._6lXwKbKQRZM- { color: var(--lc-lilac) !important; }
+/* An app-page icon Steam fills blue (hovermap #Layer_2, 2026-11-26). */
+.u42TE7-obXg- .H2acnhvyOf8- svg { fill: var(--lc-lavender) !important; }
+/* Library: arrow inside a hovered Steam tile turns white. */
+.uE7Pj4tb2n3_Bx4vjEX0a:hover .SVGIcon_Arrow polyline { stroke: var(--lc-gold) !important; }
+/* News Hub: Steam's 1.1 scale on the source icons, the blue follow tick, the blue reminder
+ * bell and the white avatar ring. */
+._3IhI4vEjnlA- .iT-bz3pMJXU-:hover { transform: none !important; }
+.Zlty4OIYdk8-.cJRhUD4vyks-:hover { background-color: var(--lc-gold) !important; }
+.LQdMT5i8LTs-.Es2eMo59RY8-:hover { background-image: none !important; background-color: var(--lc-gold) !important; }
+/* Browse More Sources (a lavender cap in store-news.css): its icon turns white on hover. */
+.aNHqqAqPfAg-:hover svg { fill: var(--lc-black) !important; }
+._7UT3Pb65ni0- { box-shadow: none !important; outline: 2px solid var(--lc-lavender); }
+.sT74IdnPxY8- .ZTz7p5tpqNU- { color: var(--lc-lavender) !important; }
+.UcrgejVf5aA-.qKiMR-l-sSM- { background-color: var(--lc-lavender) !important; color: var(--lc-black) !important; }
+/* Game page friends list: Steam paints any hovered part of a row slate-blue (#586f96). */
+._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ :hover { background-color: var(--lc-surface) !important; }
+/* Store capsule price widget: white price text. */
+.StoreSalePriceWidgetContainer .OySWwOLLxFc- { color: var(--lc-ink) !important; }
+/* Library collection tiles: the new-collection tile's white hover border, the white name. */
+.Collection._2_dwxMdH27kBf-gQ3Wrk7z:is(:hover, :focus) { border-color: var(--lc-gold) !important; }
+/* Steam lifts the art 10 px towards the viewer on hover, which also hides the scan line. */
+.Collection:is(:hover, :focus) ._2UWA0lTcI8lQgQsbWucD8x { transform: none !important; }
+/* end of still hashed */
+
+@media (prefers-reduced-motion: reduce) {
+	body { --lc-fx-quick: 0s; --lc-fx-sweep: 0s; }
+}
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	body { --lc-fx-quick: 0s; --lc-fx-sweep: 0s; }
+}
+/* end of generated */

@@ -29,7 +29,7 @@
 }
 
 ._1fuML-ekRbTEzgzC597yGP::before {
-	content: 'Diagnostic log \00B7 7212';
+	content: 'Diagnostic log';
 	position: absolute;
 	right: 26px;
 	top: -26px;
@@ -52,6 +52,7 @@
 }
 
 .GTdO0X-5EOwChz3fc2iLU * { color: inherit; font: inherit; }
+.GTdO0X-5EOwChz3fc2iLU ._3jy873nqjNYyriykDzLA_ { color: inherit !important; } /* SpewLine: Steam's grey #dfe3e6 beat the lavender log (round 10 hovermap, 67 lines) */
 .GTdO0X-5EOwChz3fc2iLU { margin-right: 44px !important; }
 .GTdO0X-5EOwChz3fc2iLU ::selection { background: var(--lc-gold); color: var(--lc-black); }
 ._1fl59ZPppQJ-RufpnbFYpn:hover { background: var(--lc-surface); color: var(--lc-gold); }

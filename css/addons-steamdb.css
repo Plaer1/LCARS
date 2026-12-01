@@ -5,6 +5,10 @@
 
 /* App page: lowest recorded price and stats block. */
 .steamdb_prices { background: var(--lc-black); color: var(--lc-lavender); font-family: var(--lc-font); }
+/* Overhaul O2: the lowest-price line is a small record with a lilac bracket, like the ITAD box. */
+.steamdb_prices { box-shadow: inset 6px 0 0 var(--lc-lilac); padding-left: 14px !important; border-radius: 10px 0 0 10px; }
+.steamdb_stats { box-shadow: inset 6px 0 0 var(--lc-steel); padding-left: 14px !important; }
+.steamdb_stats_number { color: var(--lc-gold) !important; font-variant-numeric: tabular-nums; }
 a.steamdb_prices:hover { color: var(--lc-gold); }
 .steamdb_prices_top span { color: var(--lc-gold); }
 .steamdb_prices_bottom { color: var(--lc-lilac); }
@@ -45,6 +49,8 @@ a.btn_steamdb:hover, a.steamdb_ico:hover { background: var(--lc-gold); color: va
 html body a.btn_steamdb.btnv6_blue_hoverfade, html body a.btn_steamdb, html body a.steamdb_ico { background: var(--lc-peach) !important; color: var(--lc-black) !important; border-color: var(--lc-black) !important; }
 html body a.btn_steamdb.btnv6_blue_hoverfade:hover, html body a.btn_steamdb:hover, html body a.steamdb_ico:hover { background: var(--lc-gold) !important; color: var(--lc-black) !important; }
 html body a.btn_steamdb > span, html body a.steamdb_ico > span { color: var(--lc-black) !important; }
+/* Round 9: the SteamDB and PCGamingWiki glyphs on these caps were blue and white; black, like the label. */
+html body a.btn_steamdb .ico16, html body a.steamdb_ico .ico16 { filter: brightness(0) !important; }
 
 /* Inventory: gift info line and the SteamDB sidebar links. */
 .steamdb_gift_info { color: var(--lc-steel); font-family: var(--lc-font); }

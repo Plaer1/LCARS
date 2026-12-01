@@ -38,6 +38,25 @@
 	pointer-events: none;
 }
 
+/* Overhaul 2026-11-25 (O1): the art sits in a viewer (element:image, bracket, scale): a gold
+ * bracket down the left and a tick scale along the bottom, both clear of the tag column on
+ * the right and drawn over the art like the frame. */
+.NZMJ6g2iVnFsOOp-lDmIP::before {
+	content: '';
+	position: absolute;
+	left: 30px; top: 26px; bottom: 20px;
+	width: 46%;
+	z-index: 1;
+	pointer-events: none;
+	--g: linear-gradient(var(--lc-gold), var(--lc-gold));
+	background:
+		var(--g) left top / 4px 100% no-repeat,
+		var(--g) left top / 24px 4px no-repeat,
+		var(--g) left bottom / 24px 4px no-repeat,
+		repeating-linear-gradient(90deg, var(--lc-lavender) 0 2px, transparent 2px 50px) 36px bottom / calc(100% - 36px) 14px no-repeat,
+		repeating-linear-gradient(90deg, var(--lc-lavender) 0 1px, transparent 1px 10px) 36px bottom / calc(100% - 36px) 7px no-repeat;
+}
+
 ._1IX7FPSY9Jb82KhBVBSkZa img.HSQWw9HUAP6jtA2OZjS-u { filter: brightness(.35) grayscale(.4) !important; }
 
 /* Collection tags: small joined segments, top right. */
@@ -154,7 +173,14 @@
 
 ._1GZdosVXnfrf69yU8DWASl svg * { fill: none !important; stroke: var(--lc-lavender) !important; }
 
-._3rpUkswF6xc_ste4Ros_xM { color: var(--lc-gold) !important; font-size: 24px !important; text-transform: uppercase; letter-spacing: .05em; }
+._3rpUkswF6xc_ste4Ros_xM { color: var(--lc-gold) !important; font-size: 24px !important; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; text-overflow: ellipsis; }
+/* Round 10: in the sticky play bar at 1010 px, INSTALL and CONFIG / MENU / FAV left the game
+ * name 11 px ("1" for 100% Orange Juice). Below 640 px of bar the name goes and the icon
+ * stays; the top rail already names the game. (The in-page bar hides this block anyway.) */
+._3fLo166MlaNqP8r8tTyRz:not(._1U7LKpx70kEsz3jJwAFOi- *) > ._3Y87YQY56ZCOqhgcZFaDc5 { container: lc-playbar / inline-size; } /* sticky bar only: the in-page bar is the readout's command bank */
+@container lc-playbar (max-width: 640px) {
+	._3rpUkswF6xc_ste4Ros_xM { display: none !important; }
+}
 
 /* Progress: gold blocks on a surface track, square ends. */
 ._25YVDTaClw6Y2COPsU0UaV, ._3ns9185LizH61StaAXuAp6 {
@@ -400,14 +426,7 @@
 
 .OhSdLYuggDtBcWjYP0j_9 { padding-top: 14px; } /* ColumnContainer */
 
-/* The PLAY split arrow: the button's own colour between two slices, not a stray gold bar. */
-._1FnJ6dPuknQFQ2RTpKTI16 ._2q-gZ3XJzlvSGHSF-GvSmi._2q-gZ3XJzlvSGHSF-GvSmi._2q-gZ3XJzlvSGHSF-GvSmi {
-	background: inherit !important;
-	width: 38px !important;
-	flex: 0 0 auto;
-	border-left: var(--lc-slice) solid var(--lc-black);
-	box-sizing: border-box;
-}
+/* The PLAY split arrow cell: see "split control" in library-game-extra.css (it must load after readout.css). */
 
 /* "Revise your review?": a coral alert bracket, not Steam's grey plate. */
 ._3LE-6w1ItIAB4CKJFCa3Od, ._2SAb6geDpe6toA1GaP0GjH { background: var(--lc-black) !important; }
@@ -416,6 +435,65 @@
 .My1beniJXh9pXud8rxYLK { color: var(--lc-ink) !important; text-transform: uppercase; letter-spacing: .06em; }
 ._35_OgqfHHZfSzTYfv367K6 { background: var(--lc-peach) !important; color: var(--lc-black) !important; border: 0 !important; border-radius: 0 14px 14px 0 !important; font-weight: 600 !important; text-transform: uppercase; }
 ._35_OgqfHHZfSzTYfv367K6:hover { background: var(--lc-gold) !important; }
+
+/* "Anonymous framerate data" prompt (user, round 10): Steam's slate plate with a blue
+ * gradient border and a blue Yes. A lilac dialog rail (left, top and base, curved corners),
+ * the title in the LCARS face, the question in prose, the answers as a row of pills
+ * (command pairs under a message, element:pill).
+ * Steam's names: FramerateReportingBanner, Question, Title, Buttons, Button, Confirmation. */
+.v66w8s0IBeRURM9hD5nAw {
+	background: var(--lc-black) !important;
+	border: solid var(--lc-lilac) !important;
+	border-width: 8px 0 5px 11px !important;
+	border-image: none !important;
+	border-radius: 24px 0 0 16px !important;
+	box-shadow: none !important;
+	padding: 10px 12px 10px 16px !important;
+	margin-right: 10px;
+	color: var(--lc-ink) !important;
+	font-family: var(--lc-prose) !important;
+	letter-spacing: 0 !important;
+}
+.v66w8s0IBeRURM9hD5nAw ._2T8UwmbZ9jJzntqjQU4czU {
+	color: var(--lc-gold) !important;
+	font-family: var(--lc-font) !important;
+	font-size: 18px !important;
+	font-weight: 500 !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase;
+	margin-bottom: 4px;
+}
+.v66w8s0IBeRURM9hD5nAw ._2d9pc_ziCjBFV-KGQ-nsCh > :not(._2T8UwmbZ9jJzntqjQU4czU) { /* the question: frame.css sets the LCARS face on every element */
+	font-family: var(--lc-prose) !important;
+	font-size: 14px;
+	line-height: 1.45;
+	letter-spacing: 0 !important;
+	max-width: 80ch;
+}
+.v66w8s0IBeRURM9hD5nAw .D94L8oSsJf2NM5kl2aZh4 { gap: 8px !important; margin-top: 8px !important; }
+.v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X {
+	height: 28px !important;
+	min-width: 0 !important;
+	padding: 0 16px 4px 22px !important;
+	display: flex !important;
+	align-items: flex-end;
+	justify-content: flex-end;
+	background: var(--lc-lavender) !important;
+	color: var(--lc-black) !important;
+	border: 0 !important;
+	border-radius: 14px !important;
+	box-shadow: none !important;
+	font-family: var(--lc-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	letter-spacing: .08em !important;
+	text-transform: uppercase;
+}
+.v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X:first-child { background: var(--lc-gold) !important; } /* Yes: the primary answer */
+.v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X:hover { background: var(--lc-ink) !important; color: var(--lc-black) !important; }
+.v66w8s0IBeRURM9hD5nAw .DialogButton._3Hl9CmBQ_z_kwNChjoX_3X:focus-visible { outline: 2px solid var(--lc-ink) !important; outline-offset: 2px; }
+.v66w8s0IBeRURM9hD5nAw ._1zb2MrzgdBlkpvIFIjM_t { color: var(--lc-ink) !important; }
 
 /* Store / DLC / Community links: one joined command strip. */
 ._7k4qmaN8SUMvv6u-L81uk, .DY4_wSF8h9T5o46hO5I9V { margin: 0 !important; padding: 0 !important; width: auto !important; }

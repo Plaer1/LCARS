@@ -60,3 +60,10 @@ html.extendium [style*="cursor: pointer"] > .eKmEXJCm_lgme24Fp_HWt {
 
 html.extendium [style*="cursor: pointer"] > .eKmEXJCm_lgme24Fp_HWt * { color: var(--lc-black) !important; fill: var(--lc-black) !important; }
 html.extendium [style*="cursor: pointer"]:hover > .eKmEXJCm_lgme24Fp_HWt { background: var(--lc-ink) !important; }
+
+/* Overhaul O4: the popup's contents are not menu rows and Extendium sizes the window to them,
+ * so the bank column narrows to a side rail they clear (they ran over the 34 px column).
+ * Round 10: keyed on Extendium's own rows. html.extendium is on every window, so the old
+ * selector cut the column of every root, SuperNav, account and context menu to 10 px and
+ * clipped their row numbers. */
+html.MillenniumWindow_ContextMenu .PP7LM0Ow1K5qkR8WElLpt:has(.eKmEXJCm_lgme24Fp_HWt) { --lc-mcol: 10px; }

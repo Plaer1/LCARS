@@ -41,8 +41,12 @@ function build(appid) {
 }
 
 // Achievement and cloud figures come from the page itself once it renders.
+// The frozen copy of the previous page (js/ops-motion.js .lc-mo-copy) still holds that game's
+// figures during a transition: skip it, or the new readout shows the old game's achievements.
+const live = sel => [...document.querySelectorAll(sel)].find(e => !e.closest('.lc-mo-copy'));
+
 function fill(el) {
-	const a = document.querySelector(ACH)?.textContent.trim();
+	const a = live(ACH)?.textContent.trim();
 	const m = a && /^(\d+)\s*\/\s*(\d+)$/.exec(a);
 	if (m && el.dataset.ach !== a) {
 		el.dataset.ach = a;
@@ -53,7 +57,7 @@ function fill(el) {
 		el.querySelector('.ach-bar u').style.width = `${pct}%`;
 		el.querySelector('.ach').classList.add('live');
 	}
-	const cloud = document.querySelector(CLOUD)?.textContent.trim();
+	const cloud = live(CLOUD)?.textContent.trim();
 	if (cloud) el.querySelector('.cloud').textContent = `Cloud: ${cloud}`;
 }
 
@@ -66,13 +70,17 @@ export function installReadout() {
 		const appid = appIdFromPath();
 		const panel = appid && document.querySelector(PANEL);
 		document.documentElement.classList.toggle('lc-readout-on', !!panel);
-		if (!panel) { current = null; return; }
+		// Keep `current` while away: game-to-game passes through a non-app route and Steam
+		// reuses the same panel, so forgetting it here left the old game's readout under the
+		// new one (round 10: four stacked readouts after three game changes).
+		if (!panel) return;
 		if (!current || current.dataset.appid !== String(appid) || !current.isConnected) {
 			current?.remove();
 			current = build(appid);
 			if (!current) return;
 		}
 		if (current.parentElement !== panel) panel.insertBefore(current, panel.firstChild);
+		for (const old of panel.querySelectorAll(':scope > .lc-readout')) if (old !== current) old.remove();
 		fill(current);
 	};
 	const observer = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(sync); } });

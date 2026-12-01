@@ -1,0 +1,19 @@
+/* LCARSv2 palette preset: Borg.
+ * Lore colours sampled from the lcars.org.uk reference panels (2026-11-25): Borg screens (6 panels): crosshair yellow, pale and mid greens, olive ring, pale cyan, deep green.
+ * Fills lifted at the same hue where a black label would drop below 4.5:1. All ten roles are set.
+ * Evidence and the per-role reasoning: the palette hex in .clanker/hexes/general/palettes.yaml. */
+
+/* :root:root: condition sheets load before library.css, whose tokens.css would win a tie. */
+:root:root {
+	--lc-palette-jingle: "local:3"; /* the cover of this era (js/boot.js) */
+	--lc-black: #000000;
+	--lc-ink: #c4f1ee;
+	--lc-gold: #fada6b;
+	--lc-peach: #a0ea94;
+	--lc-lavender: #61d373;
+	--lc-coral: #908f23;
+	--lc-lilac: #b2f2f5;
+	--lc-steel: #589467;
+	--lc-surface: #0c300b;
+	--lc-disabled: #6f8a6c;
+}

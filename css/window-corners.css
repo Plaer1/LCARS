@@ -32,6 +32,47 @@ html.lc-settings .window_resize_grip:hover {
 	animation: lc-ping .28s steps(1, end) 1;
 }
 
+/* Other client windows (round 7): Friends List, chat, Settings, Properties, System
+ * Information, Recordings & Screenshots, Add Non-Steam Game, Special Offers ...
+ * Change Window Params gives them TransparentParentWindow, but they only render with an
+ * alpha channel when created as borderless direct windows (browserType=4), as the main
+ * window is. js/popups.js opens them that way and marks them html.lc-transparent; then the
+ * page is cleared and the body clipped to a rounded outline, so the desktop shows outside
+ * it. A window created before that hook, or without the plugin, keeps its square frame. */
+/* A body background would be painted over the whole window (it propagates to the canvas
+ * when the root is clear), so the black is an inset fill on the body itself, which the
+ * clip rounds. It used to be body::before, which hid the rails Settings, Properties and
+ * the dialog frame draw with body::before (overhaul O4): the pseudo-elements stay free
+ * for each window's own frame. */
+html.lc-transparent:not(.lc-shell), html.lc-transparent:not(.lc-shell) body { background: transparent !important; }
+html.lc-transparent:not(.lc-shell, .MillenniumWindow_ContextMenu) body { /* menus: their bracket is the outline */
+	min-height: 100vh;
+	clip-path: inset(0 round 26px);
+	box-shadow: inset 0 0 0 100vmax var(--lc-black) !important;
+}
+/* See-through menus (Change Window Params "Include menus", on since 2026-11-28 at the user's
+ * request): the bracket's elbows round the left; the right edge rounds here, so no window
+ * corner is square (contract: rounded corners on every window). */
+html.lc-transparent.MillenniumWindow_ContextMenu body { clip-path: inset(0 round 0 18px 18px 0); }
+html.lc-transparent:not(.lc-shell) .window_resize_grip { border-radius: 0 0 26px 0 !important; }
+html.lc-window .window_resize_grip {
+	display: block;
+	width: 22px !important;
+	height: 22px !important;
+	opacity: 1 !important;
+	border-radius: 0;
+	/* The grip continues the window's bottom rail: lavender in these windows (client-windows.css).
+	 * A window whose bottom rail is another colour sets --lc-grip to it. */
+	background-color: var(--lc-grip, var(--lc-lavender)) !important;
+	/* Raw colour: a url() has no tokens. Same arcs as the main window's cap. */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' fill='none' stroke='%23000' stroke-width='2.6'%3E%3Cpath d='M7.5 0A7.5 7.5 0 0 1 0 7.5M14.5 0A14.5 14.5 0 0 1 0 14.5M21 0A21 21 0 0 1 0 21'/%3E%3C/svg%3E") !important;
+	background-size: 100% 100% !important;
+	background-position: 0 0 !important;
+	background-repeat: no-repeat !important;
+}
+html.lc-window .window_resize_grip:hover { background-color: var(--lc-gold) !important; }
+html.lc-settings { --lc-grip: var(--lc-peach); } /* Settings and Properties end on a peach rail */
+
 html.MillenniumWindow_ContextMenu,
 html.MillenniumWindow_ContextMenu body,
 html.MillenniumWindow_ContextMenu .ContextMenuPopupBody {
@@ -73,3 +114,64 @@ html.lc-shell.lc-transparent ._3mz8wQ6Q44B8P7pzPP4Iyw {
 	 * as a dark rim (round 6). */
 	clip-path: var(--lc-window-clip);
 }
+
+/* Opaque main window: no html.lc-transparent. That is the first main window after every start
+ * (Steam creates it before Change Window Params loads; the plugin replaces it a few seconds
+ * later and the intro plays in the replacement), and every main window without the plugin.
+ * Nothing outside the outline can show the desktop there, so the rounded outer corners of the
+ * elbows, the window-control cap and the grip left black wedges in the window's corners
+ * (user, round 10: "on boot ... the top of that thing still has black corners"). In an opaque
+ * window the frame squares off and runs into the corners instead. */
+html.lc-shell:not(.lc-transparent) .lc-elbow-top { border-top-left-radius: 0 !important; }
+html.lc-shell:not(.lc-transparent) .lc-elbow-bottom { border-bottom-left-radius: 0 !important; }
+html.lc-shell:not(.lc-transparent) .qP17eBPXkfezFfexZ4hC3 { border-top-right-radius: 0 !important; }
+html.lc-shell:not(.lc-transparent) .window_resize_grip { border-radius: 0 !important; }
+
+/* Window control buttons: gapped segments like macOS, filled from the active palette roles
+ * (css/mac.css overrides --lc-control-fill and hover under html.lc-mac .TitleBar.OSX). */
+.title-bar-actions.window-controls {
+	display: flex !important;
+	align-items: stretch !important;
+	gap: var(--lc-slice);
+	max-height: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: var(--lc-black) !important;
+	border-radius: 0;
+}
+
+.title-bar-actions.window-controls > .windowControlButton {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 28px;
+	width: 28px !important;
+	height: auto !important;
+	max-height: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	background: var(--lc-control-fill, var(--lc-peach)) !important;
+}
+
+.title-bar-actions.window-controls > .minimizeButton { --lc-control-fill: var(--lc-peach); }
+.title-bar-actions.window-controls > :is(.maximizeButton, .restoreButton) { --lc-control-fill: var(--lc-lilac); }
+.title-bar-actions.window-controls > .closeButton {
+	--lc-control-fill: var(--lc-coral);
+	border-radius: 0 999px 999px 0 !important;
+}
+
+.TitleBar:not(.OSX) > .title-bar-actions.window-controls > .windowControlButton:is(:hover, :focus-visible) {
+	--lc-control-fill: var(--lc-gold);
+}
+
+html:is(.lc-shell, .lc-settings, .lc-window):not(.lc-transparent) .title-bar-actions.window-controls > .closeButton {
+	border-top-right-radius: 0 !important;
+}
+
+/* Steam Reduce Motion / Low Performance: generated by .clanker/tools/gen-calm.py from the blocks above. */
+@container style(--lc-calm: 1) {
+	html.lc-shell .window_resize_grip:hover,
+	html.lc-settings .window_resize_grip:hover { animation: none; }
+}
+/* end of generated */

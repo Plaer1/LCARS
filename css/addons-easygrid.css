@@ -1,0 +1,32 @@
+/* LCARSv2 R9-AD: Easy SteamGrid's artwork window ("EasyGrid", opened by double-clicking a game's
+ * hero, or Easy SteamGrid > Open in a game's context menu). It is a Steam paged-settings dialog, so
+ * js/popups.js gives it Settings' skin (lc-settings) and css/settings.css imports this file. Its
+ * only stable mark is the style tag the plugin adds to that window's head, so every rule hangs off
+ * it and the Steam Settings window is untouched. The game context menu group, the collection SGDB
+ * button and the plugin's sidebar panel are Steam parts already themed by menus.css, library.css and
+ * millennium-settings.css. */
+
+/* The command row (Reset, Purge Cache, Open Webpage, the SGDB ID well, Set/Clear SGDB ID, Hide
+ * Settings, Reset … Settings) is one unwrapped line that ran past the window's right edge. */
+html.lc-settings:has(> head > style#easygrid-resizable-fill-css) .PagedSettingsDialog_PageContent .Panel:has(> .DialogButton) {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center;
+	gap: 6px;
+}
+html.lc-settings:has(> head > style#easygrid-resizable-fill-css) .PagedSettingsDialog_PageContent .Panel:has(> .DialogButton) > * { margin: 0 !important; }
+
+/* Filter fields sit three to a row; a long label (DIMENSIONS) broke mid-word. Labels keep whole
+ * words and the narrow well beside them gives way. */
+html.lc-settings:has(> head > style#easygrid-resizable-fill-css) .PagedSettingsDialog_PageContent ._3jMlJm4PQCA8SfNlUR99Fo {
+	overflow-wrap: normal !important;
+	word-break: keep-all !important;
+	hyphens: none !important;
+	letter-spacing: .04em !important;
+}
+html.lc-settings:has(> head > style#easygrid-resizable-fill-css) .PagedSettingsDialog_PageContent ._2tALpM7z8naXJ35Pp5fNAG { min-width: max-content !important; }
+html.lc-settings:has(> head > style#easygrid-resizable-fill-css) .PagedSettingsDialog_PageContent .PSZtxj2h3MlyYv-c9dgke { min-width: 0 !important; }
+html.lc-settings:has(> head > style#easygrid-resizable-fill-css) .PagedSettingsDialog_PageContent .PSZtxj2h3MlyYv-c9dgke :is(.DialogInput_Wrapper, .DialogDropDown) { max-width: 100% !important; }
+
+/* Steam's modal frame inside the window carries a 38 px drop shadow; the theme has none. */
+html.lc-settings:has(> head > style#easygrid-resizable-fill-css) .ModalPosition_Content { box-shadow: none !important; }
